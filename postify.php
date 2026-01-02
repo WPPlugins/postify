@@ -16,7 +16,7 @@
  * Plugin Name:       Postify
  * Plugin URI:        https://wp-plugins.themeatelier.net/postify/postify-free/
  * Description:       Porfessional Blog Post Layouts For WordPress
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -30,7 +30,7 @@ if (!defined('WPINC')) {
 	die;
 }
 
-define('POSTIFY_VERSION', '1.0.0');
+define('POSTIFY_VERSION', '1.0.1');
 define('POSTIFY_PLUGIN_URL', trailingslashit(plugins_url('/', __FILE__)));
 function postify_activate()
 {
