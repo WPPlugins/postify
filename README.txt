@@ -1,9 +1,9 @@
 === Postify: Post layouts ===
-Contributors: ThemeAtelier, shshakib2001
+Contributors: faysal61, shshakib2001
 Tags: post, article, blog, grid, carousel
 Requires at least: 5.0
 Tested up to: 6.9
-Stable tag: 1.0.1
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
