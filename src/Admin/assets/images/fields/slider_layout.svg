@@ -1,0 +1,15 @@
+<svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="0.5" y="0.5" width="119" height="89" rx="2.5" fill="white" stroke="#8796A1"/>
+<path d="M108 50L113 45L108 40M12 40L7 45L12 50" stroke="#58707F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="19.4" y="13.4" width="82.2" height="64.2" rx="1.6" fill="white" stroke="#58707F" stroke-width="0.8"/>
+<rect x="45" y="68" width="35" height="4" rx="2" fill="#58707F"/>
+<path d="M87.4038 61H38.5962C37.1623 61 36 61.8954 36 63C36 64.1046 37.1623 65 38.5962 65H87.4038C88.8377 65 90 64.1046 90 63C90 61.8954 88.8377 61 87.4038 61Z" fill="#58707F"/>
+<path d="M87.3558 53H37.6442C36.1839 53 35 53.8954 35 55C35 56.1046 36.1839 57 37.6442 57H87.3558C88.8161 57 90 56.1046 90 55C90 53.8954 88.8161 53 87.3558 53Z" fill="#58707F"/>
+<path d="M21 13.4004H100C100.884 13.4004 101.6 14.1163 101.6 15V47.5996H19.4004V15C19.4004 14.1163 20.1163 13.4004 21 13.4004Z" fill="#58707F" stroke="#58707F" stroke-width="0.8"/>
+<g><rect x="49.163" y="21.640" width="23.520" height="19.643" rx="2.585" stroke="white" stroke-width="2.326" fill="none"/><circle cx="56.529" cy="28.360" r="2.326" fill="white"/><path d="M51.618 38.698L58.338 31.978L62.474 35.597L66.092 31.461L70.228 38.698Z" fill="white"/></g>
+<defs>
+<clipPath id="clip0_842_125">
+<rect x="48" y="18.5383" width="25.8462" height="25.8462" rx="2" fill="white"/>
+</clipPath>
+</defs>
+</svg>

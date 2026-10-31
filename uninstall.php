@@ -1,31 +1,67 @@
 <?php
-
 /**
  * Fired when the plugin is uninstalled.
  *
- * When populating this file, consider the following flow
- * of control:
+ * Nothing is removed unless "Delete All Data On Uninstall" is ticked under
+ * Settings → Advanced. Deleting a plugin to reinstall it is common, and losing
+ * every view along the way is not what anyone expects from that.
  *
- * - This method should be static
- * - Check if the $_REQUEST content actually is the plugin name
- * - Run an admin referrer check to make sure it goes through authentication
- * - Verify the output of $_GET makes sense
- * - Repeat with other user roles. Best directly by using the links/query string parameters.
- * - Repeat things for multisite. Once for a single site in the network, once sitewide.
- *
- * This file may be updated more in future version of the Boilerplate; however, this is the
- * general skeleton and outline for how the file should work.
- *
- * For more information, see the following discussion:
- * https://github.com/tommcfarlin/WordPress-Plugin-Boilerplate/pull/123#issuecomment-28541913
- *
- * @link       https://sakhawat.vercel.app/
- * @since      1.0.0
- *
- * @package    Postify
+ * @package Postify
  */
 
 // If uninstall not called from WordPress, then exit.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
+}
+
+/**
+ * Delete every option, view and view meta Postify owns.
+ *
+ * Includes the keys earlier development builds wrote (`ta_postify_settings`,
+ * `ta_postify_version`, `ta_postify_upgraded_from_legacy` and the
+ * `postify_view_options` meta), since a site owner asking for all of Postify's
+ * data to go means all of it.
+ *
+ * @return void
+ */
+function postify_delete_plugin_data() {
+	$options = array(
+		'ta_postify_options',
+		'ta_postify_installed_version',
+		'ta_postify_db_version',
+		'ta_postify_first_version',
+		'ta_postify_activated_at',
+		'ta_postify_settings',
+		'ta_postify_version',
+		'ta_postify_upgraded_from_legacy',
+	);
+
+	foreach ( $options as $option_name ) {
+		delete_option( $option_name );
+		delete_site_option( $option_name );
+	}
+
+	delete_transient( 'ta_postify_activation_redirect' );
+
+	$view_ids = get_posts(
+		array(
+			'post_type'        => 'postify_view',
+			'numberposts'      => -1,
+			'post_status'      => 'any,trash,auto-draft',
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		)
+	);
+
+	foreach ( $view_ids as $view_id ) {
+		// wp_delete_post() removes the view's meta along with it.
+		wp_delete_post( $view_id, true );
+	}
+}
+
+$postify_plugin_settings = get_option( 'ta_postify_options' );
+$postify_data_delete     = is_array( $postify_plugin_settings ) && ! empty( $postify_plugin_settings['clean_up_data'] );
+
+if ( $postify_data_delete ) {
+	postify_delete_plugin_data();
 }

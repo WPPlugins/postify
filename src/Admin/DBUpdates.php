@@ -1,0 +1,217 @@
+<?php
+
+/**
+ * Version-based database/schema update runner.
+ *
+ * Compares the version recorded on the site against the version of the code now
+ * running, and includes each update file in between, in order. Every update is
+ * responsible for being safe to run twice — they guard on
+ * `ta_postify_db_version` — so an interrupted upgrade resumes rather than
+ * half-applying.
+ *
+ * @link       https://themeatelier.net
+ * @since      1.0.0
+ *
+ * @package postify
+ * @subpackage postify/Admin
+ * @author     ThemeAtelier<themeatelierbd@gmail.com>
+ */
+
+namespace ThemeAtelier\Postify\Admin;
+
+if (! defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
+
+/**
+ * The update runner.
+ */
+class DBUpdates
+{
+    /**
+     * The version stamped on an install that predates this runner.
+     *
+     * Used as the floor for a site that clearly has Postify data but no
+     * recorded version, so the whole ladder runs for it rather than being
+     * skipped.
+     */
+    const BASELINE_VERSION = '1.0.0';
+
+    /**
+     * DB updates that need to be run, oldest first: version => file in updates/.
+     *
+     * Empty for 2.0.0, deliberately. Postify 1.x kept no options, no post
+     * type and no post meta — its whole configuration lived in the
+     * `[postify ...]` shortcodes in people's content — so an upgrade has no
+     * stored data to convert. Those shortcodes are translated at render time
+     * instead (see PostifyLegacyShortcode), which keeps the original text in
+     * the post untouched and works the same on every site, however it was
+     * upgraded.
+     *
+     * The ladder stays so the first release that does change stored data has
+     * somewhere to put its routine.
+     *
+     * @var array<string,string>
+     */
+    private static $updates = array();
+
+    /**
+     * The class constructor.
+     *
+     * Hooked to `admin_init`, not `plugins_loaded`. Two reasons, and the first
+     * is a bug this replaces:
+     *
+     * This class is constructed *during* `plugins_loaded` (the plugin boots on
+     * that hook), so hooking `plugins_loaded` at the same priority added a
+     * callback to the priority WordPress was already iterating — and
+     * `WP_Hook::apply_filters()` loops over a copy, so the callback was never
+     * called. The update ladder has therefore not been running at all; an
+     * install can sit on a version stamp from several releases ago while
+     * running current code.
+     *
+     * Priority 5 rather than the default, because update files register their
+     * own heavier work on `admin_init` at priority 10 (see update-2.2.0.php).
+     * Running the ladder first means those registrations land on a later
+     * priority of the same hook, which WordPress *does* pick up — so the
+     * version stamp and the data conversion it stands for happen in the same
+     * request, and a stamp can never outrun the work it claims is done.
+     */
+    public function __construct()
+    {
+        add_action('admin_init', array($this, 'perform_updates'), 5);
+    }
+
+    /**
+     * Whether this site has Postify data from a previous release.
+     *
+     * Checked without loading anything: the settings option existing, or a
+     * single view existing, is enough to know the install is not brand new.
+     *
+     * @return bool
+     */
+    private function has_existing_data()
+    {
+        if (is_array(get_option('ta_postify_options'))) {
+            return true;
+        }
+
+        $existing = get_posts(array(
+            'post_type'        => 'postify_view',
+            'post_status'      => 'any',
+            'posts_per_page'   => 1,
+            'fields'           => 'ids',
+            'no_found_rows'    => true,
+        ));
+
+        return ! empty($existing);
+    }
+
+    /**
+     * Seed the bookkeeping options and report whether updates are due.
+     *
+     * @return bool
+     */
+    public function is_needs_update()
+    {
+        $installed_version = get_option('ta_postify_installed_version');
+        $first_version     = get_option('ta_postify_first_version');
+        $activation_date   = get_option('ta_postify_activated_at');
+
+        if (false === $installed_version) {
+            // A site with no recorded version is either brand new — in which
+            // case it is already at the current schema and nothing should run —
+            // or an install old enough to predate this bookkeeping, which needs
+            // the whole ladder. The presence of its own data tells the two
+            // apart. Previously this seeded a hard-coded version *ahead* of the
+            // release, which meant a genuinely old install silently skipped
+            // every migration it was owed.
+            $installed_version = $this->has_existing_data()
+                ? self::BASELINE_VERSION
+                : POSTIFY_VERSION;
+
+            update_option('ta_postify_installed_version', $installed_version);
+        }
+
+        if (false === get_option('ta_postify_db_version')) {
+            update_option('ta_postify_db_version', $installed_version);
+        }
+
+        if (false === $first_version) {
+            update_option('ta_postify_first_version', POSTIFY_VERSION);
+        }
+
+        if (false === $activation_date) {
+            update_option('ta_postify_activated_at', time());
+        }
+
+        return version_compare($installed_version, POSTIFY_VERSION, '<');
+    }
+
+    /**
+     * Run every update this site is due, in order.
+     *
+     * @return void
+     */
+    public function perform_updates()
+    {
+        if (! $this->is_needs_update()) {
+            return;
+        }
+
+        $installed_version = get_option('ta_postify_installed_version');
+
+        // Whether every update this site was due actually ran. The version is
+        // only allowed to move to the current release if it did — stopping
+        // short must leave the site resumable, not mark the missing step done.
+        $ran_every_update = true;
+
+        foreach (self::$updates as $version => $path) {
+            if (! version_compare($installed_version, $version, '<')) {
+                continue;
+            }
+
+            // Resolved against this file's directory rather than left relative.
+            // A bare `include 'updates/…'` relies on PHP falling back to the
+            // calling script's directory once the include_path misses, which an
+            // open_basedir or a custom include_path defeats: the include then
+            // fails with a warning while the version is still recorded as done,
+            // permanently skipping that migration.
+            $file = __DIR__ . '/' . $path;
+
+            if (! is_readable($file)) {
+                $ran_every_update = false;
+                break;
+            }
+
+            include $file;
+
+            update_option('ta_postify_installed_version', $version);
+        }
+
+        if (! $ran_every_update) {
+            return;
+        }
+
+        update_option('ta_postify_installed_version', POSTIFY_VERSION);
+
+        // The schema stamp is deliberately deferred to the end of this same
+        // request rather than written here. An update file may register its
+        // own heavier work on a later `admin_init` priority — update-2.2.0.php
+        // does, and writes its own `ta_postify_db_version` when it finishes.
+        // Stamping inline would be overwritten by that, leaving the recorded
+        // schema version behind the code that is running. Stamping last means
+        // the version only moves once every migration in the ladder has
+        // actually finished, which is the whole point of recording it.
+        add_action('admin_init', array($this, 'stamp_db_version'), 99);
+    }
+
+    /**
+     * Record the schema version, once every migration in this request is done.
+     *
+     * @return void
+     */
+    public function stamp_db_version()
+    {
+        update_option('ta_postify_db_version', POSTIFY_VERSION);
+    }
+}
