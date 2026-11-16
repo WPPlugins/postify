@@ -36,7 +36,7 @@ class PostifyAccessibility
 						'text_off'   => esc_html__('Disabled', 'postify'),
 						'text_width' => 100,
 						'default'    => true,
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Enable accessibility support for carousel navigation and screen readers.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/accessibility/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Enable accessibility support for carousel navigation and screen readers.', 'postify') . '</div>',
 					),
 					array(
 						'id'         => 'prev_slide_message',

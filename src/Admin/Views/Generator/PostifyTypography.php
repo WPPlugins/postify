@@ -33,14 +33,7 @@ class PostifyTypography
 					array(
 						 'type'    => 'notice',
 						 'style'   => 'info',
-						 'content' => sprintf(
-							/* translators: 1: opening tag of the demo link, 2: closing tag of the demo link, 3: opening tag of the docs link, 4: closing tag of the docs link. */
-							__('In this section, you can customize the typography settings for various elements of your post showcase. Check %1$sDemo →%2$s and %3$sDocs →%4$s for guidance on using these typography options effectively.', 'postify'),
-							'<a target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'custom-typography-and-styling/') . '"><b>',
-							'</b></a>',
-							'<a target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'demo/typography/') . '"><b>',
-							'</b></a>'
-						),
+						 'content' => esc_html__('Fonts, sizes and colours for Custom cards. Pre-made templates use their own type styles, so these settings do not change them. Leave a colour empty to use the site-wide colour from Settings → Color Scheme; Text Alignment set to Inherit follows the layout\'s Alignment setting.', 'postify'),
 						 'class'  => 'postify-info-box',
 					),
 
@@ -49,7 +42,7 @@ class PostifyTypography
 						'type'       => 'typography',
 						'title'      => esc_html__('Section Title', 'postify'),
 						'subtitle'   => esc_html__('Set post showcase section title font properties.', 'postify'),
-						'title_help' => '<div class="postify-info-label">' . esc_html__('Set typography options for the section title, including font, size, and line height.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/typography/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-label">' . esc_html__('Set typography options for the section title, including font, size, and line height.', 'postify') . '</div>',
 						'default'    => array(
 							'color'              => '',
 							'font-family'        => '',

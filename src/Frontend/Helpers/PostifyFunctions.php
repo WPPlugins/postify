@@ -81,7 +81,8 @@ class PostifyFunctions
 
 		$word_arr = preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
 		if (count($word_arr) > $limit) {
-			return implode(' ', array_slice($word_arr, 0, $limit)) . $ellipsis;
+			// Drop a trailing . , ; or : so a cut at a sentence end reads "end..." not "end....".
+			return rtrim(implode(' ', array_slice($word_arr, 0, $limit)), '.,;: ') . $ellipsis;
 		}
 
 		return $text;
@@ -130,7 +131,7 @@ class PostifyFunctions
 			$visible = function_exists('mb_substr') ? mb_substr($visible, 0, $last_space) : substr($visible, 0, $last_space);
 		}
 
-		return rtrim($visible) . $ellipsis;
+		return rtrim($visible, ".,;: \t\n\r\0\x0B") . $ellipsis;
 	}
 
 	/**
@@ -163,6 +164,9 @@ class PostifyFunctions
 			$text = do_blocks($text);
 		}
 
+		// Keep a space where a paragraph, heading, list item or line break ended,
+		// or "end.</p><p>Next" would strip to "end.Next".
+		$text = preg_replace('#</(p|div|h[1-6]|li|blockquote|figcaption|td|th)>|<br\s*/?>#i', ' ', $text);
 		// wp_strip_all_tags() also removes HTML comments (block delimiters).
 		$text = wp_strip_all_tags($text, true);
 		// Collapse any remaining runs of whitespace into single spaces.
@@ -1906,6 +1910,124 @@ class PostifyFunctions
 	public static function date($event)
 	{
 		echo '<span class="event_date"><i class="icofont-clock-time"></i>' . esc_html(get_the_date('', $event)) . '</span>';
+	}
+
+	/**
+	 * Post content prepared for a "Lines" length limit.
+	 *
+	 * Lines are cut by CSS (line-clamp), which can only clamp running text: the
+	 * full post HTML would bring its images, headings and embeds into the card.
+	 * This returns the content as plain text, capped at a word count no
+	 * N-line card can show, so the clamp always ends on its own ellipsis.
+	 *
+	 * @param string $content The post content (already filtered).
+	 * @param int    $lines   Number of lines the card shows.
+	 * @return string Plain text.
+	 */
+	public static function postify_line_clamp_text($content, $lines)
+	{
+		// Keep a space where a paragraph, heading, list item or line break ended,
+		// or "end.</p><p>Next" would strip to "end.Next".
+		$content = preg_replace('#</(p|div|h[1-6]|li|blockquote|figcaption|td|th)>|<br\s*/?>#i', ' ', strip_shortcodes((string) $content));
+		$text    = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags($content)));
+		$words = max(40, (int) $lines * 30);
+		return wp_trim_words($text, $words, '');
+	}
+
+	/**
+	 * Print the post's author, the way the pre-made templates show it.
+	 *
+	 * Templates whose image already carries the date (a date badge or band)
+	 * show the author in the meta row instead, so the date is not repeated.
+	 *
+	 * @param WP_Post $event The post.
+	 * @return void
+	 */
+	public static function author($event)
+	{
+		$name = get_the_author_meta('display_name', $event->post_author);
+		if ('' === (string) $name) {
+			return;
+		}
+		echo '<span class="event_author"><i class="icofont-user-alt-3"></i>' . esc_html($name) . '</span>';
+	}
+
+	/**
+	 * Print the post's reading time, the way the pre-made templates show it.
+	 *
+	 * @param WP_Post $event The post.
+	 * @return void
+	 */
+	public static function reading_time($event)
+	{
+		$minutes = self::postify_reading_time($event);
+		echo '<span class="event_reading_time"><i class="icofont-book-mark"></i>' . esc_html(
+			sprintf(
+				/* translators: %s: number of minutes. */
+				_n('%s min read', '%s min read', $minutes, 'postify'),
+				number_format_i18n($minutes)
+			)
+		) . '</span>';
+	}
+
+	/**
+	 * The `rel` value for a link to a post's detail page.
+	 *
+	 * Honours "Mark Links As Nofollow" (stored as `true`, `'1'` or `array('1')`
+	 * depending on which release saved the view) and adds `noopener` when the
+	 * link opens in a new tab.
+	 *
+	 * @param array $options View options.
+	 * @return string Space-separated rel tokens, or '' for none.
+	 */
+	public static function postify_link_rel_value($options)
+	{
+		$rel_option = isset($options['postify_link_rel']) ? $options['postify_link_rel'] : false;
+		if (is_array($rel_option)) {
+			$rel_option = !empty($rel_option);
+		}
+		$tokens = array();
+		if (true === $rel_option || '1' === $rel_option || 1 === $rel_option || 'true' === $rel_option) {
+			$tokens[] = 'nofollow';
+		}
+		$target = isset($options['postify_link_target']) ? $options['postify_link_target'] : '_self';
+		if ('_blank' === $target) {
+			$tokens[] = 'noopener';
+		}
+		return implode(' ', $tokens);
+	}
+
+	/**
+	 * Escaped attributes for a pre-made template's link to a post.
+	 *
+	 * Popup → the popup trigger class; None → no link target at all; Single
+	 * page or Custom link → href plus the view's Target and Nofollow settings.
+	 *
+	 * @param WP_Post $event   The post.
+	 * @param array   $options View options.
+	 * @param string  $class   Extra class names for the link.
+	 * @return string Attribute string, already escaped.
+	 */
+	public static function postify_premade_link_attr($event, $options, $class = '')
+	{
+		$type    = isset($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
+		$classes = trim($class . ('popup' === $type ? ' popup-modal' : ''));
+		$attr    = '' !== $classes ? 'class="' . esc_attr($classes) . '"' : '';
+
+		if ('popup' === $type || 'none' === $type) {
+			return $attr;
+		}
+
+		$target = isset($options['postify_link_target']) ? $options['postify_link_target'] : '_self';
+		if (!in_array($target, array('_self', '_blank', '_parent', '_top'), true)) {
+			$target = '_self';
+		}
+		$attr .= ' href="' . esc_url(self::postify_event_link($event, $options)) . '" target="' . esc_attr($target) . '"';
+		$rel   = self::postify_link_rel_value($options);
+		if ('' !== $rel) {
+			$attr .= ' rel="' . esc_attr($rel) . '"';
+		}
+		return trim($attr);
 	}
 
 	/**

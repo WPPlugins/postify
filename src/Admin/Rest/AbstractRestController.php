@@ -624,7 +624,11 @@ abstract class AbstractRestController
             foreach ($roots as $root) {
                 list($path, $url) = $root;
                 if (\is_readable($path . $dir . '/' . $file)) {
-                    $out[(string) $value] = \esc_url_raw($url . $dir . '/' . $file);
+                    // Versioned by file time, so a browser that cached an
+                    // older preview picks up a redrawn one.
+                    $out[(string) $value] = \esc_url_raw(
+                        \add_query_arg('ver', (string) \filemtime($path . $dir . '/' . $file), $url . $dir . '/' . $file)
+                    );
                     break;
                 }
             }

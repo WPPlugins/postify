@@ -116,13 +116,8 @@ $event_link = PostifyFunctions::postify_event_link($event, $options);
 $event_price = PostifyFunctions::postify_comment_count($event);
 
 $postify_page_link_type = isset($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
-if ($postify_page_link_type === 'popup') {
-    $link_attr = 'class="popup-modal"';
-} elseif ($postify_page_link_type === 'none') {
-    $link_attr = '';
-} else {
-    $link_attr = 'href="' . esc_url($event_link) . '"';
-}
+// Honours the view's Detail Page settings: popup / none / link with Target and Nofollow.
+$link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
 if ($event_thumb_left_meta === 'taxonomy') {
@@ -148,7 +143,7 @@ if ($event_thumb_left_meta === 'taxonomy') {
 }
 
 echo '<div class="event__image">
-<a target="_self" ' . wp_kses_post($link_attr) . '><img src="' . esc_url($postify_image_attr['src']) . '" alt="' . wp_kses_post($event_title) . '" width="' . esc_attr($postify_image_attr['width']) . '" height="' . esc_attr($postify_image_attr['height']) . '" /></a>';
+<a ' . wp_kses_post($link_attr) . '><img src="' . esc_url($postify_image_attr['src']) . '" alt="' . esc_attr(wp_strip_all_tags($event_title)) . '" width="' . esc_attr($postify_image_attr['width']) . '" height="' . esc_attr($postify_image_attr['height']) . '" /></a>';
 echo '</div>';
 echo '<div class="event__wrapper">';
 echo '<div class="event__meta">';
@@ -157,9 +152,10 @@ if ($event_category_display) {
     PostifyFunctions::category($event);
     echo wp_kses_post(apply_filters('postify_thumb_after_taxonomy', ob_get_clean()));
 }
+// The date block already shows the date; name the author instead of repeating it.
 ob_start();
-PostifyFunctions::date($event);
-echo wp_kses_post(apply_filters('postify_thumb_after_date', ob_get_clean()));
+PostifyFunctions::author($event);
+echo wp_kses_post(apply_filters('postify_thumb_after_author', ob_get_clean()));
 echo '</div>';
 if ($event_title_display) {
     echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';

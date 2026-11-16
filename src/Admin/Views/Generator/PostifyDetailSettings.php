@@ -81,12 +81,10 @@ class PostifyDetailSettings
 							'single_popup' => array(
 								'image'           => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/single_popup.svg',
 								'text'            => esc_html__('Single Popup', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'post-details-in-popup/#single-popup',
 							),
 							'multi_popup'  => array(
 								'image'           => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/multi_popup.svg',
 								'text'            => esc_html__('Multi Popup', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'post-details-in-popup/#multi-popup',
 							),
 						),
 						'default'    => 'single_popup',

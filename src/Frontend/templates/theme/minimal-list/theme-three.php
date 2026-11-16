@@ -61,13 +61,8 @@ $event_link = PostifyFunctions::postify_event_link($event, $options);
 $event_price = PostifyFunctions::postify_comment_count($event);
 
 $postify_page_link_type = isset($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
-if ($postify_page_link_type === 'popup') {
-    $link_attr = 'class="popup-modal"';
-} elseif ($postify_page_link_type === 'none') {
-    $link_attr = '';
-} else {
-    $link_attr = 'href="' . esc_url($event_link) . '"';
-}
+// Honours the view's Detail Page settings: popup / none / link with Target and Nofollow.
+$link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
 
@@ -82,10 +77,14 @@ echo '<div class="theme_three_meta_wrapper"><span class="meta_wrapper">
         <span class="month">' . esc_html($month . ' ' . $year) . '</span>
         </span>
     </span>';
-ob_start();
-PostifyFunctions::date($event);
-echo wp_kses_post(apply_filters('postify_thumb_after_date', ob_get_clean()));
-
+// The day / weekday / month block is the date; underneath it show the
+// category (when "Post Category" is on) rather than the same date again.
+$event_category_display = isset($options['event_category_display']) ? $options['event_category_display'] : true;
+if ($event_category_display) {
+    ob_start();
+    PostifyFunctions::category($event);
+    echo wp_kses_post(apply_filters('postify_thumb_after_taxonomy', ob_get_clean()));
+}
 echo '</div><div class="event__wrapper">';
 if ($event_title_display) {
     echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';

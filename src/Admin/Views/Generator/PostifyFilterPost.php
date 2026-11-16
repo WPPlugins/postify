@@ -49,7 +49,7 @@ class PostifyFilterPost
 						'id'    => 'event_filter',
 						'type'  => 'select',
 						'title' => esc_html__('Filter Posts', 'postify'),
-						'title_help' => esc_html__('Select how posts should be chosen: the latest posts, sticky (featured) posts, or posts you pick by hand.', 'postify') . ' <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/filter-posts/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'specific-posts/?ref=1') . '">' . esc_html__('Open Demo', 'postify') . '</a>',
+						'title_help' => esc_html__('Select how posts should be chosen: the latest posts, sticky (featured) posts, or posts you pick by hand.', 'postify'),
 						'subtitle' => esc_html__('Filter the posts you want to show.', 'postify'),
 						'options' => array(
 							'latest'   => esc_html__('Latest', 'postify'),
@@ -170,7 +170,7 @@ class PostifyFilterPost
 						'id'    => 'postify_event_limit',
 						'type'  => 'spinner',
 						'title' => esc_html__('Limit', 'postify'),
-						'title_help' => '<div class="postify-info-content">' . esc_html__('Set the maximum number of posts to display. Leave empty to show all posts.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/filter-posts/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-content">' . esc_html__('Set the maximum number of posts to display. Leave empty to show all posts.', 'postify') . '</div>',
 						'subtitle' => esc_html__('Set the total number of posts to display.', 'postify'),
 						'sanitize' => 'postify_sanitize_number_field',
 						'default'  => 15,
@@ -181,7 +181,7 @@ class PostifyFilterPost
 						'type'       => 'switcher',
 						'title'      => esc_html__('SEO Schema Markup', 'postify'),
 						'subtitle' 	=> esc_html__('Enable/Disable schema markup.', 'postify'),
-						'title_help' => '<div class="postify-info-label">' . esc_html__('Schema Markup', 'postify') . '</div><div class="postify-info-content">'.__('<b>Schema Markup</b> adds structured data (an ItemList of BlogPosting) to your post showcase, helping search engines understand and display it.','postify').'</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/advanced/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-label">' . esc_html__('Schema Markup', 'postify') . '</div><div class="postify-info-content">'.__('<b>Schema Markup</b> adds structured data (an ItemList of BlogPosting) to your post showcase, helping search engines understand and display it.','postify').'</div>',
 						'text_on'    => esc_html__('Enabled', 'postify'),
 						'text_off'   => esc_html__('Disabled', 'postify'),
 						'text_width' => 100,
@@ -196,7 +196,7 @@ class PostifyFilterPost
 						'type'     => 'checkbox',
 						'class'    => 'postify_column_2 postify_advanced_filter',
 						'title'    => esc_html__('Filter Type', 'postify'),
-						'title_help' => '<div class="postify-info-label">' . esc_html__('Filter Type', 'postify') . '</div> <div>'.__('Enable <b>Keyword Search</b> to let visitors filter posts by search terms with a search bar. Enable <b>Advanced Filtering</b> to add filters such as categories, tags, timeframe, month and year.', 'postify').'</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'ajax-live-filter/?ref=1') . '">' . esc_html__('Demo', 'postify') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/filter-posts/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-label">' . esc_html__('Filter Type', 'postify') . '</div> <div>'.__('Enable <b>Keyword Search</b> to let visitors filter posts by search terms with a search bar. Enable <b>Advanced Filtering</b> to add filters such as categories, tags, timeframe, month and year.', 'postify').'</div>',
 						'subtitle' => esc_html__('Turn on the ways visitors can narrow this listing. Each one you enable adds its own settings below. They work together — enabling two gives visitors both.', 'postify'),
 						// Each option describes what it does, so the control renders as
 						// rows rather than three bare tickboxes whose labels are the only
@@ -232,7 +232,7 @@ class PostifyFilterPost
 										'type'       => 'text',
 										'title'      => esc_html__('Type Keyword', 'postify'),
 										'desc'   => esc_html__('Enter a keyword to display posts that match this keyword.', 'postify'),
-										'title_help' => '<div class="postify-info-content">' . esc_html__('Enter a keyword to search post titles and content.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/filter-posts/?ref=1#advanced-filtering-keyword-search') . '">' . esc_html__('Open Docs', 'postify') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'ajax-live-filter/') . '">' . esc_html__('Demo', 'postify') . '</a>',
+										'title_help' => '<div class="postify-info-content">' . esc_html__('Enter a keyword to search post titles and content.', 'postify') . '</div>',
 									),
 									array(
 										'id'         => 'add_search_filter_post',
@@ -426,7 +426,7 @@ class PostifyFilterPost
 												'subtitle' => esc_html__('How several selections combine: IN shows posts matching one of them, AND only posts matching every one.', 'postify'),
 												'type'    => 'select',
 												'title'   => esc_html__('Match', 'postify'),
-												'title_help' => '<div class="postify-info-contnet">' . esc_html__('IN - Show posts which belong to one or more of the terms', 'postify') . '<br>' . esc_html__('AND - Show posts which match all terms', 'postify') . '<br>' . esc_html__('NOT IN - Show posts which don\'t match the terms', 'postify') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/filter-posts/?ref=1#advanced-filtering-taxonomy') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+												'title_help' => '<div class="postify-info-contnet">' . esc_html__('IN - Show posts which belong to one or more of the terms', 'postify') . '<br>' . esc_html__('AND - Show posts which match all terms', 'postify') . '<br>' . esc_html__('NOT IN - Show posts which don\'t match the terms', 'postify') . '</div>',
 												'options' => array(
 													'IN'     => esc_html__('IN', 'postify'),
 													'AND'    => esc_html__('AND', 'postify'),
@@ -459,24 +459,20 @@ class PostifyFilterPost
 															'fl_btn'  => array(
 																'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/filter-type/button.svg',
 																'text'  => esc_html__('Button', 'postify'),
-																'option_demo_url' => POSTIFY_DEMO_URL . 'posts-carousel/#button',
 															),
 															'fl_dropdown' => array(
 																'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/filter-type/dropdown.svg',
 																'text'  => esc_html__('Dropdown', 'postify'),
-																'option_demo_url' => POSTIFY_DEMO_URL . 'ajax-live-filter/',
 																'pro_only' => true,
 															),
 															'fl_radio' => array(
 																'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/filter-type/radio.svg',
 																'text'  => esc_html__('Radio', 'postify'),
-																'option_demo_url' => POSTIFY_DEMO_URL . 'posts-list/',
 																'pro_only' => true,
 															),
 															'fl_checkbox' => array(
 																'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/filter-type/check.svg',
 																'text'  => esc_html__('Checkbox', 'postify'),
-																'option_demo_url' => POSTIFY_DEMO_URL . 'center-carousel/#checkbox',
 																'pro_only' => true,
 															),
 														),
@@ -684,7 +680,7 @@ class PostifyFilterPost
 					array(
 						'id'       => 'advance_filter_reset_button',
 						'type'     => 'switcher',
-						'title'    => esc_html__('Advance Filter Reset Button', 'postify'),
+						'title'    => esc_html__('Reset Filters Button', 'postify'),
 						'subtitle' => esc_html__('Enable to show a reset button for advanced filters.', 'postify'),
 						'text_on'  => esc_html__('Enabled', 'postify'),
 						'text_off' => esc_html__('Disabled', 'postify'),
@@ -714,7 +710,7 @@ class PostifyFilterPost
 					array(
 						'id'       => 'show_hide_filter_button',
 						'type'     => 'switcher',
-						'title'    => esc_html__('Show Hide Filter Button', 'postify'),
+						'title'    => esc_html__('Show/Hide Filters Toggle', 'postify'),
 						'subtitle' => esc_html__('Display a button to toggle the advanced filter panel.', 'postify'),
 						'text_on'  => esc_html__('Show', 'postify'),
 						'text_off' => esc_html__('Hide', 'postify'),
@@ -751,7 +747,7 @@ class PostifyFilterPost
 					array(
 						'id'       => 'show_hide_filter_button_background',
 						'type'     => 'color_group',
-						'title'    => esc_html__('Show Hide Filter Button Background', 'postify'),
+						'title'    => esc_html__('Show/Hide Toggle Colors', 'postify'),
 						'subtitle' => esc_html__('Set the color and hover color for the Show/Hide filter button.', 'postify'),
 						'options'  => array(
 							'text'       => esc_html__('Color', 'postify'),

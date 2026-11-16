@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Postify 2.0.0\n"
+"Project-Id-Version: Postify 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/postify\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-31T09:36:06+00:00\n"
+"POT-Creation-Date: 2026-11-16T14:57:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: postify\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: postify.php
-msgid "https://wp-plugins.themeatelier.net/postify/"
+msgid "https://wordpress.org/plugins/postify/"
 msgstr ""
 
 #. Description of the plugin
@@ -41,7 +41,7 @@ msgstr ""
 
 #: src/Admin/Admin.php:167
 #: src/Admin/Admin.php:168
-#: src/Admin/Admin.php:407
+#: src/Admin/Admin.php:408
 #: src/Admin/ElementBlock/Postify_Shortcode_Widget.php:49
 #: src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:72
 #: src/Admin/Views/PostifyMetaboxes.php:58
@@ -54,15 +54,15 @@ msgstr ""
 
 #: src/Admin/Admin.php:180
 #: src/Admin/Admin.php:181
-#: src/Admin/Admin.php:408
+#: src/Admin/Admin.php:409
 #: postify-admin/src/lib/navLinks.js:24
 #: postify-admin/src/pages/ViewsList.jsx:408
 msgid "All Layouts"
 msgstr ""
 
 #: src/Admin/Admin.php:188
-#: src/Admin/Admin.php:410
 #: src/Admin/Admin.php:411
+#: src/Admin/Admin.php:412
 #: postify-admin/src/lib/navLinks.js:25
 #: postify-admin/src/pages/ViewEditor.jsx:605
 msgid "Add New Layout"
@@ -74,6 +74,7 @@ msgstr ""
 #: src/Admin/Views/PostifyTools.php:117
 #: postify-admin/src/components/layout/SettingsRail.jsx:175
 #: postify-admin/src/components/layout/SettingsRail.jsx:272
+#: postify-admin/src/lib/helpContent.js:623
 #: postify-admin/src/lib/navLinks.js:28
 msgid "Settings"
 msgstr ""
@@ -81,6 +82,7 @@ msgstr ""
 #: src/Admin/Admin.php:190
 #: src/Admin/Views/PostifyTools.php:33
 #: src/Admin/Views/PostifyTools.php:44
+#: postify-admin/src/lib/helpContent.js:661
 #: postify-admin/src/lib/navLinks.js:29
 #: postify-admin/src/pages/Tools.jsx:74
 msgid "Tools"
@@ -91,12 +93,11 @@ msgstr ""
 #: postify-admin/src/components/layout/SettingsRail.jsx:247
 #: postify-admin/src/components/layout/SettingsRail.jsx:331
 #: postify-admin/src/lib/navLinks.js:30
-#: postify-admin/src/pages/Help.jsx:330
 msgid "Get Help"
 msgstr ""
 
 #: src/Admin/Admin.php:365
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1767
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1791
 msgid "Add New"
 msgstr ""
 
@@ -104,70 +105,70 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Admin.php:386
-#: postify-admin/src/pages/Help.jsx:114
-msgid "Documentation"
+#: src/Admin/Admin.php:387
+msgid "Help & documentation"
 msgstr ""
 
-#: src/Admin/Admin.php:405
+#: src/Admin/Admin.php:406
 #: src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:167
 msgid "Postify Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:406
+#: src/Admin/Admin.php:407
 #: src/Includes/Postify.php:177
 #: postify-admin/src/components/RichTextEditor.jsx:248
+#: postify-admin/src/lib/helpContent.js:685
 #: postify-admin/src/pages/ViewsList.jsx:624
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:409
+#: src/Admin/Admin.php:410
 #: postify-admin/src/pages/ViewsList.jsx:423
 msgid "Add Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:412
+#: src/Admin/Admin.php:413
 msgid "Edit Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:413
+#: src/Admin/Admin.php:414
 msgid "View Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:414
+#: src/Admin/Admin.php:415
 msgid "Postify Generator"
 msgstr ""
 
-#: src/Admin/Admin.php:415
+#: src/Admin/Admin.php:416
 msgid "Search Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:416
+#: src/Admin/Admin.php:417
 msgid "Parent Generated Shortcode:"
 msgstr ""
 
-#: src/Admin/Admin.php:417
+#: src/Admin/Admin.php:418
 msgid "No Shortcode found."
 msgstr ""
 
-#: src/Admin/Admin.php:418
+#: src/Admin/Admin.php:419
 msgid "No Shortcode found in Trash."
 msgstr ""
 
-#: src/Admin/Admin.php:425
 #: src/Admin/Admin.php:426
+#: src/Admin/Admin.php:427
 msgid "Postify Shortcode"
 msgstr ""
 
 #. translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link
-#: src/Admin/Admin.php:482
+#: src/Admin/Admin.php:483
 #, php-format
 msgid "Enjoying %1$sPostify?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊"
 msgstr ""
 
 #: src/Admin/ElementBlock/Postify_Shortcode_Widget.php:112
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:138
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:177
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:136
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:175
 #: src/Admin/Views/Settings/PostifyColorScheme.php:323
 msgid "Content"
 msgstr ""
@@ -227,11 +228,11 @@ msgstr ""
 msgid "(no title) #%d"
 msgstr ""
 
-#: src/Admin/Rest/AbstractRestController.php:667
+#: src/Admin/Rest/AbstractRestController.php:671
 msgid "Original uploaded image"
 msgstr ""
 
-#: src/Admin/Rest/AbstractRestController.php:668
+#: src/Admin/Rest/AbstractRestController.php:672
 msgid "Set custom size"
 msgstr ""
 
@@ -318,6 +319,7 @@ msgid "Settings imported successfully."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:29
+#: postify-admin/src/lib/helpContent.js:461
 msgid "Carousel Controls"
 msgstr ""
 
@@ -340,7 +342,7 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:55
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:82
-#: src/Admin/Views/Generator/PostifyFilterPost.php:585
+#: src/Admin/Views/Generator/PostifyFilterPost.php:581
 #: postify-admin/src/components/fields/FieldRenderer.jsx:903
 msgid "Large Desktop"
 msgstr ""
@@ -349,15 +351,15 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:82
 #: src/Admin/Views/Generator/PostifyDisplay.php:83
-#: src/Admin/Views/Generator/PostifyFilterPost.php:585
-#: src/Admin/Views/Generator/PostifyFilterPost.php:586
+#: src/Admin/Views/Generator/PostifyFilterPost.php:581
+#: src/Admin/Views/Generator/PostifyFilterPost.php:582
 msgid "width"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:55
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:82
-#: src/Admin/Views/Generator/PostifyFilterPost.php:585
+#: src/Admin/Views/Generator/PostifyFilterPost.php:581
 #: postify-admin/src/components/fields/FieldRenderer.jsx:904
 #: postify-admin/src/pages/ViewEditor.jsx:61
 msgid "Desktop"
@@ -366,7 +368,7 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:55
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:82
-#: src/Admin/Views/Generator/PostifyFilterPost.php:585
+#: src/Admin/Views/Generator/PostifyFilterPost.php:581
 #: postify-admin/src/components/fields/FieldRenderer.jsx:905
 #: postify-admin/src/pages/ViewEditor.jsx:62
 msgid "Tablet"
@@ -375,7 +377,7 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:55
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:83
-#: src/Admin/Views/Generator/PostifyFilterPost.php:586
+#: src/Admin/Views/Generator/PostifyFilterPost.php:582
 #: postify-admin/src/components/fields/FieldRenderer.jsx:908
 msgid "Mobile Landscape"
 msgstr ""
@@ -383,7 +385,7 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:55
 #: src/Admin/Views/Generator/PostifyCarousel.php:71
 #: src/Admin/Views/Generator/PostifyDisplay.php:83
-#: src/Admin/Views/Generator/PostifyFilterPost.php:586
+#: src/Admin/Views/Generator/PostifyFilterPost.php:582
 #: postify-admin/src/components/fields/FieldRenderer.jsx:911
 #: postify-admin/src/pages/ViewEditor.jsx:63
 msgid "Mobile"
@@ -434,16 +436,16 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:468
 #: src/Admin/Views/Generator/PostifyCarousel.php:479
 #: src/Admin/Views/Generator/PostifyCarousel.php:490
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:199
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:197
 #: src/Admin/Views/Generator/PostifyDisplay.php:112
 #: src/Admin/Views/Generator/PostifyDisplay.php:224
-#: src/Admin/Views/Generator/PostifyDisplay.php:425
-#: src/Admin/Views/Generator/PostifyDisplay.php:516
-#: src/Admin/Views/Generator/PostifyDisplay.php:1411
-#: src/Admin/Views/Generator/PostifyDisplay.php:1608
+#: src/Admin/Views/Generator/PostifyDisplay.php:435
+#: src/Admin/Views/Generator/PostifyDisplay.php:526
+#: src/Admin/Views/Generator/PostifyDisplay.php:1405
+#: src/Admin/Views/Generator/PostifyDisplay.php:1604
 #: src/Admin/Views/Generator/PostifyFilterPost.php:185
-#: src/Admin/Views/Generator/PostifyFilterPost.php:689
-#: src/Admin/Views/Generator/PostifyTimeline.php:100
+#: src/Admin/Views/Generator/PostifyFilterPost.php:685
+#: src/Admin/Views/Generator/PostifyTimeline.php:92
 #: src/Admin/Views/Settings/PostifyAccessibility.php:35
 msgid "Enabled"
 msgstr ""
@@ -457,16 +459,16 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:469
 #: src/Admin/Views/Generator/PostifyCarousel.php:480
 #: src/Admin/Views/Generator/PostifyCarousel.php:491
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:200
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:198
 #: src/Admin/Views/Generator/PostifyDisplay.php:113
 #: src/Admin/Views/Generator/PostifyDisplay.php:225
-#: src/Admin/Views/Generator/PostifyDisplay.php:426
-#: src/Admin/Views/Generator/PostifyDisplay.php:517
-#: src/Admin/Views/Generator/PostifyDisplay.php:1412
-#: src/Admin/Views/Generator/PostifyDisplay.php:1609
+#: src/Admin/Views/Generator/PostifyDisplay.php:436
+#: src/Admin/Views/Generator/PostifyDisplay.php:527
+#: src/Admin/Views/Generator/PostifyDisplay.php:1406
+#: src/Admin/Views/Generator/PostifyDisplay.php:1605
 #: src/Admin/Views/Generator/PostifyFilterPost.php:186
-#: src/Admin/Views/Generator/PostifyFilterPost.php:690
-#: src/Admin/Views/Generator/PostifyTimeline.php:101
+#: src/Admin/Views/Generator/PostifyFilterPost.php:686
+#: src/Admin/Views/Generator/PostifyTimeline.php:93
 #: src/Admin/Views/Settings/PostifyAccessibility.php:36
 msgid "Disabled"
 msgstr ""
@@ -508,7 +510,7 @@ msgid "Loading"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:178
-#: src/Admin/Views/Generator/PostifyDisplay.php:513
+#: src/Admin/Views/Generator/PostifyDisplay.php:523
 msgid "Lazy Load"
 msgstr ""
 
@@ -595,6 +597,7 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:269
 #: src/Admin/Views/Generator/PostifyCarousel.php:276
 #: src/Admin/Views/Settings/PostifyColorScheme.php:301
+#: postify-admin/src/lib/helpContent.js:493
 msgid "Navigation"
 msgstr ""
 
@@ -604,58 +607,58 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:279
 #: src/Admin/Views/Generator/PostifyCarousel.php:377
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:115
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:123
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:131
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:139
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:147
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:155
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:113
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:121
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:129
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:137
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:145
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:153
 #: src/Admin/Views/Generator/PostifyDisplay.php:54
-#: src/Admin/Views/Generator/PostifyDisplay.php:356
-#: src/Admin/Views/Generator/PostifyDisplay.php:559
-#: src/Admin/Views/Generator/PostifyDisplay.php:645
-#: src/Admin/Views/Generator/PostifyDisplay.php:676
-#: src/Admin/Views/Generator/PostifyDisplay.php:823
-#: src/Admin/Views/Generator/PostifyDisplay.php:907
-#: src/Admin/Views/Generator/PostifyDisplay.php:1031
-#: src/Admin/Views/Generator/PostifyDisplay.php:1176
-#: src/Admin/Views/Generator/PostifyDisplay.php:1212
-#: src/Admin/Views/Generator/PostifyDisplay.php:1229
-#: src/Admin/Views/Generator/PostifyDisplay.php:1444
-#: src/Admin/Views/Generator/PostifyDisplay.php:1481
-#: src/Admin/Views/Generator/PostifyDisplay.php:1494
-#: src/Admin/Views/Generator/PostifyDisplay.php:1509
-#: src/Admin/Views/Generator/PostifyDisplay.php:1567
-#: src/Admin/Views/Generator/PostifyFilterPost.php:719
+#: src/Admin/Views/Generator/PostifyDisplay.php:366
+#: src/Admin/Views/Generator/PostifyDisplay.php:569
+#: src/Admin/Views/Generator/PostifyDisplay.php:655
+#: src/Admin/Views/Generator/PostifyDisplay.php:686
+#: src/Admin/Views/Generator/PostifyDisplay.php:833
+#: src/Admin/Views/Generator/PostifyDisplay.php:917
+#: src/Admin/Views/Generator/PostifyDisplay.php:1041
+#: src/Admin/Views/Generator/PostifyDisplay.php:1186
+#: src/Admin/Views/Generator/PostifyDisplay.php:1222
+#: src/Admin/Views/Generator/PostifyDisplay.php:1239
+#: src/Admin/Views/Generator/PostifyDisplay.php:1438
+#: src/Admin/Views/Generator/PostifyDisplay.php:1475
+#: src/Admin/Views/Generator/PostifyDisplay.php:1488
+#: src/Admin/Views/Generator/PostifyDisplay.php:1503
+#: src/Admin/Views/Generator/PostifyDisplay.php:1563
+#: src/Admin/Views/Generator/PostifyFilterPost.php:715
 msgid "Show"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:280
 #: src/Admin/Views/Generator/PostifyCarousel.php:378
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:116
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:124
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:132
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:140
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:148
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:156
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:114
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:122
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:130
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:138
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:146
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:154
 #: src/Admin/Views/Generator/PostifyDisplay.php:55
-#: src/Admin/Views/Generator/PostifyDisplay.php:357
-#: src/Admin/Views/Generator/PostifyDisplay.php:560
-#: src/Admin/Views/Generator/PostifyDisplay.php:646
-#: src/Admin/Views/Generator/PostifyDisplay.php:677
-#: src/Admin/Views/Generator/PostifyDisplay.php:824
-#: src/Admin/Views/Generator/PostifyDisplay.php:908
-#: src/Admin/Views/Generator/PostifyDisplay.php:1032
-#: src/Admin/Views/Generator/PostifyDisplay.php:1177
-#: src/Admin/Views/Generator/PostifyDisplay.php:1213
-#: src/Admin/Views/Generator/PostifyDisplay.php:1230
-#: src/Admin/Views/Generator/PostifyDisplay.php:1445
-#: src/Admin/Views/Generator/PostifyDisplay.php:1482
-#: src/Admin/Views/Generator/PostifyDisplay.php:1495
-#: src/Admin/Views/Generator/PostifyDisplay.php:1510
-#: src/Admin/Views/Generator/PostifyDisplay.php:1568
+#: src/Admin/Views/Generator/PostifyDisplay.php:367
+#: src/Admin/Views/Generator/PostifyDisplay.php:570
+#: src/Admin/Views/Generator/PostifyDisplay.php:656
+#: src/Admin/Views/Generator/PostifyDisplay.php:687
+#: src/Admin/Views/Generator/PostifyDisplay.php:834
+#: src/Admin/Views/Generator/PostifyDisplay.php:918
+#: src/Admin/Views/Generator/PostifyDisplay.php:1042
+#: src/Admin/Views/Generator/PostifyDisplay.php:1187
+#: src/Admin/Views/Generator/PostifyDisplay.php:1223
+#: src/Admin/Views/Generator/PostifyDisplay.php:1240
+#: src/Admin/Views/Generator/PostifyDisplay.php:1439
+#: src/Admin/Views/Generator/PostifyDisplay.php:1476
+#: src/Admin/Views/Generator/PostifyDisplay.php:1489
+#: src/Admin/Views/Generator/PostifyDisplay.php:1504
+#: src/Admin/Views/Generator/PostifyDisplay.php:1564
 #: src/Admin/Views/Generator/PostifyFilterPost.php:129
-#: src/Admin/Views/Generator/PostifyFilterPost.php:720
+#: src/Admin/Views/Generator/PostifyFilterPost.php:716
 msgid "Hide"
 msgstr ""
 
@@ -733,7 +736,7 @@ msgid "Control the border radius of navigation arrow backgrounds."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:352
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:220
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:218
 msgid "Navigation Color"
 msgstr ""
 
@@ -744,13 +747,13 @@ msgstr ""
 #: src/Admin/Views/Generator/PostifyCarousel.php:355
 #: src/Admin/Views/Generator/PostifyCarousel.php:407
 #: src/Admin/Views/Generator/PostifyCarousel.php:416
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:169
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:212
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:224
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:167
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:210
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:222
 #: src/Admin/Views/Generator/PostifyDisplay.php:195
 #: src/Admin/Views/Generator/PostifyDisplay.php:210
-#: src/Admin/Views/Generator/PostifyDisplay.php:1111
-#: src/Admin/Views/Generator/PostifyFilterPost.php:757
+#: src/Admin/Views/Generator/PostifyDisplay.php:1121
+#: src/Admin/Views/Generator/PostifyFilterPost.php:753
 #: src/Admin/Views/Settings/PostifyColorScheme.php:71
 #: src/Admin/Views/Settings/PostifyColorScheme.php:93
 #: src/Admin/Views/Settings/PostifyColorScheme.php:115
@@ -771,12 +774,12 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:356
 #: src/Admin/Views/Generator/PostifyCarousel.php:417
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:213
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:225
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:211
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:223
 #: src/Admin/Views/Generator/PostifyDisplay.php:196
 #: src/Admin/Views/Generator/PostifyDisplay.php:211
-#: src/Admin/Views/Generator/PostifyDisplay.php:1112
-#: src/Admin/Views/Generator/PostifyFilterPost.php:758
+#: src/Admin/Views/Generator/PostifyDisplay.php:1122
+#: src/Admin/Views/Generator/PostifyFilterPost.php:754
 #: src/Admin/Views/Settings/PostifyColorScheme.php:72
 #: src/Admin/Views/Settings/PostifyColorScheme.php:94
 #: src/Admin/Views/Settings/PostifyColorScheme.php:116
@@ -788,20 +791,20 @@ msgstr ""
 #: src/Admin/Views/Settings/PostifyColorScheme.php:369
 #: src/Admin/Views/Settings/PostifyColorScheme.php:405
 #: src/Admin/Views/Settings/PostifyColorScheme.php:420
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1276
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1296
 msgid "Hover Color"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:357
 #: src/Admin/Views/Generator/PostifyCarousel.php:418
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:226
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:224
 #: src/Admin/Views/Generator/PostifyDisplay.php:192
-#: src/Admin/Views/Generator/PostifyDisplay.php:943
-#: src/Admin/Views/Generator/PostifyDisplay.php:1113
-#: src/Admin/Views/Generator/PostifyDisplay.php:1679
-#: src/Admin/Views/Generator/PostifyDisplay.php:1694
-#: src/Admin/Views/Generator/PostifyFilterPost.php:505
-#: src/Admin/Views/Generator/PostifyFilterPost.php:759
+#: src/Admin/Views/Generator/PostifyDisplay.php:953
+#: src/Admin/Views/Generator/PostifyDisplay.php:1123
+#: src/Admin/Views/Generator/PostifyDisplay.php:1675
+#: src/Admin/Views/Generator/PostifyDisplay.php:1690
+#: src/Admin/Views/Generator/PostifyFilterPost.php:501
+#: src/Admin/Views/Generator/PostifyFilterPost.php:755
 #: src/Admin/Views/Settings/PostifyColorScheme.php:53
 #: src/Admin/Views/Settings/PostifyColorScheme.php:73
 #: src/Admin/Views/Settings/PostifyColorScheme.php:95
@@ -816,11 +819,11 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:358
 #: src/Admin/Views/Generator/PostifyCarousel.php:419
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:227
-#: src/Admin/Views/Generator/PostifyDisplay.php:944
-#: src/Admin/Views/Generator/PostifyDisplay.php:1114
-#: src/Admin/Views/Generator/PostifyDisplay.php:1695
-#: src/Admin/Views/Generator/PostifyFilterPost.php:760
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:225
+#: src/Admin/Views/Generator/PostifyDisplay.php:954
+#: src/Admin/Views/Generator/PostifyDisplay.php:1124
+#: src/Admin/Views/Generator/PostifyDisplay.php:1691
+#: src/Admin/Views/Generator/PostifyFilterPost.php:756
 #: src/Admin/Views/Settings/PostifyColorScheme.php:74
 #: src/Admin/Views/Settings/PostifyColorScheme.php:96
 #: src/Admin/Views/Settings/PostifyColorScheme.php:132
@@ -833,8 +836,8 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:359
 #: src/Admin/Views/Generator/PostifyDisplay.php:125
-#: src/Admin/Views/Generator/PostifyDisplay.php:458
-#: src/Admin/Views/Generator/PostifyFilterPost.php:503
+#: src/Admin/Views/Generator/PostifyDisplay.php:468
+#: src/Admin/Views/Generator/PostifyFilterPost.php:499
 #: src/Admin/Views/Settings/PostifyColorScheme.php:51
 #: src/Admin/Views/Settings/PostifyColorScheme.php:244
 msgid "Border"
@@ -847,9 +850,10 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:367
 #: src/Admin/Views/Generator/PostifyCarousel.php:374
-#: src/Admin/Views/Generator/PostifyDisplay.php:1593
-#: src/Admin/Views/Generator/PostifyDisplay.php:1606
+#: src/Admin/Views/Generator/PostifyDisplay.php:1589
+#: src/Admin/Views/Generator/PostifyDisplay.php:1602
 #: src/Admin/Views/Settings/PostifyColorScheme.php:157
+#: postify-admin/src/lib/helpContent.js:500
 msgid "Pagination"
 msgstr ""
 
@@ -858,7 +862,8 @@ msgid "Show or hide the carousel pagination indicators."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:387
-#: src/Admin/Views/Generator/PostifyDisplay.php:1618
+#: src/Admin/Views/Generator/PostifyDisplay.php:1614
+#: postify-admin/src/lib/helpContent.js:434
 msgid "Pagination Type"
 msgstr ""
 
@@ -875,7 +880,7 @@ msgid "Number"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:400
-#: src/Admin/Views/Generator/PostifyDisplay.php:1672
+#: src/Admin/Views/Generator/PostifyDisplay.php:1668
 msgid "Pagination Color"
 msgstr ""
 
@@ -897,6 +902,7 @@ msgid "Enable dynamic pagination bullets for better navigation with large slide 
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyCarousel.php:437
+#: postify-admin/src/lib/helpContent.js:507
 msgid "Miscellaneous"
 msgstr ""
 
@@ -941,6 +947,7 @@ msgid "Navigate carousel slides using the mouse wheel."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDetailSettings.php:29
+#: postify-admin/src/lib/helpContent.js:548
 msgid "Detail Page Settings"
 msgstr ""
 
@@ -949,6 +956,7 @@ msgid "Where The Post Opens"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDetailSettings.php:39
+#: postify-admin/src/lib/helpContent.js:555
 msgid "Detail Page Link Type"
 msgstr ""
 
@@ -971,8 +979,8 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDetailSettings.php:45
 #: src/Admin/Views/Generator/PostifyDisplay.php:244
-#: src/Admin/Views/Generator/PostifyDisplay.php:720
-#: src/Admin/Views/Generator/PostifyDisplay.php:1100
+#: src/Admin/Views/Generator/PostifyDisplay.php:730
+#: src/Admin/Views/Generator/PostifyDisplay.php:1110
 msgid "Custom"
 msgstr ""
 
@@ -1020,137 +1028,137 @@ msgstr ""
 msgid "Single Popup"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:88
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:87
 msgid "Multi Popup"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:99
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:97
 msgid "Popup Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:100
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:98
 msgid "Show or hide elements in the popup they are also sortable."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:114
-#: src/Admin/Views/Generator/PostifyDisplay.php:438
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:112
+#: src/Admin/Views/Generator/PostifyDisplay.php:448
 msgid "Image"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:122
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:174
-#: src/Admin/Views/Generator/PostifyDisplay.php:558
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:120
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:172
+#: src/Admin/Views/Generator/PostifyDisplay.php:568
 #: src/Admin/Views/Generator/PostifyFilterPost.php:147
-#: src/Admin/Views/Generator/PostifyTypography.php:76
+#: src/Admin/Views/Generator/PostifyTypography.php:69
 #: src/Admin/Views/Settings/PostifyColorScheme.php:320
 #: src/Includes/Postify.php:176
 #: postify-admin/src/pages/ViewsList.jsx:619
 msgid "Title"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:130
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:128
 msgid "Meta Data"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:146
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:144
 msgid "Social Share"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:154
-#: src/Admin/Views/Generator/PostifyDisplay.php:1168
-#: src/Admin/Views/Generator/PostifyDisplay.php:1192
-#: src/Admin/Views/Generator/PostifyTypography.php:177
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:152
+#: src/Admin/Views/Generator/PostifyDisplay.php:1178
+#: src/Admin/Views/Generator/PostifyDisplay.php:1202
+#: src/Admin/Views/Generator/PostifyTypography.php:170
 msgid "Custom Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:164
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:162
 msgid "Popup Colours"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:170
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:168
 msgid "Set individual text colors for the popup element fields."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:175
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:173
 #: src/Admin/Views/Settings/PostifyColorScheme.php:321
 msgid "Meta"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:176
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:174
 #: src/Admin/Views/Settings/PostifyColorScheme.php:322
 msgid "Meta Hover"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:183
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:181
 msgid "Background Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:184
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:182
 msgid "Set the background color for the popup window."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:190
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:188
 msgid "Overlay Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:191
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:189
 msgid "Set the color and opacity of the overlay behind the popup."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:197
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:195
 msgid "Close Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:198
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:196
 msgid "Enable/Disable popup close button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:208
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:206
 msgid "Close Button Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:209
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:207
 msgid "Set the normal and hover colors of the popup close button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:221
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:219
 msgid "Customize the navigation background & colors for multi-popups."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:234
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:232
 msgid "Popup Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:239
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:237
 msgid "Maximum Width"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:240
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:238
 msgid "Set the maximum width for the popup."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:257
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:255
 msgid "Maximum Height"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:258
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:256
 msgid "Set the maximum height for the popup."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:274
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:272
 msgid "Custom Link"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:280
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:278
 msgid "Select Custom Field"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:281
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:279
 msgid "The custom field holding the link. Each post opens the URL stored in this field, falling back to its own page when the value is not a URL."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDetailSettings.php:285
-#: src/Admin/Views/Generator/PostifyDisplay.php:1197
+#: src/Admin/Views/Generator/PostifyDetailSettings.php:283
+#: src/Admin/Views/Generator/PostifyDisplay.php:1207
 msgid "No custom field found."
 msgstr ""
 
@@ -1163,7 +1171,8 @@ msgid "General"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:47
-#: src/Admin/Views/Generator/PostifyTypography.php:50
+#: src/Admin/Views/Generator/PostifyTypography.php:43
+#: postify-admin/src/lib/helpContent.js:279
 msgid "Section Title"
 msgstr ""
 
@@ -1188,6 +1197,7 @@ msgid "Columns & Spacing"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:80
+#: postify-admin/src/lib/helpContent.js:286
 msgid "Column(s)"
 msgstr ""
 
@@ -1196,7 +1206,8 @@ msgid "Set number of column(s) in different devices for responsive view."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:97
-#: src/Admin/Views/Generator/PostifyFilterPost.php:599
+#: src/Admin/Views/Generator/PostifyFilterPost.php:595
+#: postify-admin/src/lib/helpContent.js:293
 msgid "Margin Between Columns"
 msgstr ""
 
@@ -1205,6 +1216,7 @@ msgid "Space between one post and the next."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:109
+#: postify-admin/src/lib/helpContent.js:297
 msgid "Same Height"
 msgstr ""
 
@@ -1221,7 +1233,7 @@ msgid "Set border for the item."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:140
-#: src/Admin/Views/Generator/PostifyDisplay.php:470
+#: src/Admin/Views/Generator/PostifyDisplay.php:480
 msgid "Border Radius"
 msgstr ""
 
@@ -1254,7 +1266,7 @@ msgid "Space between an post's border and its contents."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:193
-#: src/Admin/Views/Generator/PostifyDisplay.php:1287
+#: src/Admin/Views/Generator/PostifyDisplay.php:1297
 msgid "Set background color for the item."
 msgstr ""
 
@@ -1271,6 +1283,7 @@ msgid "Behaviour"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:222
+#: postify-admin/src/lib/helpContent.js:318
 msgid "Preloader"
 msgstr ""
 
@@ -1283,6 +1296,7 @@ msgid "Template Styles"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:240
+#: postify-admin/src/lib/helpContent.js:341
 msgid "Template Type"
 msgstr ""
 
@@ -1292,30 +1306,6 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:242
 msgid "Custom lets you fully control the layout. Pre-made Templates provide ready-to-use designs you can customize."
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:242
-#: src/Admin/Views/Generator/PostifyDisplay.php:300
-#: src/Admin/Views/Generator/PostifyDisplay.php:340
-#: src/Admin/Views/Generator/PostifyDisplay.php:1297
-#: src/Admin/Views/Generator/PostifyFilterPost.php:52
-#: src/Admin/Views/Generator/PostifyFilterPost.php:173
-#: src/Admin/Views/Generator/PostifyFilterPost.php:184
-#: src/Admin/Views/Generator/PostifyFilterPost.php:199
-#: src/Admin/Views/Generator/PostifyFilterPost.php:235
-#: src/Admin/Views/Generator/PostifyFilterPost.php:429
-#: src/Admin/Views/Generator/PostifyTypography.php:52
-#: src/Admin/Views/Settings/PostifyAccessibility.php:39
-#: src/Admin/Views/Settings/PostifyAdvanced.php:43
-#: src/Admin/Views/Settings/PostifyColorScheme.php:47
-#: src/Admin/Views/Settings/PostifyColorScheme.php:91
-#: src/Admin/Views/Settings/PostifyColorScheme.php:163
-#: src/Admin/Views/Settings/PostifyColorScheme.php:213
-#: src/Admin/Views/Settings/PostifyColorScheme.php:231
-#: src/Admin/Views/Settings/PostifyColorScheme.php:296
-#: src/Admin/Views/Settings/PostifyColorScheme.php:318
-#: src/Admin/Views/Settings/PostifyColorScheme.php:388
-msgid "Open Docs"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:245
@@ -1331,1169 +1321,1170 @@ msgid "Choose where the post content will be positioned in the layout."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:259
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1246
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1247
 msgid "Default"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:264
+#: src/Admin/Views/Generator/PostifyDisplay.php:263
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1261
 msgid "Right"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:269
+#: src/Admin/Views/Generator/PostifyDisplay.php:267
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1259
 msgid "Left"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:274
+#: src/Admin/Views/Generator/PostifyDisplay.php:271
 msgid "Overlay"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:284
-#: src/Admin/Views/Generator/PostifyDisplay.php:1134
-#: src/Admin/Views/Generator/PostifyDisplay.php:1324
-#: src/Admin/Views/Generator/PostifyDisplay.php:1727
+#: src/Admin/Views/Generator/PostifyDisplay.php:280
+#: src/Admin/Views/Generator/PostifyDisplay.php:1144
+#: src/Admin/Views/Generator/PostifyDisplay.php:1318
+#: src/Admin/Views/Generator/PostifyDisplay.php:1723
 #: src/Admin/Views/Generator/PostifyFilterPost.php:265
-#: src/Admin/Views/Generator/PostifyFilterPost.php:539
+#: src/Admin/Views/Generator/PostifyFilterPost.php:535
 msgid "Alignment"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:285
+#: src/Admin/Views/Generator/PostifyDisplay.php:281
 msgid "Set the alignment for post."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:299
-msgid "Template Style Minimal List"
+#: src/Admin/Views/Generator/PostifyDisplay.php:295
+#: src/Admin/Views/Generator/PostifyDisplay.php:312
+msgid "Template Style"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:300
-#: src/Admin/Views/Generator/PostifyDisplay.php:1297
+#: src/Admin/Views/Generator/PostifyDisplay.php:296
+#: src/Admin/Views/Generator/PostifyDisplay.php:313
 msgid "Choose from available ready-made templates to control how posts are displayed."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:300
-#: src/Admin/Views/Generator/PostifyDisplay.php:340
-#: src/Admin/Views/Generator/PostifyDisplay.php:1297
-#: src/Admin/Views/Generator/PostifyFilterPost.php:199
-#: src/Admin/Views/Generator/PostifyFilterPost.php:235
-#: postify-admin/src/components/fields/FieldRenderer.jsx:645
-#: postify-admin/src/components/fields/FieldRenderer.jsx:661
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1920
-msgid "Demo"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:301
-#: src/Admin/Views/Generator/PostifyDisplay.php:1298
+#: src/Admin/Views/Generator/PostifyDisplay.php:297
 msgid "Select which template style you want to display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:303
-#: src/Admin/Views/Generator/PostifyDisplay.php:1300
-msgid "Template One"
+#: src/Admin/Views/Generator/PostifyDisplay.php:299
+msgid "Template One — Date strip"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:304
-#: src/Admin/Views/Generator/PostifyDisplay.php:1301
-msgid "Template Two"
+#: src/Admin/Views/Generator/PostifyDisplay.php:300
+msgid "Template Two — Compact thumbnail"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:305
-#: src/Admin/Views/Generator/PostifyDisplay.php:1302
-msgid "Template Three"
+#: src/Admin/Views/Generator/PostifyDisplay.php:301
+msgid "Template Three — Agenda"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:306
-msgid "Template Four"
+#: src/Admin/Views/Generator/PostifyDisplay.php:302
+msgid "Template Four — Index table"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:315
-msgid "Content Position"
+#: src/Admin/Views/Generator/PostifyDisplay.php:314
+msgid "Classic card: date and category on the image. Editorial: date band and arrow link. Date badge: badge overlapping the image and a solid button."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:316
+#: postify-admin/src/lib/helpContent.js:348
+msgid "Template One — Classic card"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:317
+#: postify-admin/src/lib/helpContent.js:355
+msgid "Template Two — Editorial"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:318
+#: postify-admin/src/lib/helpContent.js:362
+msgid "Template Three — Date badge"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:327
+msgid "Content Position"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:328
 msgid "Set a position for the post content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:320
+#: src/Admin/Views/Generator/PostifyDisplay.php:332
 msgid "Left Image"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:325
+#: src/Admin/Views/Generator/PostifyDisplay.php:336
 msgid "Right Image"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:339
+#: src/Admin/Views/Generator/PostifyDisplay.php:349
 #: src/Admin/Views/Settings/PostifyColorScheme.php:85
 msgid "Content Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:340
+#: src/Admin/Views/Generator/PostifyDisplay.php:350
 msgid "Drag and drop elements to reorder them, and enable or disable items to control what appears in the post layout."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:350
+#: src/Admin/Views/Generator/PostifyDisplay.php:360
 msgid "Post Thumbnail"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:355
+#: src/Admin/Views/Generator/PostifyDisplay.php:365
 msgid "Thumbnail"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:364
-#: src/Admin/Views/Generator/PostifyDisplay.php:394
+#: src/Admin/Views/Generator/PostifyDisplay.php:374
+#: src/Admin/Views/Generator/PostifyDisplay.php:404
 msgid "Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:371
-#: src/Admin/Views/Generator/PostifyDisplay.php:401
-#: src/Admin/Views/Generator/PostifyDisplay.php:1347
-#: src/Admin/Views/Generator/PostifyDisplay.php:1382
+#: src/Admin/Views/Generator/PostifyDisplay.php:381
+#: src/Admin/Views/Generator/PostifyDisplay.php:411
+#: src/Admin/Views/Generator/PostifyDisplay.php:1341
+#: src/Admin/Views/Generator/PostifyDisplay.php:1376
 msgid "Custom Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:372
-#: src/Admin/Views/Generator/PostifyDisplay.php:402
-#: src/Admin/Views/Generator/PostifyDisplay.php:1348
-#: src/Admin/Views/Generator/PostifyDisplay.php:1383
+#: src/Admin/Views/Generator/PostifyDisplay.php:382
+#: src/Admin/Views/Generator/PostifyDisplay.php:412
+#: src/Admin/Views/Generator/PostifyDisplay.php:1342
+#: src/Admin/Views/Generator/PostifyDisplay.php:1377
 msgid "Set custom width and height, choose crop style."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:385
-#: src/Admin/Views/Generator/PostifyDisplay.php:415
-#: src/Admin/Views/Generator/PostifyDisplay.php:1364
-#: src/Admin/Views/Generator/PostifyDisplay.php:1399
+#: src/Admin/Views/Generator/PostifyDisplay.php:395
+#: src/Admin/Views/Generator/PostifyDisplay.php:425
+#: src/Admin/Views/Generator/PostifyDisplay.php:1358
+#: src/Admin/Views/Generator/PostifyDisplay.php:1393
 msgid "Hard-crop"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:424
-#: src/Admin/Views/Generator/PostifyDisplay.php:1410
+#: src/Admin/Views/Generator/PostifyDisplay.php:434
+#: src/Admin/Views/Generator/PostifyDisplay.php:1404
 msgid "Load 2x Resolution Image in Retina Display"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:435
+#: src/Admin/Views/Generator/PostifyDisplay.php:445
 msgid "Replace With"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:436
+#: src/Admin/Views/Generator/PostifyDisplay.php:446
 msgid "This will replace your default/featured image with the first resource (image/video/audio) from content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:439
+#: src/Admin/Views/Generator/PostifyDisplay.php:449
 msgid "Video"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:440
+#: src/Admin/Views/Generator/PostifyDisplay.php:450
 msgid "Audio"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:449
+#: src/Admin/Views/Generator/PostifyDisplay.php:459
 msgid "If no featured image found"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:450
+#: src/Admin/Views/Generator/PostifyDisplay.php:460
 msgid "Even featured image was found"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:471
+#: src/Admin/Views/Generator/PostifyDisplay.php:481
 msgid "Set border radius for the thumbnail."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:485
+#: src/Admin/Views/Generator/PostifyDisplay.php:495
 msgid "Zoom Effect"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:486
+#: src/Admin/Views/Generator/PostifyDisplay.php:496
 msgid "Choose a zoom effect for the thumbnail."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:488
+#: src/Admin/Views/Generator/PostifyDisplay.php:498
 msgid "None"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:489
+#: src/Admin/Views/Generator/PostifyDisplay.php:499
 msgid "Zoom In"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:490
+#: src/Admin/Views/Generator/PostifyDisplay.php:500
 msgid "Zoom Out"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:498
+#: src/Admin/Views/Generator/PostifyDisplay.php:508
 msgid "Image Mode"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:499
+#: src/Admin/Views/Generator/PostifyDisplay.php:509
 msgid "Choose grayscale effect for the thumbnail."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:501
+#: src/Admin/Views/Generator/PostifyDisplay.php:511
 msgid "Normal"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:502
+#: src/Admin/Views/Generator/PostifyDisplay.php:512
 msgid "Grayscale and normal on hover"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:503
+#: src/Admin/Views/Generator/PostifyDisplay.php:513
 msgid "Grayscale on hover"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:504
+#: src/Admin/Views/Generator/PostifyDisplay.php:514
 msgid "Always grayscale"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:514
+#: src/Admin/Views/Generator/PostifyDisplay.php:524
 msgid "Defer image loading to improve performance."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:524
+#: src/Admin/Views/Generator/PostifyDisplay.php:534
 msgid "Thumbnail Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:531
-#: src/Admin/Views/Generator/PostifyDisplay.php:1148
-#: src/Admin/Views/Generator/PostifyDisplay.php:1263
-#: src/Admin/Views/Generator/PostifyFilterPost.php:601
+#: src/Admin/Views/Generator/PostifyDisplay.php:541
+#: src/Admin/Views/Generator/PostifyDisplay.php:1158
+#: src/Admin/Views/Generator/PostifyDisplay.php:1273
+#: src/Admin/Views/Generator/PostifyFilterPost.php:597
 msgid "Margin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:532
+#: src/Admin/Views/Generator/PostifyDisplay.php:542
 msgid "Set margin around the thumbnail."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:553
-#: src/Admin/Views/Generator/PostifyDisplay.php:1442
+#: src/Admin/Views/Generator/PostifyDisplay.php:563
+#: src/Admin/Views/Generator/PostifyDisplay.php:1436
 msgid "Post Title"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:567
+#: src/Admin/Views/Generator/PostifyDisplay.php:577
 msgid "Title HTML Tag"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:568
+#: src/Admin/Views/Generator/PostifyDisplay.php:578
 msgid "Select the HTML tag for the post title."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:570
+#: src/Admin/Views/Generator/PostifyDisplay.php:580
 msgid "h1"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:571
+#: src/Admin/Views/Generator/PostifyDisplay.php:581
 msgid "h2"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:572
+#: src/Admin/Views/Generator/PostifyDisplay.php:582
 msgid "h3"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:573
+#: src/Admin/Views/Generator/PostifyDisplay.php:583
 msgid "h4"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:574
+#: src/Admin/Views/Generator/PostifyDisplay.php:584
 msgid "h5"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:575
+#: src/Admin/Views/Generator/PostifyDisplay.php:585
 msgid "h6"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:576
+#: src/Admin/Views/Generator/PostifyDisplay.php:586
 msgid "p"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:577
+#: src/Admin/Views/Generator/PostifyDisplay.php:587
 msgid "div"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:586
-msgid "Limit Character"
+#: src/Admin/Views/Generator/PostifyDisplay.php:596
+msgid "Limit Title Length"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:587
+#: src/Admin/Views/Generator/PostifyDisplay.php:597
 msgid "Enable to limit the number of characters in the title."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:595
-#: src/Admin/Views/Generator/PostifyDisplay.php:1457
+#: src/Admin/Views/Generator/PostifyDisplay.php:605
+#: src/Admin/Views/Generator/PostifyDisplay.php:1451
 msgid "Title Length"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:596
-#: src/Admin/Views/Generator/PostifyDisplay.php:1458
+#: src/Admin/Views/Generator/PostifyDisplay.php:606
+#: src/Admin/Views/Generator/PostifyDisplay.php:1452
 msgid "Leave it empty to show full post title."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:613
+#: src/Admin/Views/Generator/PostifyDisplay.php:623
 msgid "Title Margin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:614
+#: src/Admin/Views/Generator/PostifyDisplay.php:624
 msgid "Set margin around the post title."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:638
-#: src/Admin/Views/Generator/PostifyTypography.php:103
+#: src/Admin/Views/Generator/PostifyDisplay.php:648
+#: src/Admin/Views/Generator/PostifyTypography.php:96
 msgid "Post Meta Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:643
+#: src/Admin/Views/Generator/PostifyDisplay.php:653
 msgid "Meta Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:644
+#: src/Admin/Views/Generator/PostifyDisplay.php:654
 msgid "Enable or disable the display of post meta fields."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:653
+#: src/Admin/Views/Generator/PostifyDisplay.php:663
 msgid "Add New Meta"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:660
+#: src/Admin/Views/Generator/PostifyDisplay.php:670
 msgid "Select Meta"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:661
+#: src/Admin/Views/Generator/PostifyDisplay.php:671
 msgid "Select which meta field to display for this post."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:662
+#: src/Admin/Views/Generator/PostifyDisplay.php:672
 msgid "Select a meta"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:664
+#: src/Admin/Views/Generator/PostifyDisplay.php:674
 msgid "Author"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:665
+#: src/Admin/Views/Generator/PostifyDisplay.php:675
 #: src/Includes/Postify.php:179
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3428
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3452
 #: postify-admin/src/pages/ViewsList.jsx:638
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:666
+#: src/Admin/Views/Generator/PostifyDisplay.php:676
 msgid "Taxonomy"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:667
-#: src/Admin/Views/Generator/PostifyDisplay.php:1492
+#: src/Admin/Views/Generator/PostifyDisplay.php:677
+#: src/Admin/Views/Generator/PostifyDisplay.php:1486
 #: src/Admin/Views/Generator/PostifyFilterPost.php:151
 msgid "Comment Count"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:668
+#: src/Admin/Views/Generator/PostifyDisplay.php:678
 msgid "Reading Time"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:674
+#: src/Admin/Views/Generator/PostifyDisplay.php:684
 msgid "Author Avatar"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:675
+#: src/Admin/Views/Generator/PostifyDisplay.php:685
 msgid "Show the author's avatar in place of the icon."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:686
+#: src/Admin/Views/Generator/PostifyDisplay.php:696
 msgid "Meta Icon"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:687
+#: src/Admin/Views/Generator/PostifyDisplay.php:697
 msgid "Select an icon to display for this meta field."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:693
+#: src/Admin/Views/Generator/PostifyDisplay.php:703
 msgid "Date Type"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:694
+#: src/Admin/Views/Generator/PostifyDisplay.php:704
 msgid "Choose which date of the post to display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:697
+#: src/Admin/Views/Generator/PostifyDisplay.php:707
 #: src/Admin/Views/Generator/PostifyFilterPost.php:148
 msgid "Published Date"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:698
+#: src/Admin/Views/Generator/PostifyDisplay.php:708
 msgid "Last Modified Date"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:699
+#: src/Admin/Views/Generator/PostifyDisplay.php:709
 msgid "Time Ago (e.g. 3 days ago)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:707
+#: src/Admin/Views/Generator/PostifyDisplay.php:717
 msgid "Date Format"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:710
+#: src/Admin/Views/Generator/PostifyDisplay.php:720
 msgid "Site Default (Settings → General)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:711
+#: src/Admin/Views/Generator/PostifyDisplay.php:721
 msgid "(January 01 2025)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:712
+#: src/Admin/Views/Generator/PostifyDisplay.php:722
 msgid "(01 January 2025)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:713
+#: src/Admin/Views/Generator/PostifyDisplay.php:723
 msgid "(Jan 01 2025)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:714
+#: src/Admin/Views/Generator/PostifyDisplay.php:724
 msgid "(01 Jan 2025)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:715
+#: src/Admin/Views/Generator/PostifyDisplay.php:725
 msgid "(January 01 2025 12:00 AM)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:716
+#: src/Admin/Views/Generator/PostifyDisplay.php:726
 msgid "(01 January 2025 12:00 AM)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:717
+#: src/Admin/Views/Generator/PostifyDisplay.php:727
 msgid "(2025-01-01)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:718
+#: src/Admin/Views/Generator/PostifyDisplay.php:728
 msgid "(01/01/2025)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:719
+#: src/Admin/Views/Generator/PostifyDisplay.php:729
 msgid "(01/01/2025, US)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:728
+#: src/Admin/Views/Generator/PostifyDisplay.php:738
 msgid "Custom Date Format"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:729
+#: src/Admin/Views/Generator/PostifyDisplay.php:739
 msgid "F j, Y"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:731
+#: src/Admin/Views/Generator/PostifyDisplay.php:741
 msgid "To define format, check "
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:731
+#: src/Admin/Views/Generator/PostifyDisplay.php:741
 msgid "this doc"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:737
+#: src/Admin/Views/Generator/PostifyDisplay.php:747
 msgid "Select Taxonomy"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:738
+#: src/Admin/Views/Generator/PostifyDisplay.php:748
 msgid "Select which taxonomy to display for the post."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:740
+#: src/Admin/Views/Generator/PostifyDisplay.php:750
 #: src/Admin/Views/Generator/PostifyFilterPost.php:317
 msgid "Categories"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:741
+#: src/Admin/Views/Generator/PostifyDisplay.php:751
 #: src/Admin/Views/Generator/PostifyFilterPost.php:318
 msgid "Tags"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:746
+#: src/Admin/Views/Generator/PostifyDisplay.php:756
 msgid "No taxonomies found."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:770
+#: src/Admin/Views/Generator/PostifyDisplay.php:780
 msgid "Post Meta Separator"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:771
+#: src/Admin/Views/Generator/PostifyDisplay.php:781
 msgid "Choose the separator between meta fields."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:773
+#: src/Admin/Views/Generator/PostifyDisplay.php:783
 msgid "Normal Space"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:774
+#: src/Admin/Views/Generator/PostifyDisplay.php:784
 msgid "Full Stop ( . )"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:775
+#: src/Admin/Views/Generator/PostifyDisplay.php:785
 msgid "Straight Line ( | )"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:776
+#: src/Admin/Views/Generator/PostifyDisplay.php:786
 msgid "Slash ( / )"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:777
+#: src/Admin/Views/Generator/PostifyDisplay.php:787
 msgid "Back Slash( \\ )"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:785
+#: src/Admin/Views/Generator/PostifyDisplay.php:795
 msgid "Post Meta Margin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:786
+#: src/Admin/Views/Generator/PostifyDisplay.php:796
 msgid "Set margin around the post meta container."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:796
+#: src/Admin/Views/Generator/PostifyDisplay.php:806
 msgid "Margin Between Post Meta"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:797
+#: src/Admin/Views/Generator/PostifyDisplay.php:807
 msgid "Set spacing between individual meta fields."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:816
-#: src/Admin/Views/Generator/PostifyDisplay.php:821
-#: src/Admin/Views/Generator/PostifyDisplay.php:1507
-#: src/Admin/Views/Generator/PostifyTypography.php:129
+#: src/Admin/Views/Generator/PostifyDisplay.php:826
+#: src/Admin/Views/Generator/PostifyDisplay.php:831
+#: src/Admin/Views/Generator/PostifyDisplay.php:1501
+#: src/Admin/Views/Generator/PostifyTypography.php:122
 msgid "Post Content"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:822
+#: src/Admin/Views/Generator/PostifyDisplay.php:832
 msgid "Enable or disable post content display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:831
-#: src/Admin/Views/Generator/PostifyDisplay.php:1522
+#: src/Admin/Views/Generator/PostifyDisplay.php:841
+#: src/Admin/Views/Generator/PostifyDisplay.php:1516
 msgid "Content Display Type"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:832
-#: src/Admin/Views/Generator/PostifyDisplay.php:1523
+#: src/Admin/Views/Generator/PostifyDisplay.php:842
+#: src/Admin/Views/Generator/PostifyDisplay.php:1517
 msgid "Select how the post content should be displayed."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:834
-#: src/Admin/Views/Generator/PostifyDisplay.php:1525
+#: src/Admin/Views/Generator/PostifyDisplay.php:844
+#: src/Admin/Views/Generator/PostifyDisplay.php:1519
 msgid "Excerpt"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:835
-#: src/Admin/Views/Generator/PostifyDisplay.php:1526
+#: src/Admin/Views/Generator/PostifyDisplay.php:845
+#: src/Admin/Views/Generator/PostifyDisplay.php:1520
 msgid "Content with Limit"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:836
-#: src/Admin/Views/Generator/PostifyDisplay.php:1527
+#: src/Admin/Views/Generator/PostifyDisplay.php:846
+#: src/Admin/Views/Generator/PostifyDisplay.php:1521
 msgid "Full Content"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:845
-#: src/Admin/Views/Generator/PostifyDisplay.php:1541
+#: src/Admin/Views/Generator/PostifyDisplay.php:855
+#: src/Admin/Views/Generator/PostifyDisplay.php:1535
+#: postify-admin/src/lib/helpContent.js:390
 msgid "Content Length"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:846
-#: src/Admin/Views/Generator/PostifyDisplay.php:1542
+#: src/Admin/Views/Generator/PostifyDisplay.php:856
+#: src/Admin/Views/Generator/PostifyDisplay.php:1536
 msgid "Leave it empty to show full post content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:863
+#: src/Admin/Views/Generator/PostifyDisplay.php:873
 msgid "Post Content Margin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:864
+#: src/Admin/Views/Generator/PostifyDisplay.php:874
 msgid "Set margin around the post content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:877
+#: src/Admin/Views/Generator/PostifyDisplay.php:887
 msgid "HTML Tags"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:878
+#: src/Admin/Views/Generator/PostifyDisplay.php:888
 msgid "Choose whether to allow or strip HTML tags in the content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:880
+#: src/Admin/Views/Generator/PostifyDisplay.php:890
 msgid "Allow All"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:881
+#: src/Admin/Views/Generator/PostifyDisplay.php:891
 msgid "Strip All"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:882
+#: src/Admin/Views/Generator/PostifyDisplay.php:892
 msgid "Allow Some"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:890
+#: src/Admin/Views/Generator/PostifyDisplay.php:900
 msgid "Allow HTML Tags Names"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:891
+#: src/Admin/Views/Generator/PostifyDisplay.php:901
 msgid "Separate multiple tags by comma, e.g., h1,h2"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:897
+#: src/Admin/Views/Generator/PostifyDisplay.php:907
 msgid "Ellipsis Points Ending Excerpt"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:898
+#: src/Admin/Views/Generator/PostifyDisplay.php:908
 msgid "Set the ellipsis text at the end of the excerpt."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:905
-#: src/Admin/Views/Generator/PostifyDisplay.php:1582
-#: src/Admin/Views/Generator/PostifyTypography.php:153
-#: src/Frontend/templates/theme/grid/theme-one.php:240
-#: src/Frontend/templates/theme/grid/theme-three.php:195
-#: src/Frontend/templates/theme/grid/theme-two.php:213
-#: src/Frontend/templates/theme/minimal-list/theme-four.php:131
+#: src/Admin/Views/Generator/PostifyDisplay.php:915
+#: src/Admin/Views/Generator/PostifyDisplay.php:1578
+#: src/Admin/Views/Generator/PostifyTypography.php:146
+#: src/Frontend/templates/theme/grid/theme-one.php:242
+#: src/Frontend/templates/theme/grid/theme-three.php:198
+#: src/Frontend/templates/theme/grid/theme-two.php:209
+#: src/Frontend/templates/theme/minimal-list/theme-four.php:137
 msgid "Read More"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:906
+#: src/Admin/Views/Generator/PostifyDisplay.php:916
 msgid "Enable or disable the Read More button/text."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:918
+#: src/Admin/Views/Generator/PostifyDisplay.php:928
 msgid "Read More Type"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:919
+#: src/Admin/Views/Generator/PostifyDisplay.php:929
 msgid "Choose whether the Read More is displayed as a button or text link."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:921
+#: src/Admin/Views/Generator/PostifyDisplay.php:931
 #: src/Admin/Views/Generator/PostifyFilterPost.php:461
 msgid "Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:922
+#: src/Admin/Views/Generator/PostifyDisplay.php:932
 msgid "Text Link"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:930
+#: src/Admin/Views/Generator/PostifyDisplay.php:940
+#: src/Admin/Views/Generator/PostifyDisplay.php:1576
 msgid "Read More Label"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:931
+#: src/Admin/Views/Generator/PostifyDisplay.php:941
 msgid "Set the text label for the Read More button or link."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:938
-#: src/Admin/Views/Generator/PostifyDisplay.php:1002
+#: src/Admin/Views/Generator/PostifyDisplay.php:948
+#: src/Admin/Views/Generator/PostifyDisplay.php:1012
 msgid "Read More Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:939
+#: src/Admin/Views/Generator/PostifyDisplay.php:949
 msgid "Set the colors for the Read More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:941
-#: src/Admin/Views/Generator/PostifyDisplay.php:1005
-#: src/Admin/Views/Generator/PostifyDisplay.php:1675
-#: src/Admin/Views/Generator/PostifyDisplay.php:1690
+#: src/Admin/Views/Generator/PostifyDisplay.php:951
+#: src/Admin/Views/Generator/PostifyDisplay.php:1015
+#: src/Admin/Views/Generator/PostifyDisplay.php:1671
+#: src/Admin/Views/Generator/PostifyDisplay.php:1686
 #: src/Admin/Views/Settings/PostifyColorScheme.php:165
 #: src/Admin/Views/Settings/PostifyColorScheme.php:187
 msgid "Text Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:942
-#: src/Admin/Views/Generator/PostifyDisplay.php:1006
-#: src/Admin/Views/Generator/PostifyDisplay.php:1691
+#: src/Admin/Views/Generator/PostifyDisplay.php:952
+#: src/Admin/Views/Generator/PostifyDisplay.php:1016
+#: src/Admin/Views/Generator/PostifyDisplay.php:1687
 #: src/Admin/Views/Settings/PostifyColorScheme.php:188
 msgid "Text Hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:957
+#: src/Admin/Views/Generator/PostifyDisplay.php:967
 msgid "Read More Button Border"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:958
+#: src/Admin/Views/Generator/PostifyDisplay.php:968
 msgid "Configure the Read More button border and hover color."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:977
+#: src/Admin/Views/Generator/PostifyDisplay.php:987
 msgid "Button Padding"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:978
+#: src/Admin/Views/Generator/PostifyDisplay.php:988
 msgid "Set padding inside the Read More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:988
+#: src/Admin/Views/Generator/PostifyDisplay.php:998
 msgid "Post Read More Margin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:989
+#: src/Admin/Views/Generator/PostifyDisplay.php:999
 msgid "Set margin around the Read More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1003
+#: src/Admin/Views/Generator/PostifyDisplay.php:1013
 msgid "Set the text color for the Read More text link."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1024
+#: src/Admin/Views/Generator/PostifyDisplay.php:1034
 msgid "Post Social Share"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1029
+#: src/Admin/Views/Generator/PostifyDisplay.php:1039
 msgid "Sharing Media"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1030
+#: src/Admin/Views/Generator/PostifyDisplay.php:1040
 msgid "Enable or disable social sharing icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1039
+#: src/Admin/Views/Generator/PostifyDisplay.php:1049
 msgid "Select Sharing Media"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1040
+#: src/Admin/Views/Generator/PostifyDisplay.php:1050
 msgid "Select which social media icons to display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1044
-msgid "Choose an option"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1046
-#: src/Frontend/Helpers/PostifyFunctions.php:1844
-msgid "Facebook"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1047
-#: src/Frontend/Helpers/PostifyFunctions.php:1845
-msgid "Twitter"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1048
-#: src/Frontend/Helpers/PostifyFunctions.php:1846
-msgid "LinkedIn"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1049
-msgid "Pinterest"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1050
-#: src/Frontend/Helpers/PostifyFunctions.php:1847
-msgid "Email"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1051
-msgid "Instagram"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1052
-msgid "VK"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1053
-msgid "digg"
-msgstr ""
-
 #: src/Admin/Views/Generator/PostifyDisplay.php:1054
-msgid "Tumblr"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1055
-msgid "Reddit"
+msgid "Choose an option"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1056
 #: src/Frontend/Helpers/PostifyFunctions.php:1848
-msgid "WhatsApp"
+msgid "Facebook"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1057
-msgid "Pocket"
+#: src/Frontend/Helpers/PostifyFunctions.php:1849
+msgid "Twitter"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1058
-msgid "Xing"
+#: src/Frontend/Helpers/PostifyFunctions.php:1850
+msgid "LinkedIn"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1059
+msgid "Pinterest"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1060
+#: src/Frontend/Helpers/PostifyFunctions.php:1851
+msgid "Email"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1061
+msgid "Instagram"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1062
+msgid "VK"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1063
+msgid "digg"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1064
+msgid "Tumblr"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1065
+msgid "Reddit"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1066
-msgid "Icon Shape"
+#: src/Frontend/Helpers/PostifyFunctions.php:1852
+msgid "WhatsApp"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1067
-msgid "Choose the shape of social media icons."
+msgid "Pocket"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1071
-msgid "Circle"
+#: src/Admin/Views/Generator/PostifyDisplay.php:1068
+msgid "Xing"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1076
-msgid "Rounded"
+msgid "Icon Shape"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1077
+msgid "Choose the shape of social media icons."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1081
-msgid "Square"
+msgid "Circle"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1086
-msgid "Icon only"
+msgid "Rounded"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1091
+msgid "Square"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyDisplay.php:1096
+msgid "Icon only"
+msgstr ""
+
+#: src/Admin/Views/Generator/PostifyDisplay.php:1106
 msgid "Custom Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1097
+#: src/Admin/Views/Generator/PostifyDisplay.php:1107
 msgid "Choose between original icon colors or custom colors."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1099
+#: src/Admin/Views/Generator/PostifyDisplay.php:1109
 msgid "Original"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1108
+#: src/Admin/Views/Generator/PostifyDisplay.php:1118
 msgid "Icon Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1109
+#: src/Admin/Views/Generator/PostifyDisplay.php:1119
 msgid "Set custom icon and background colors for social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1121
+#: src/Admin/Views/Generator/PostifyDisplay.php:1131
 msgid "Icon Border"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1122
+#: src/Admin/Views/Generator/PostifyDisplay.php:1132
 msgid "Set border and hover color for social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1135
+#: src/Admin/Views/Generator/PostifyDisplay.php:1145
 msgid "Set the alignment for social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1149
+#: src/Admin/Views/Generator/PostifyDisplay.php:1159
 msgid "Set margin around the social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1169
+#: src/Admin/Views/Generator/PostifyDisplay.php:1179
 msgid "Enable or disable custom fields display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1175
+#: src/Admin/Views/Generator/PostifyDisplay.php:1185
 msgid "Custom Field"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1186
+#: src/Admin/Views/Generator/PostifyDisplay.php:1196
 msgid "Add New Custom Field"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1193
+#: src/Admin/Views/Generator/PostifyDisplay.php:1203
 msgid "Select the custom field you want to display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1203
+#: src/Admin/Views/Generator/PostifyDisplay.php:1213
 msgid "Icon Before Name"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1204
+#: src/Admin/Views/Generator/PostifyDisplay.php:1214
 msgid "Choose an icon to display before the custom field name."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1210
+#: src/Admin/Views/Generator/PostifyDisplay.php:1220
 msgid "Custom Field Name"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1211
+#: src/Admin/Views/Generator/PostifyDisplay.php:1221
 msgid "Show or hide the custom field name."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1220
+#: src/Admin/Views/Generator/PostifyDisplay.php:1230
 msgid "Customize Field Name"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1221
+#: src/Admin/Views/Generator/PostifyDisplay.php:1231
 msgid "Enter a custom name to replace the default field name."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1227
+#: src/Admin/Views/Generator/PostifyDisplay.php:1237
 msgid "Show Colon ':'"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1228
+#: src/Admin/Views/Generator/PostifyDisplay.php:1238
 msgid "Show a colon after the custom field name."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1241
+#: src/Admin/Views/Generator/PostifyDisplay.php:1251
 msgid "Select Plugin"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1242
+#: src/Admin/Views/Generator/PostifyDisplay.php:1252
 msgid "Select the plugin that is used to create the above custom fields."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1244
+#: src/Admin/Views/Generator/PostifyDisplay.php:1254
 msgid "Auto Detect"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1245
+#: src/Admin/Views/Generator/PostifyDisplay.php:1255
 #: src/Frontend/Helpers/PostifyCustomField.php:264
 msgid "Advanced Custom Fields"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1246
+#: src/Admin/Views/Generator/PostifyDisplay.php:1256
 #: src/Frontend/Helpers/PostifyCustomField.php:262
 msgid "Pods"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1247
+#: src/Admin/Views/Generator/PostifyDisplay.php:1257
 #: src/Frontend/Helpers/PostifyCustomField.php:263
 msgid "Toolset"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1255
+#: src/Admin/Views/Generator/PostifyDisplay.php:1265
 msgid "Embed Audio, Video or Image etc."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1256
+#: src/Admin/Views/Generator/PostifyDisplay.php:1266
 msgid "Enable this to automatically embed supported content types like audio, video, and tweets."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1257
+#: src/Admin/Views/Generator/PostifyDisplay.php:1267
 msgid "Embed the content if it is audio, video, or tweets etc. <a target=\"_blank\" href=\"https://wordpress.org/support/article/embeds/#okay-so-what-sites-can-i-embed-from\">See embed supported content list.</a>"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1264
+#: src/Admin/Views/Generator/PostifyDisplay.php:1274
 msgid "Set margin around the custom field display."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1286
+#: src/Admin/Views/Generator/PostifyDisplay.php:1296
 msgid "Overlay Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1296
-msgid "Template Style"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1310
+#: src/Admin/Views/Generator/PostifyDisplay.php:1304
 #: src/Admin/Views/Settings/PostifyColorScheme.php:212
+#: postify-admin/src/lib/helpContent.js:376
 msgid "Theme Color Scheme"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1311
+#: src/Admin/Views/Generator/PostifyDisplay.php:1305
 msgid "Set theme color scheme."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1313
+#: src/Admin/Views/Generator/PostifyDisplay.php:1307
 #: src/Admin/Views/Settings/PostifyColorScheme.php:215
 msgid "Featured"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1314
+#: src/Admin/Views/Generator/PostifyDisplay.php:1308
 #: src/Admin/Views/Settings/PostifyColorScheme.php:216
 msgid "Non Featured"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1325
+#: src/Admin/Views/Generator/PostifyDisplay.php:1319
 msgid "Set alignment for the meta content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1340
+#: src/Admin/Views/Generator/PostifyDisplay.php:1334
 msgid "Thumbnail Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1375
+#: src/Admin/Views/Generator/PostifyDisplay.php:1369
 msgid "Slider Thumbnail Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1420
+#: src/Admin/Views/Generator/PostifyDisplay.php:1414
 msgid "Thumbnail Border"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1421
+#: src/Admin/Views/Generator/PostifyDisplay.php:1415
 msgid "Configure the thumbnail border."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1443
+#: src/Admin/Views/Generator/PostifyDisplay.php:1437
 msgid "Show/Hide post title."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1479
+#: src/Admin/Views/Generator/PostifyDisplay.php:1473
 msgid "Post Category"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1480
+#: src/Admin/Views/Generator/PostifyDisplay.php:1474
 msgid "Show/Hide post category."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1493
+#: src/Admin/Views/Generator/PostifyDisplay.php:1487
 msgid "Show/Hide the number of comments."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1508
+#: src/Admin/Views/Generator/PostifyDisplay.php:1502
 msgid "Show/Hide post content."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1565
-msgid "Post Read More Button"
+#: src/Admin/Views/Generator/PostifyDisplay.php:1561
+msgid "Read More Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1566
+#: src/Admin/Views/Generator/PostifyDisplay.php:1562
 msgid "Show/Hide post read more button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1580
-msgid "Post Read More Button Label"
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyDisplay.php:1581
+#: src/Admin/Views/Generator/PostifyDisplay.php:1577
 msgid "Set the label for the post read more button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1607
+#: src/Admin/Views/Generator/PostifyDisplay.php:1603
 msgid "Enable or disable item pagination."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1619
+#: src/Admin/Views/Generator/PostifyDisplay.php:1615
 msgid "Select how pagination should behave on desktop view."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1621
-#: src/Admin/Views/Generator/PostifyDisplay.php:1635
+#: src/Admin/Views/Generator/PostifyDisplay.php:1617
+#: src/Admin/Views/Generator/PostifyDisplay.php:1631
 msgid "Load More Button (Ajax)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1622
+#: src/Admin/Views/Generator/PostifyDisplay.php:1618
 msgid "Ajax Number Pagination"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1623
-#: src/Admin/Views/Generator/PostifyDisplay.php:1637
+#: src/Admin/Views/Generator/PostifyDisplay.php:1619
+#: src/Admin/Views/Generator/PostifyDisplay.php:1633
 msgid "Infinite Scroll (Ajax)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1624
-#: src/Admin/Views/Generator/PostifyDisplay.php:1638
+#: src/Admin/Views/Generator/PostifyDisplay.php:1620
+#: src/Admin/Views/Generator/PostifyDisplay.php:1634
 msgid "No Ajax (Normal Pagination)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1632
+#: src/Admin/Views/Generator/PostifyDisplay.php:1628
 msgid "Pagination Type for Mobile"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1633
+#: src/Admin/Views/Generator/PostifyDisplay.php:1629
 msgid "Choose pagination behavior for mobile devices."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1636
+#: src/Admin/Views/Generator/PostifyDisplay.php:1632
 msgid "Ajax Pagination"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1646
+#: src/Admin/Views/Generator/PostifyDisplay.php:1642
 msgid "Labels"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1651
+#: src/Admin/Views/Generator/PostifyDisplay.php:1647
 msgid "Load More Button Label"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1652
+#: src/Admin/Views/Generator/PostifyDisplay.php:1648
 msgid "Set the label for the Load More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1653
+#: src/Admin/Views/Generator/PostifyDisplay.php:1649
 msgid "Load More"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1659
+#: src/Admin/Views/Generator/PostifyDisplay.php:1655
 msgid "Ending Message"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1660
+#: src/Admin/Views/Generator/PostifyDisplay.php:1656
 msgid "Shown once every post has been loaded and there is nothing left to fetch."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1661
+#: src/Admin/Views/Generator/PostifyDisplay.php:1657
 msgid "No more posts available"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1667
+#: src/Admin/Views/Generator/PostifyDisplay.php:1663
 msgid "Appearance"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1673
+#: src/Admin/Views/Generator/PostifyDisplay.php:1669
 msgid "Customize text, active text, border, and background colors for pagination."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1676
+#: src/Admin/Views/Generator/PostifyDisplay.php:1672
 #: src/Admin/Views/Settings/PostifyColorScheme.php:166
 msgid "Text Active Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1677
-#: src/Admin/Views/Generator/PostifyDisplay.php:1692
+#: src/Admin/Views/Generator/PostifyDisplay.php:1673
+#: src/Admin/Views/Generator/PostifyDisplay.php:1688
 #: src/Admin/Views/Settings/PostifyColorScheme.php:97
 #: src/Admin/Views/Settings/PostifyColorScheme.php:167
 #: src/Admin/Views/Settings/PostifyColorScheme.php:189
 msgid "Border Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1678
+#: src/Admin/Views/Generator/PostifyDisplay.php:1674
 #: src/Admin/Views/Settings/PostifyColorScheme.php:168
 msgid "Border Active Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1680
+#: src/Admin/Views/Generator/PostifyDisplay.php:1676
 #: src/Admin/Views/Settings/PostifyColorScheme.php:170
 msgid "Active BG"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1687
+#: src/Admin/Views/Generator/PostifyDisplay.php:1683
 msgid "Load More Button Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1688
+#: src/Admin/Views/Generator/PostifyDisplay.php:1684
 msgid "Customize text, hover text, border, and background colors for the Load More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1693
+#: src/Admin/Views/Generator/PostifyDisplay.php:1689
 #: src/Admin/Views/Settings/PostifyColorScheme.php:190
 msgid "Border Hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1702
+#: src/Admin/Views/Generator/PostifyDisplay.php:1698
 msgid "Pagination Border"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1703
+#: src/Admin/Views/Generator/PostifyDisplay.php:1699
 msgid "Set border width, style, color, and hover color for pagination items."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1715
+#: src/Admin/Views/Generator/PostifyDisplay.php:1711
 msgid "Pagination Border Radius"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1716
+#: src/Admin/Views/Generator/PostifyDisplay.php:1712
 msgid "Adjust the border radius for pagination items."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1728
+#: src/Admin/Views/Generator/PostifyDisplay.php:1724
 msgid "Align pagination to left, center, or right."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1740
+#: src/Admin/Views/Generator/PostifyDisplay.php:1736
+#: postify-admin/src/lib/helpContent.js:441
 msgid "Items Per Page"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyDisplay.php:1741
+#: src/Admin/Views/Generator/PostifyDisplay.php:1737
 msgid "How many posts one page shows before pagination takes over. Keep it below the Limit set in the Filter Posts tab."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:45
 #: src/Admin/Views/Generator/PostifyFilterPost.php:51
+#: postify-admin/src/lib/helpContent.js:176
+#: postify-admin/src/lib/helpContent.js:186
 msgid "Filter Posts"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:52
 msgid "Select how posts should be chosen: the latest posts, sticky (featured) posts, or posts you pick by hand."
-msgstr ""
-
-#: src/Admin/Views/Generator/PostifyFilterPost.php:52
-msgid "Open Demo"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:53
@@ -2549,6 +2540,7 @@ msgid "Password Protected Posts"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:124
+#: postify-admin/src/lib/helpContent.js:200
 msgid "Sticky Posts"
 msgstr ""
 
@@ -2565,6 +2557,7 @@ msgid "Pin to Top"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:137
+#: postify-admin/src/lib/helpContent.js:207
 msgid "Hide Posts Without Featured Images"
 msgstr ""
 
@@ -2617,6 +2610,7 @@ msgid "Descending"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:172
+#: postify-admin/src/lib/helpContent.js:221
 msgid "Limit"
 msgstr ""
 
@@ -2629,6 +2623,7 @@ msgid "Set the total number of posts to display."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:182
+#: postify-admin/src/lib/helpContent.js:228
 msgid "SEO Schema Markup"
 msgstr ""
 
@@ -2680,7 +2675,8 @@ msgid "Filter controls built from your post data — categories, tags, timeframe
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:216
-#: src/Admin/Views/Generator/PostifyFilterPost.php:621
+#: src/Admin/Views/Generator/PostifyFilterPost.php:617
+#: postify-admin/src/lib/helpContent.js:249
 msgid "Specific Date, Year or Period"
 msgstr ""
 
@@ -2717,7 +2713,7 @@ msgid "Search Bar"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:253
-#: src/Admin/Views/Generator/PostifyFilterPost.php:512
+#: src/Admin/Views/Generator/PostifyFilterPost.php:508
 msgid "Label"
 msgstr ""
 
@@ -2734,17 +2730,17 @@ msgid "Define the placeholder text shown inside the search input field."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:267
-#: src/Admin/Views/Generator/PostifyFilterPost.php:542
+#: src/Admin/Views/Generator/PostifyFilterPost.php:538
 msgid "<i class=\"icofont-align-left\" title=\"Left\"></i>"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:268
-#: src/Admin/Views/Generator/PostifyFilterPost.php:543
+#: src/Admin/Views/Generator/PostifyFilterPost.php:539
 msgid "<i class=\"icofont-align-center\" title=\"Center\"></i>"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyFilterPost.php:269
-#: src/Admin/Views/Generator/PostifyFilterPost.php:544
+#: src/Admin/Views/Generator/PostifyFilterPost.php:540
 msgid "<i class=\"icofont-align-right\" title=\"Right\"></i>"
 msgstr ""
 
@@ -2984,201 +2980,201 @@ msgstr ""
 msgid "Select a type for live filter."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:466
+#: src/Admin/Views/Generator/PostifyFilterPost.php:465
 msgid "Dropdown"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:472
+#: src/Admin/Views/Generator/PostifyFilterPost.php:470
 msgid "Radio"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:478
+#: src/Admin/Views/Generator/PostifyFilterPost.php:475
 msgid "Checkbox"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:489
+#: src/Admin/Views/Generator/PostifyFilterPost.php:485
 msgid "Filter Icon"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:490
+#: src/Admin/Views/Generator/PostifyFilterPost.php:486
 msgid "Select an icon for the filter button."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:497
+#: src/Admin/Views/Generator/PostifyFilterPost.php:493
 msgid "Button Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:498
+#: src/Admin/Views/Generator/PostifyFilterPost.php:494
 msgid "Set the color for the button text, border, background, and hover states."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:501
+#: src/Admin/Views/Generator/PostifyFilterPost.php:497
 #: src/Admin/Views/Settings/PostifyColorScheme.php:49
 msgid "Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:502
+#: src/Admin/Views/Generator/PostifyFilterPost.php:498
 #: src/Admin/Views/Settings/PostifyColorScheme.php:50
 msgid "Text Active"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:504
+#: src/Admin/Views/Generator/PostifyFilterPost.php:500
 #: src/Admin/Views/Settings/PostifyColorScheme.php:52
 msgid "Border Active"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:506
+#: src/Admin/Views/Generator/PostifyFilterPost.php:502
 #: src/Admin/Views/Settings/PostifyColorScheme.php:54
 msgid "Active Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:513
+#: src/Admin/Views/Generator/PostifyFilterPost.php:509
 msgid "Enter the label to show before the live filter."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:518
+#: src/Admin/Views/Generator/PostifyFilterPost.php:514
 msgid "Rename \"All\" Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:519
+#: src/Admin/Views/Generator/PostifyFilterPost.php:515
 msgid "Rename the \"All\" text shown in the filter. Leave empty to hide."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:520
+#: src/Admin/Views/Generator/PostifyFilterPost.php:516
 #: postify-admin/src/pages/ViewsList.jsx:52
 msgid "All"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:526
+#: src/Admin/Views/Generator/PostifyFilterPost.php:522
 msgid "Hide Empty Option(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:527
+#: src/Admin/Views/Generator/PostifyFilterPost.php:523
 msgid "Check to hide filter options with no posts."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:532
+#: src/Admin/Views/Generator/PostifyFilterPost.php:528
 msgid "Show Post Count"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:533
+#: src/Admin/Views/Generator/PostifyFilterPost.php:529
 msgid "Check to show the number of posts for each filter option."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:540
+#: src/Admin/Views/Generator/PostifyFilterPost.php:536
 msgid "Set alignment of the live filter buttons."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:561
+#: src/Admin/Views/Generator/PostifyFilterPost.php:557
 msgid "All Category"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:573
+#: src/Admin/Views/Generator/PostifyFilterPost.php:569
 msgid "All Tags"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:583
+#: src/Admin/Views/Generator/PostifyFilterPost.php:579
 msgid "Filter Option Column(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:584
+#: src/Admin/Views/Generator/PostifyFilterPost.php:580
 msgid "Set the number of column(s) in different devices for a responsive view."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:600
+#: src/Admin/Views/Generator/PostifyFilterPost.php:596
 msgid "Adjust the spacing between each filter column. Use px values only."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:630
+#: src/Admin/Views/Generator/PostifyFilterPost.php:626
 msgid "Specific Date"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:631
+#: src/Admin/Views/Generator/PostifyFilterPost.php:627
 msgid "Specific Year"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:632
+#: src/Admin/Views/Generator/PostifyFilterPost.php:628
 msgid "Specific Period ( From & To )"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:639
+#: src/Admin/Views/Generator/PostifyFilterPost.php:635
 msgid "Set Period"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:641
+#: src/Admin/Views/Generator/PostifyFilterPost.php:637
 msgid "From:"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:642
+#: src/Admin/Views/Generator/PostifyFilterPost.php:638
 msgid "To:"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:648
-#: src/Admin/Views/Generator/PostifyFilterPost.php:660
+#: src/Admin/Views/Generator/PostifyFilterPost.php:644
+#: src/Admin/Views/Generator/PostifyFilterPost.php:656
 msgid "yy-mm-dd"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:654
+#: src/Admin/Views/Generator/PostifyFilterPost.php:650
 msgid "Select Date"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:667
+#: src/Admin/Views/Generator/PostifyFilterPost.php:663
 msgid "Set Year"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:687
-msgid "Advance Filter Reset Button"
+#: src/Admin/Views/Generator/PostifyFilterPost.php:683
+msgid "Reset Filters Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:688
+#: src/Admin/Views/Generator/PostifyFilterPost.php:684
 msgid "Enable to show a reset button for advanced filters."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:699
+#: src/Admin/Views/Generator/PostifyFilterPost.php:695
 msgid "Filter Wrapper Margin Bottom"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:700
+#: src/Admin/Views/Generator/PostifyFilterPost.php:696
 msgid "Set the bottom margin for the advanced filter wrapper."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:717
-msgid "Show Hide Filter Button"
+#: src/Admin/Views/Generator/PostifyFilterPost.php:713
+msgid "Show/Hide Filters Toggle"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:718
+#: src/Admin/Views/Generator/PostifyFilterPost.php:714
 msgid "Display a button to toggle the advanced filter panel."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:728
+#: src/Admin/Views/Generator/PostifyFilterPost.php:724
 msgid "Show Button Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:729
+#: src/Admin/Views/Generator/PostifyFilterPost.php:725
 msgid "Text displayed on the button when the filter is hidden."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:730
+#: src/Admin/Views/Generator/PostifyFilterPost.php:726
 msgid "Show Filter"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:741
+#: src/Admin/Views/Generator/PostifyFilterPost.php:737
 msgid "Hide Button Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:742
+#: src/Admin/Views/Generator/PostifyFilterPost.php:738
 msgid "Text displayed on the button when the filter is visible."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:743
+#: src/Admin/Views/Generator/PostifyFilterPost.php:739
 msgid "Hide Filter"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:754
-msgid "Show Hide Filter Button Background"
+#: src/Admin/Views/Generator/PostifyFilterPost.php:750
+msgid "Show/Hide Toggle Colors"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyFilterPost.php:755
+#: src/Admin/Views/Generator/PostifyFilterPost.php:751
 msgid "Set the color and hover color for the Show/Hide filter button."
 msgstr ""
 
@@ -3188,6 +3184,7 @@ msgstr ""
 
 #: src/Admin/Views/Generator/PostifyLayout.php:43
 #: src/Admin/Views/Settings/PostifyColorScheme.php:225
+#: postify-admin/src/lib/helpContent.js:128
 #: postify-admin/src/lib/layoutLabels.js:13
 #: postify-admin/src/lib/layoutLabels.js:25
 #: postify-admin/src/lib/layoutLabels.js:26
@@ -3195,12 +3192,14 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:48
+#: src/Admin/Views/Generator/PostifyLayout.php:47
+#: postify-admin/src/lib/helpContent.js:135
 #: postify-admin/src/lib/layoutLabels.js:14
 msgid "Slider"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:53
+#: src/Admin/Views/Generator/PostifyLayout.php:51
+#: postify-admin/src/lib/helpContent.js:142
 #: postify-admin/src/lib/layoutLabels.js:15
 #: postify-admin/src/lib/layoutLabels.js:21
 #: postify-admin/src/lib/layoutLabels.js:22
@@ -3209,61 +3208,66 @@ msgstr ""
 msgid "Grid"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:58
+#: src/Admin/Views/Generator/PostifyLayout.php:55
+#: postify-admin/src/lib/helpContent.js:149
 #: postify-admin/src/lib/layoutLabels.js:16
 msgid "Minimal List"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:63
+#: src/Admin/Views/Generator/PostifyLayout.php:59
 #: src/Admin/Views/Settings/PostifyColorScheme.php:290
+#: postify-admin/src/lib/helpContent.js:156
 #: postify-admin/src/lib/layoutLabels.js:17
 msgid "Timeline"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:68
+#: src/Admin/Views/Generator/PostifyLayout.php:63
+#: postify-admin/src/lib/helpContent.js:163
 #: postify-admin/src/lib/layoutLabels.js:18
 msgid "Masonry"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:77
+#: src/Admin/Views/Generator/PostifyLayout.php:71
 msgid "Timeline Style"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:82
+#: src/Admin/Views/Generator/PostifyLayout.php:76
 #: postify-admin/src/lib/layoutLabels.js:36
 msgid "Vertical"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:87
+#: src/Admin/Views/Generator/PostifyLayout.php:80
 #: postify-admin/src/lib/layoutLabels.js:37
 msgid "Horizontal"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:97
+#: src/Admin/Views/Generator/PostifyLayout.php:89
 msgid "Carousel Style"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:102
+#: src/Admin/Views/Generator/PostifyLayout.php:94
 #: postify-admin/src/lib/layoutLabels.js:32
 msgid "Standard"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:107
+#: src/Admin/Views/Generator/PostifyLayout.php:98
 #: postify-admin/src/lib/layoutLabels.js:33
 msgid "Ticker"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:112
+#: src/Admin/Views/Generator/PostifyLayout.php:102
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1260
 #: postify-admin/src/lib/layoutLabels.js:34
 msgid "Center"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyLayout.php:117
+#: src/Admin/Views/Generator/PostifyLayout.php:106
 #: postify-admin/src/lib/layoutLabels.js:35
 msgid "Multi Row"
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyTimeline.php:29
+#: postify-admin/src/lib/helpContent.js:520
 msgid "Timeline Controls"
 msgstr ""
 
@@ -3276,130 +3280,131 @@ msgid "Choose a design style for the vertical timeline layout."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyTimeline.php:41
-#: src/Admin/Views/Generator/PostifyTimeline.php:77
+#: src/Admin/Views/Generator/PostifyTimeline.php:72
 msgid "Style 01"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:46
-#: src/Admin/Views/Generator/PostifyTimeline.php:82
+#: src/Admin/Views/Generator/PostifyTimeline.php:45
+#: src/Admin/Views/Generator/PostifyTimeline.php:76
 msgid "Style 02"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:51
-#: src/Admin/Views/Generator/PostifyTimeline.php:87
+#: src/Admin/Views/Generator/PostifyTimeline.php:49
+#: src/Admin/Views/Generator/PostifyTimeline.php:80
 msgid "Style 03"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:56
+#: src/Admin/Views/Generator/PostifyTimeline.php:53
 msgid "Style 04"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:61
+#: src/Admin/Views/Generator/PostifyTimeline.php:57
 msgid "Style 05"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:71
+#: src/Admin/Views/Generator/PostifyTimeline.php:66
 msgid "Horizontal Timeline Style"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:72
+#: src/Admin/Views/Generator/PostifyTimeline.php:67
 msgid "Choose a design style for the horizontal timeline layout."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:97
+#: src/Admin/Views/Generator/PostifyTimeline.php:89
+#: postify-admin/src/lib/helpContent.js:531
 msgid "Month/Year Separator"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:98
+#: src/Admin/Views/Generator/PostifyTimeline.php:90
 msgid "Show a month and year label on the timeline line between post groups."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:107
+#: src/Admin/Views/Generator/PostifyTimeline.php:99
 #: src/Admin/Views/Settings/PostifyColorScheme.php:295
 msgid "Timeline Colors"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:113
+#: src/Admin/Views/Generator/PostifyTimeline.php:105
 msgid "Date Badge Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:114
+#: src/Admin/Views/Generator/PostifyTimeline.php:106
 msgid "Background color for the month and year badge (for example, \"Jun 2026\") shown above each post group."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:120
+#: src/Admin/Views/Generator/PostifyTimeline.php:112
 msgid "Timeline Line Thickness"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:121
+#: src/Admin/Views/Generator/PostifyTimeline.php:113
 msgid "Controls the thickness of the timeline line. In vertical layout it works as line width, and in horizontal layout it works as line height."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:132
+#: src/Admin/Views/Generator/PostifyTimeline.php:124
 msgid "Timeline Line Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:133
+#: src/Admin/Views/Generator/PostifyTimeline.php:125
 msgid "Color of the vertical/horizontal line that runs through the timeline and connects every post."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:139
+#: src/Admin/Views/Generator/PostifyTimeline.php:131
 msgid "Post Dot Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:140
+#: src/Admin/Views/Generator/PostifyTimeline.php:132
 msgid "Color of the round dot marker shown next to each post on the timeline line."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:146
+#: src/Admin/Views/Generator/PostifyTimeline.php:138
 msgid "Timeline Navigation Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTimeline.php:147
+#: src/Admin/Views/Generator/PostifyTimeline.php:139
 msgid "Color of the navigation next prev button background color."
 msgstr ""
 
 #: src/Admin/Views/Generator/PostifyTypography.php:29
 #: src/Admin/Views/Settings/PostifyColorScheme.php:382
+#: postify-admin/src/lib/helpContent.js:582
 msgid "Typography"
 msgstr ""
 
-#. translators: 1: opening tag of the demo link, 2: closing tag of the demo link, 3: opening tag of the docs link, 4: closing tag of the docs link.
-#: src/Admin/Views/Generator/PostifyTypography.php:38
-#, php-format
-msgid "In this section, you can customize the typography settings for various elements of your post showcase. Check %1$sDemo →%2$s and %3$sDocs →%4$s for guidance on using these typography options effectively."
+#: src/Admin/Views/Generator/PostifyTypography.php:36
+msgid "Fonts, sizes and colours for Custom cards. Pre-made templates use their own type styles, so these settings do not change them. Leave a colour empty to use the site-wide colour from Settings → Color Scheme; Text Alignment set to Inherit follows the layout's Alignment setting."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:51
+#: src/Admin/Views/Generator/PostifyTypography.php:44
 msgid "Set post showcase section title font properties."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:52
+#: src/Admin/Views/Generator/PostifyTypography.php:45
 msgid "Set typography options for the section title, including font, size, and line height."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:77
+#: src/Admin/Views/Generator/PostifyTypography.php:70
 msgid "Set typography for individual post titles, including hover color."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:104
+#: src/Admin/Views/Generator/PostifyTypography.php:97
 msgid "Set typography for post meta fields, including hover color."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:130
+#: src/Admin/Views/Generator/PostifyTypography.php:123
 msgid "Set typography for the post content block."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:154
+#: src/Admin/Views/Generator/PostifyTypography.php:147
 msgid "Set typography for the Read More button or link."
 msgstr ""
 
-#: src/Admin/Views/Generator/PostifyTypography.php:178
+#: src/Admin/Views/Generator/PostifyTypography.php:171
 msgid "Set typography for custom fields displayed in posts."
 msgstr ""
 
 #: src/Admin/Views/GetHelp.php:37
 #: src/Admin/Views/GetHelp.php:48
+#: postify-admin/src/pages/Help.jsx:337
 msgid "Help"
 msgstr ""
 
@@ -3457,6 +3462,7 @@ msgid "Back up everything configured on the Postify Settings page, or restore it
 msgstr ""
 
 #: src/Admin/Views/Settings/PostifyAccessibility.php:28
+#: postify-admin/src/lib/helpContent.js:644
 msgid "Accessibility"
 msgstr ""
 
@@ -3529,6 +3535,7 @@ msgid "Accessible text announced for each pagination bullet. {{index}} will be r
 msgstr ""
 
 #: src/Admin/Views/Settings/PostifyAdvanced.php:36
+#: postify-admin/src/lib/helpContent.js:648
 msgid "Advanced"
 msgstr ""
 
@@ -3617,6 +3624,7 @@ msgid "IcoFont"
 msgstr ""
 
 #: src/Admin/Views/Settings/PostifyColorScheme.php:36
+#: postify-admin/src/lib/helpContent.js:630
 msgid "Color Scheme"
 msgstr ""
 
@@ -3837,6 +3845,7 @@ msgid "Set the text color for custom post fields."
 msgstr ""
 
 #: src/Admin/Views/Settings/PostifyCustomCSS.php:26
+#: postify-admin/src/lib/helpContent.js:637
 msgid "Custom CSS & JS"
 msgstr ""
 
@@ -3858,14 +3867,14 @@ msgid "Layout not found."
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "3 days".
-#: src/Frontend/Helpers/PostifyFunctions.php:1152
+#: src/Frontend/Helpers/PostifyFunctions.php:1156
 #, php-format
 msgid "%s ago"
 msgstr ""
 
 #. translators: %s: number of comments.
-#: src/Frontend/Helpers/PostifyFunctions.php:1190
-#: src/Frontend/Helpers/PostifyFunctions.php:1963
+#: src/Frontend/Helpers/PostifyFunctions.php:1194
+#: src/Frontend/Helpers/PostifyFunctions.php:2085
 #, php-format
 msgid "%s Comment"
 msgid_plural "%s Comments"
@@ -3873,31 +3882,32 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of minutes.
-#: src/Frontend/Helpers/PostifyFunctions.php:1202
-#: src/Frontend/templates/theme/minimal-list/theme-four.php:114
+#: src/Frontend/Helpers/PostifyFunctions.php:1206
+#: src/Frontend/Helpers/PostifyFunctions.php:1967
+#: src/Frontend/templates/theme/minimal-list/theme-four.php:110
 #, php-format
 msgid "%s min read"
 msgid_plural "%s min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/Helpers/PostifyFunctions.php:1428
+#: src/Frontend/Helpers/PostifyFunctions.php:1432
 msgid "Yes"
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyFunctions.php:1428
+#: src/Frontend/Helpers/PostifyFunctions.php:1432
 msgid "No"
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyFunctions.php:1443
+#: src/Frontend/Helpers/PostifyFunctions.php:1447
 msgid "Click here"
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyFunctions.php:1500
+#: src/Frontend/Helpers/PostifyFunctions.php:1504
 msgid "Your session has expired. Please reload the page and try again."
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyFunctions.php:1541
+#: src/Frontend/Helpers/PostifyFunctions.php:1545
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -3906,15 +3916,15 @@ msgstr ""
 msgid "Read more"
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyLoopHtml.php:901
+#: src/Frontend/Helpers/PostifyLoopHtml.php:980
 msgid "No posts found based on your criteria."
 msgstr ""
 
-#: src/Frontend/Helpers/PostifyLoopHtml.php:1126
+#: src/Frontend/Helpers/PostifyLoopHtml.php:1205
 msgid "Close (Esc)"
 msgstr ""
 
-#: src/Frontend/templates/theme/minimal-list/theme-four.php:108
+#: src/Frontend/templates/theme/minimal-list/theme-four.php:104
 msgid "Article"
 msgstr ""
 
@@ -3999,210 +4009,229 @@ msgstr ""
 msgid "Color scheme"
 msgstr ""
 
+#: postify-admin/src/components/fields/FieldRenderer.jsx:645
+#: postify-admin/src/components/fields/FieldRenderer.jsx:661
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1944
+msgid "Demo"
+msgstr ""
+
 #: postify-admin/src/components/fields/FieldRenderer.jsx:838
 msgid "Unit"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1159
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1160
 msgid "Font Size"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1160
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1161
 msgid "Line Height"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1163
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1164
 msgid "Font Size (Tablet)"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1167
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1168
 msgid "Line Height (Tablet)"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1171
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1172
 msgid "Font Size (Mobile)"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1175
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1176
 msgid "Line Height (Mobile)"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1195
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1196
 msgid "Font Family"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1216
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1217
 msgid "Select a font"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1222
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1223
 msgid "Font Style"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1234
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1235
 msgid "Select style"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1240
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1241
 msgid "Text Transform"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1264
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1252
+msgid "Text Alignment"
+msgstr ""
+
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1258
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1266
+msgid "Inherit"
+msgstr ""
+
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1262
+msgid "Justify"
+msgstr ""
+
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1284
 msgid "Font Color"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1301
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1325
 msgid "The quick brown fox jumps over the lazy dog"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1449
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1473
 msgid "Select some options"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1450
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1474
 #: postify-admin/src/components/fields/SearchSelect.jsx:113
 msgid "No options found"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1484
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1714
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1508
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1738
 #: postify-admin/src/components/ImportExportModal.jsx:286
 msgid "Remove"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1514
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3117
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1538
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3141
 #: postify-admin/src/components/fields/SearchSelect.jsx:105
 msgid "Search…"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1648
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1672
 msgid "No items yet."
 msgstr ""
 
 #. translators: %s: the option's name, e.g. "Fixed price".
-#: postify-admin/src/components/fields/FieldRenderer.jsx:1938
+#: postify-admin/src/components/fields/FieldRenderer.jsx:1962
 #, js-format
 msgid "Demo: %s"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2056
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2080
 msgid "(optional)"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2332
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2356
 msgid "Hide advanced styling"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2333
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2357
 msgid "Show advanced styling"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2576
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2600
 #, js-format
 msgid "Move %s up"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2587
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2611
 #, js-format
 msgid "Move %s down"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2596
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2620
 #, js-format
 msgid "Show %s"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2645
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2669
 msgid "No image sizes found."
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:2655
+#: postify-admin/src/components/fields/FieldRenderer.jsx:2679
 msgid "Choose a size"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3063
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3087
 msgid "No categories yet"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3064
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3088
 msgid "Select"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3079
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3103
 msgid "Loading category…"
 msgstr ""
 
 #. translators: %s: category name.
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3088
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3112
 #, js-format
 msgid "Remove %s"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3125
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3149
 msgid "No categories found"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3152
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3176
 msgid "No domains use this category yet"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3167
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3191
 msgid "Could not load categories."
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3173
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3197
 msgid "Retry"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3180
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3204
 msgid "Categories come from your domains — add one on a domain first, then select it here."
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3199
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3223
 msgid "Add Category"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3218
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3242
 msgid "Category name"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3229
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3253
 msgid "Add"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3427
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3451
 msgid "Date and time"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3447
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3471
 msgid "Open calendar"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3479
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3503
 msgid "Hour"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3488
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3512
 msgid "Minute"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3613
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3637
 msgid "Only users who may post unfiltered HTML can change Custom JavaScript. Changes you make here will not be saved."
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3660
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3677
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3684
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3701
 msgid "Select…"
 msgstr ""
 
 #. translators: %s: the chosen template style's name.
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3705
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3729
 #, js-format
 msgid "Preview of %s"
 msgstr ""
 
-#: postify-admin/src/components/fields/FieldRenderer.jsx:3752
+#: postify-admin/src/components/fields/FieldRenderer.jsx:3776
 msgid "Nothing to choose from yet."
 msgstr ""
 
@@ -4563,12 +4592,667 @@ msgid "Reset this section"
 msgstr ""
 
 #: postify-admin/src/components/SettingsScreen.jsx:654
-#: postify-admin/src/pages/Help.jsx:324
 msgid "Open sections"
 msgstr ""
 
 #: postify-admin/src/components/ui/summary-list.jsx:120
 msgid "More info"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:34
+msgid "Support forum"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:35
+msgid "If the manual did not resolve it, ask in Postify's support forum on WordPress.org. Say which layout preset and template you use, and what you expected to see."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:39
+msgid "Get support"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:44
+msgid "Rate Postify"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:45
+msgid "Getting good use out of it? A review helps other site owners find it."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:49
+msgid "Leave a review"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:60
+msgid "Getting started"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:61
+msgid "The shortest path from a fresh install to posts on a page."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:70
+msgid "Create a layout"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:71
+msgid "A layout is one saved post showcase. Go to Postify → Add New Layout, give it a name you will recognise later (\"Homepage latest news\", not \"Grid 2\"), and pick a Layout Preset: Carousel, Slider, Grid, Minimal List, Timeline or Masonry."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:77
+msgid "Choose which posts it shows"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:78
+msgid "Open Filter Posts. Leave Filter Posts on Latest to show your newest posts, or choose Featured (your sticky posts) or Specific to pick them yourself. Set a Limit, and add category, tag or date filters under Filtering only if you need them."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:84
+msgid "Pick a design"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:85
+msgid "Open Display Options → Template Styles. Choose Pre-made for a finished card design — pick it from Template Style and its preview shows what you get — or Custom to build the card yourself from Content Fields."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:91
+msgid "Check the preview, then publish"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:92
+msgid "The preview beside the settings updates as you edit; switch its width to check tablet and phone. Click Publish (or Update) — Ctrl+S / Cmd+S works too."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:98
+msgid "Put it on a page"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:99
+msgid "Copy the layout's shortcode from the editor or from All Layouts and paste it into any page, post or widget. In the block editor you can insert the Postify Layout block instead; in Elementor, the Postify widget."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:108
+msgid "A layout only appears on the site once it is published. Drafts render in the editor's preview but not on pages."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:118
+msgid "Layout presets"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:119
+msgid "The Layout Preset decides how posts are arranged. You can switch it at any time; settings that do not apply to the new preset are hidden, not lost."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:129
+msgid "A sliding row of cards. Carousel Style offers Standard, Ticker (continuous scrolling), Center (the middle card is highlighted) and Multi Row (two or more rows that slide together). Columns sets how many cards are visible on each screen size."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:136
+msgid "One large post at a time — good for a featured strip at the top of a page. Slider Style (in Carousel Controls) chooses the transition: Slide, Fade, Coverflow, Cube or Flip."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:143
+msgid "Cards in rows and columns. Turn on Same Height under Display Options → General if your custom cards should line up; pre-made cards always do."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:150
+msgid "Compact rows with a small image — ideal for sidebars, \"latest news\" boxes and archives. It has its own four pre-made templates."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:157
+msgid "Posts along a line in date order. Vertical has five styles (alternating, staggered, one-sided left or right); Horizontal has three and scrolls sideways. On tablets and phones every vertical style becomes a single column."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:164
+msgid "Columns of cards at their natural heights, packed together like a Pinterest board. Images keep their own proportions here instead of being cropped to one shape."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:177
+msgid "Which posts a layout shows, in what order, and whether visitors can filter or search them."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:187
+msgid "Latest shows your newest posts. Featured shows only sticky posts (Posts → Quick Edit → \"Make this post sticky\"). Specific lets you hand-pick posts with Include Only, or exclude some."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:193
+msgid "Include Only / Exclude"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:194
+msgid "Include Only shows exactly the posts you list. Exclude removes posts from the result; it can also leave out the post being viewed and password-protected posts."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:201
+msgid "Normal treats sticky posts like any other, pinning them to the top shows them first, and Hide leaves them out."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:208
+msgid "Skips posts that have no featured image, so image-led layouts never show a placeholder."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:214
+msgid "Order By / Order"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:215
+msgid "Sort by date, last modified, title, slug, ID, comment count, menu order or random. Timeline always sorts by date."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:222
+msgid "The most posts the layout shows in total. Use Pagination (Display Options → Pagination) to split them into pages."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:229
+msgid "Adds structured data (an ItemList of BlogPosting) so search engines understand the list of posts."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:235
+msgid "Filter Type → Keyword"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:236
+msgid "Limit posts to a keyword you type, and/or show a search bar visitors can use. Label, Placeholder, Alignment and Max Width style the bar."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:242
+msgid "Filter Type → Advanced Filtering"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:243
+msgid "Add one row per filter: Category, Tags, Post Timeframe, Post Month or Post Year. Match chooses IN (any), AND (all) or NOT IN. Turn on Show Ajax Live Filter to give visitors buttons, a dropdown, radio buttons or checkboxes that filter without reloading the page."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:250
+msgid "Show only posts published on one date, in one year, or between two dates."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:256
+msgid "Reset Filters Button / Show/Hide Filters Toggle"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:257
+msgid "Reset puts every live filter back to \"All\". The toggle folds the filter bar behind a button, which helps on small screens."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:269
+msgid "Display Options → General"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:270
+msgid "Columns, spacing and the look of the box around each post."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:280
+msgid "Shows the layout's name above the posts. Style it under Typography → Section Title."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:287
+msgid "How many posts sit side by side on large desktops, desktops, tablets, large phones and phones. Set each one — a 4-column grid is too cramped on a phone."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:294
+msgid "The gap between posts, in pixels."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:298
+msgid "Makes every card in a row as tall as the tallest, so buttons line up. Pre-made templates do this on their own."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:304
+msgid "Border, Border Radius, Box-Shadow, Inner Padding"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:305
+msgid "The frame of each post box. Border Radius rounds the corners; Inner Padding adds space inside the box."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:311
+msgid "Background / Featured Posts Background"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:312
+msgid "Card colours, normal and on hover. Featured Posts Background applies to sticky posts so you can make them stand out."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:319
+msgid "Shows a loading animation until the layout's scripts are ready, hiding the brief unstyled moment on slow pages."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:331
+msgid "Display Options → Template Styles"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:332
+msgid "What each post card looks like. Pre-made templates are finished designs with a few switches; Custom lets you build the card part by part."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:342
+msgid "Pre-made uses one of the ready designs below. Custom builds the card from Content Fields and is styled with the Typography tab."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:349
+msgid "Grid, carousel, slider, timeline and masonry. Date badge and category on the image; author and reading time, title, excerpt, then an outlined Read More button with the comment count."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:356
+msgid "A date band across the bottom of the image, the category as a small accent label, and Read More as an arrow link."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:363
+msgid "A rounded date badge overlapping the image with the category and author beside it, and a solid pill button."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:369
+msgid "Minimal List templates"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:370
+msgid "Template One — Date strip (date block, image, title). Template Two — Compact thumbnail (small rounded image with a date chip). Template Three — Agenda (large day number with weekday and month). Template Four — Index table (rows joined in one bordered box with a one-line excerpt)."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:377
+msgid "The accent colour of a pre-made template: badges, labels, buttons and hover colours. Featured is used for sticky posts. The site-wide default is under Settings → Color Scheme."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:383
+msgid "Post Title / Post Category / Comment Count / Post Content / Read More Button"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:384
+msgid "Switch parts of a pre-made card on or off. Read More Label changes the button text."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:391
+msgid "How much of the post the excerpt shows, in words, characters or lines. Lines (3 by default) keeps every card's excerpt the same height and ends with an ellipsis."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:397
+msgid "Thumbnail Size / Custom Size"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:398
+msgid "The image size used in the card. With Custom, every image is framed at that width-to-height ratio, so posts with small images or no image still line up."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:404
+msgid "Post Content Position (Custom)"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:405
+msgid "Default puts the text under the image. On Right and On Left put it beside the image. Overlay puts it on top of the image; text turns white unless you set your own colours under Typography, and Overlay Background sets the tint."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:411
+msgid "Content Fields (Custom)"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:412
+msgid "Drag to reorder the parts of the card and open each one to configure it: Thumbnail (size, zoom, greyscale, lazy load), Title (tag and length), Meta Fields (author, date, category or tags, comments, reading time), Content (excerpt or limited text, Read More button or link), Social Share and Custom Fields."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:424
+msgid "Display Options → Pagination"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:425
+msgid "Splitting long lists into pages. Not used by Carousel and Slider, which page by sliding."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:435
+msgid "Load More button, Ajax number pagination, infinite scroll (loads more as the visitor scrolls), or normal numbered pages that reload. Pagination Type for Mobile lets phones use a different one."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:442
+msgid "Posts per page or per Load More click. The total is still capped by Limit in Filter Posts."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:448
+msgid "Load More Button Label / Ending Message"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:449
+msgid "The button text, and the message shown when there are no more posts."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:462
+msgid "Movement, arrows and dots for Carousel and Slider."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:468
+msgid "Rows / Slides To Scroll"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:469
+msgid "Rows applies to the Multi Row style. Slides To Scroll is how many cards move per click or swipe."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:475
+msgid "Ticker Speed / Column Width"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:476
+msgid "For the Ticker style: how fast it scrolls and how wide each card is."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:479
+msgid "AutoPlay, AutoPlay Speed, Carousel Speed, Pause on Hover, Infinite Loop"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:480
+msgid "AutoPlay Speed is the pause between slides; Carousel Speed is how long the movement itself takes (both in milliseconds)."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:486
+msgid "Transition Effect / Slider Style"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:487
+msgid "Slide, Fade, Coverflow, Cube or Flip. Fade, Cube and Flip work best when one card is shown at a time."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:494
+msgid "The arrows: show, hide, or hide on phones; nine positions; seven icon sets; size, corner radius and colours."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:501
+msgid "Dots or numbers under the carousel, with colours. Dynamic Pagination shrinks the dots when there are many slides."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:508
+msgid "Adaptive Carousel Height, Tab and Key Navigation, Touch Swipe, Mouse Draggable and Mouse Wheel."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:521
+msgid "Shown when the Layout Preset is Timeline."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:527
+msgid "Vertical / Horizontal Timeline Style"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:528
+msgid "Pick the arrangement of cards around the line."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:532
+msgid "Groups vertical timelines by month with a date badge between groups. Date Badge Color styles it."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:538
+msgid "Timeline Line Thickness, Line Color, Post Dot Color, Navigation Background"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:539
+msgid "The line, the dot beside each post, and the horizontal timeline's arrows."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:549
+msgid "What happens when a visitor clicks a post's title, image or Read More."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:556
+msgid "Single Page opens the post. Popup opens it in a lightbox on the same page. None shows the posts without links. Custom sends visitors to a URL stored in a custom field you choose (Select Custom Field)."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:562
+msgid "Target / Mark Links As Nofollow"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:563
+msgid "Open posts in the same tab or a new one, and add rel=\"nofollow\" to the links. New-tab links also get rel=\"noopener\"."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:569
+msgid "Popup Type / Popup Fields"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:570
+msgid "Single shows one post; Multi adds previous/next arrows. Popup Fields chooses and orders what the popup shows. Colours, close button and maximum width and height are below."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:583
+msgid "Fonts and text colours for custom cards. Pre-made templates use their own type styles and ignore this tab."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:592
+msgid "Font Family / Font Style"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:593
+msgid "Any Google font; Font Style lists the weights that font has. Leave it empty to use your theme's font."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:599
+msgid "Text Transform / Text Alignment"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:600
+msgid "Upper- or lower-case, and left, center, right or justified text. Inherit follows the layout's Alignment setting."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:606
+msgid "Font Size / Line Height (Desktop, Tablet, Mobile)"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:607
+msgid "Sizes in pixels for each screen size."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:610
+msgid "Font Color / Hover Color"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:611
+msgid "Leave empty to use the site-wide colours from Settings → Color Scheme."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:624
+msgid "Site-wide options that apply to every layout."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:631
+msgid "Default colours for filter buttons, Read More, social icons, pagination, Load More, pre-made templates, carousels, timelines, popups and text. A colour set inside a layout overrides these."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:638
+msgid "Your own CSS (and JavaScript, for administrators allowed to post unfiltered HTML), loaded wherever a Postify layout appears."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:645
+msgid "The screen-reader messages carousels announce for previous, next, first and last slides and for the dots."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:649
+msgid "Turn off Swiper, bxSlider or IcoFont if your theme already loads them, and choose whether uninstalling Postify deletes its data (Delete All Data On Uninstall)."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:662
+msgid "Moving layouts and settings between sites."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:668
+msgid "Export layouts / Import layouts"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:669
+msgid "Download chosen layouts as a JSON file and import them on another site. Imported layouts are added as new ones; nothing is overwritten."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:675
+msgid "Export settings / Import settings"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:676
+msgid "A backup of everything under Settings."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:686
+msgid "Placing a layout anywhere shortcodes work."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:690
+msgid "A saved layout"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:695
+msgid "Shortcodes from Postify 1.x — [postify] with attributes such as layout, theme, posts_per_page, excerpt_length, show_button, show_category, image_width, image_height, slides_perview, navigation, pagination, autoplay, background and color — keep working and look as they did. To change one in the editor, recreate it as a new layout."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:702
+msgid "A Postify 1.x shortcode (still supported)"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:710
+msgid "Troubleshooting"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:711
+msgid "Find the symptom, then work down its checklist."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:717
+msgid "The layout shows no posts."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:719
+msgid "Check the layout is published, not a draft."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:720
+msgid "In Filter Posts, Featured only shows sticky posts — switch to Latest if you have none."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:721
+msgid "Clear filters one at a time and check the preview after each. Filters combine, so two reasonable filters can together match nothing."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:722
+msgid "If Hide Posts Without Featured Images is on, make sure your posts have featured images."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:726
+msgid "The carousel shows a stack of cards and does not move."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:728
+msgid "Open Settings → Advanced and make sure Swiper JS and Swiper CSS are on."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:729
+msgid "Open your browser's console on that page. A JavaScript error from another plugin or the theme can stop every script after it."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:730
+msgid "If you use a caching or optimisation plugin, clear its cache and try excluding Postify's scripts from combining or deferring."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:734
+msgid "A Typography setting has no effect."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:736
+msgid "Typography styles Custom cards. With Template Type set to Pre-made, the template's own styles apply."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:737
+msgid "Your theme may set stronger styles. Add a rule under Settings → Custom CSS, starting with the layout's wrapper, e.g. #postify_12 .postify__item--title a { … }."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:741
+msgid "Cards in a row have different heights."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:743
+msgid "Turn on Same Height under Display Options → General."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:744
+msgid "Set the Thumbnail size to Custom so every image uses the same ratio."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:745
+msgid "Limit Content Length — Lines keeps every excerpt the same height."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:749
+msgid "Overlay text is hard to read."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:751
+msgid "Clear the colours under Typography so the overlay switches to white text."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:752
+msgid "Make Overlay Background darker or less transparent."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:756
+msgid "Images look blurry."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:758
+msgid "Choose a larger thumbnail size, or a Custom size close to how wide the card is displayed."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:759
+msgid "Turn on Load 2x Resolution Image in Retina Display (needs images at least twice the custom size)."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:763
+msgid "Changes don't show on the live site."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:765
+msgid "Click Update in the layout editor — the preview shows unsaved changes, the site does not."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:766
+msgid "Clear your page cache, CDN and any CSS/JS optimisation cache."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:776
+msgid "Questions"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:777
+msgid "Short answers to things people ask."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:783
+msgid "Can I show custom post types or products?"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:784
+msgid "Postify shows WordPress posts only."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:787
+msgid "Can I use more than one layout on a page?"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:788
+msgid "Yes. Each layout has its own shortcode and its own settings."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:791
+msgid "Can my theme override a template?"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:792
+msgid "Yes. Copy a file from postify/src/Frontend/templates/ into yourtheme/postify/templates/ keeping the same path, and edit the copy."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:798
+msgid "Does Postify slow my site down?"
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:799
+msgid "Its scripts and styles load only on pages that show a layout. Lazy Load (Thumbnail settings) delays off-screen images."
+msgstr ""
+
+#: postify-admin/src/lib/helpContent.js:819
+msgid "The id of the layout to render. Copy the whole shortcode from the editor or All Layouts rather than typing the id — everything else about a layout is configured in the editor."
 msgstr ""
 
 #: postify-admin/src/lib/navLinks.js:21
@@ -4580,128 +5264,49 @@ msgstr ""
 msgid "Export failed."
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:27
-msgid "Domain For Sale - Domain Landing Pages & Auctions for WordPress"
+#: postify-admin/src/pages/Help.jsx:154
+#: postify-admin/src/pages/Help.jsx:451
+msgid "Copy"
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:31
-msgid "Turn any parked domain into a landing page that takes offers and runs auctions, with templates, escrow payments and an offer inbox."
+#: postify-admin/src/pages/Help.jsx:251
+msgid "Contents"
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:39
-msgid "Darkify - WordPress Dark Mode Plugin"
+#: postify-admin/src/pages/Help.jsx:253
+msgid "Handbook sections"
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:40
-msgid "Darkify – is an extremely advanced dark mode plugin for any WordPress website. The plugin has the option to enable a dark mode switcher for the front end and also WordPress admin."
+#: postify-admin/src/pages/Help.jsx:340
+msgid "Postify's manual: how to build a layout, what every control does, and what to check when something looks wrong."
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:48
-msgid "WhatsApp Chat Help - Chat Support Plugin for WordPress"
+#: postify-admin/src/pages/Help.jsx:361
+msgid "Search the manual — try \"carousel arrows\" or \"no posts\""
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:52
-msgid "WhatsApp Chat Help allows website owners to easily add a WhatsApp chat support button to their WordPress site."
+#: postify-admin/src/pages/Help.jsx:365
+msgid "Search the manual"
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:60
-msgid "Better Chat Support for Messenger - WordPress Chat Plugin"
+#: postify-admin/src/pages/Help.jsx:375
+msgid "Clear search"
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:64
-msgid "Add a Facebook Messenger live chat button to your WordPress site and connect with visitors in real time to turn them into loyal customers."
+#: postify-admin/src/pages/Help.jsx:385
+msgid "Nothing matched. Try a word from the control's own label, or ask in the support forum from the card on the right."
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:72
-msgid "Greet Bubble - Video Greetings, Video Welcome for WordPress"
+#: postify-admin/src/pages/Help.jsx:390
+msgid "1 section matched."
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:76
-msgid "Placing a video on websites can significantly increase sales of services or products. Greet is a professional video bubble plugin for displaying welcome videos in a fun and engaging way."
+#: postify-admin/src/pages/Help.jsx:391
+msgid "sections matched."
 msgstr ""
 
-#: postify-admin/src/pages/Help.jsx:88
-msgid "Create a layout"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:89
-msgid "Go to Postify → Add New Layout and pick one of the six presets: Carousel, Slider, Grid, Minimal List, Timeline or Masonry."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:95
-msgid "Choose your posts and design"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:96
-msgid "Filter which posts appear, turn on live filters and pagination, and style every part of the card. The live preview updates as you go."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:102
-msgid "Place the shortcode"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:103
-msgid "Save, then paste the layout's shortcode — or use the Postify block or Elementor widget — anywhere on your site."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:115
-msgid "Explore everything Postify can do in our documentation."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:119
-msgid "Browse Now"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:124
-msgid "Technical Support"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:125
-msgid "Questions or problems? Ask in the Postify support forum and the team will help."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:129
-msgid "Get Support"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:134
-msgid "Rate the Plugin"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:135
-msgid "Enjoying Postify? Leave us a 5-star review to support development."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:139
-msgid "Rate Now"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:156
-msgid "Welcome to Postify!"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:164
-msgid "Thank you for using Postify! Here is how to put your first layout on a page."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:187
-msgid "Upgrading from Postify 1.x?"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:190
-msgid "Shortcodes such as [postify layout=\"carousel\" theme=\"2\"] that you added with Postify 1.x keep working exactly as before — nothing needs to be changed. Create a layout here whenever you want the new options."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:200
-msgid "Take your website beyond the typical with more WordPress plugins!"
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:206
-msgid "Some of our powerful premium plugins are ready to make your website awesome."
-msgstr ""
-
-#: postify-admin/src/pages/Help.jsx:241
-msgid "Learn More"
+#: postify-admin/src/pages/Help.jsx:463
+msgid "Required"
 msgstr ""
 
 #: postify-admin/src/pages/Tools.jsx:48

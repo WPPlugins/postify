@@ -383,7 +383,8 @@ class Admin
     {
 
         if (POSTIFY_BASENAME === $file) {
-            $plugin_meta[] = '<a href="' . esc_url(POSTIFY_DEMO_URL . 'docs/') . '" target="_blank">' . esc_html__('Documentation', 'postify') . '</a>';
+            // The in-plugin Help screen is the documentation; there is no external site.
+            $plugin_meta[] = '<a href="' . esc_url(admin_url('admin.php?page=postify#/help')) . '">' . esc_html__('Help & documentation', 'postify') . '</a>';
         }
 
         return $plugin_meta;

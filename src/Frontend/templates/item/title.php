@@ -20,7 +20,7 @@ $event_title_setting     = PostifyFunctions::postify_metabox_value('postify_even
 $show_event_title     = PostifyFunctions::postify_metabox_value('show_event_title', $event_title_setting);
 $postify_page_link_type = PostifyFunctions::postify_metabox_value('postify_page_link_type', $options);
 $postify_link_rel       = PostifyFunctions::postify_metabox_value('postify_link_rel', $options);
-$postify_link_rel_text  = '1' === $postify_link_rel ? "rel='nofollow'" : '';
+$postify_link_rel_text  = '' !== PostifyFunctions::postify_link_rel_value($options) ? 'rel="' . esc_attr(PostifyFunctions::postify_link_rel_value($options)) . '"' : ''; // Pre-escaped attribute.
 $postify_link_target 	 = PostifyFunctions::postify_metabox_value('postify_link_target', $options);
 
 
@@ -123,11 +123,11 @@ if ($show_event_title) {
 		"
 		>';
 	if ('popup' === $postify_page_link_type) {
-		echo sprintf('<a class="popup-modal" href="%1$s" %3$s>%2$s</a>', esc_url(get_the_permalink($event)), wp_kses($postify_event_title, $allowed_html_tags), esc_attr($postify_link_rel_text));
+		echo sprintf('<a class="popup-modal" href="%1$s" %3$s>%2$s</a>', esc_url(get_the_permalink($event)), wp_kses($postify_event_title, $allowed_html_tags), $postify_link_rel_text); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part escaped above; rel is pre-escaped.
 	} elseif ('none' === $postify_page_link_type) {
-		echo sprintf('<a %2$s>%1$s</a>', wp_kses($postify_event_title, $allowed_html_tags), esc_attr($postify_link_rel_text));
+		echo sprintf('<a %2$s>%1$s</a>', wp_kses($postify_event_title, $allowed_html_tags), $postify_link_rel_text); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part escaped above; rel is pre-escaped.
 	} else {
-		echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(PostifyFunctions::postify_event_link($event, $options)), wp_kses($postify_event_title, $allowed_html_tags), esc_attr($postify_link_rel_text), esc_attr($postify_link_target));
+		echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(PostifyFunctions::postify_event_link($event, $options)), wp_kses($postify_event_title, $allowed_html_tags), $postify_link_rel_text, esc_attr($postify_link_target)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part escaped above; rel is pre-escaped.
 	}
 	echo '</' . esc_attr($event_title_tag) . '>';
 }

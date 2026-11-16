@@ -50,7 +50,7 @@ $g_option = get_option('ta_postify_options');
 $carousel_preloader_color = isset($g_option['carousel_preloader_color']) ? $g_option['carousel_preloader_color'] : '';
 
 $preloader_color      = isset($options['preloader_color']) ? $options['preloader_color'] : $carousel_preloader_color;
-$postify_link_rel_text = ('1' === $postify_link_rel) ? "rel='nofollow'" : '';
+$postify_link_rel_text  = '' !== PostifyFunctions::postify_link_rel_value($options) ? 'rel="' . esc_attr(PostifyFunctions::postify_link_rel_value($options)) . '"' : ''; // Pre-escaped attribute.
 $postify_link_target   = PostifyFunctions::postify_metabox_value('postify_link_target', $options);
 
 if (PostifyFunctions::postify_metabox_value('event_thumb_show', $_event_thumb_setting)) :
@@ -166,7 +166,7 @@ if (PostifyFunctions::postify_metabox_value('event_thumb_show', $_event_thumb_se
 			href="<?php echo esc_url($href); ?>"
 			target="<?php echo esc_attr($postify_link_target); ?>"
 			<?php endif; ?>
-			<?php echo esc_attr($postify_link_rel_text); ?>>
+			<?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>>
 
 			<?php
 			if (empty($postify_image_attr['video']) && empty($postify_image_attr['audio'])) {

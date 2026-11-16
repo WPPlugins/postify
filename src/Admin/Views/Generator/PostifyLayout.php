@@ -41,32 +41,26 @@ class PostifyLayout
 							'carousel_layout'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/carousel.svg',
 								'text'  => esc_html__('Carousel', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-carousel/',
 							),
 							'slider'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/slider_layout.svg',
 								'text'  => esc_html__('Slider', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-slider/',
 							),
 							'grid_layout'      => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/grid.svg',
 								'text'  => esc_html__('Grid', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-grid/',
 							),
 							'minimal_list'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/list-minimal.svg',
 								'text'  => esc_html__('Minimal List', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-list/',
 							),
 							'timeline'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/timeline.svg',
 								'text'  => esc_html__('Timeline', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-timeline/',
 							),
 							'masonry_layout'      => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/masonry.svg',
 								'text'  => esc_html__('Masonry', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-masonry/',
 							),
 						),
 						'default' => 'carousel_layout',
@@ -80,12 +74,10 @@ class PostifyLayout
 							'vertical'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/timeline.svg',
 								'text'  => esc_html__('Vertical', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/',
 							),
 							'horizontal'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/horizontal-timeline.svg',
 								'text'  => esc_html__('Horizontal', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'horizontal-timeline/',
 							),
 						),
 						'default' => 'vertical',
@@ -100,22 +92,18 @@ class PostifyLayout
 							'standard'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/carousel.svg',
 								'text'  => esc_html__('Standard', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-carousel/',
 							),
 							'ticker'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/ticker.svg',
 								'text'  => esc_html__('Ticker', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'posts-ticker-carousel/',
 							),
 							'center'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/centered.svg',
 								'text'  => esc_html__('Center', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'center-carousel/',
 							),
 							'multi_row'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/multi-row.svg',
 								'text'  => esc_html__('Multi Row', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'multi-row-carousel/',
 							),
 						),
 						'default' => 'standard',

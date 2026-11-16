@@ -148,7 +148,8 @@ if ('excerpt' === $template_content_type) {
         } else if ('words' === $template_content_length_unit) {
             $_trimmed_content = PostifyFunctions::postify_limit_text($event_content, $template_content_length_limit, $event_content_ellipsis);
         } else {
-            $_trimmed_content = $event_content;
+            // Lines: plain text, clamped by CSS.
+            $_trimmed_content = PostifyFunctions::postify_line_clamp_text($event_content, $template_content_length_limit);
         }
     } else {
         $_trimmed_content = $event_content;
@@ -160,17 +161,12 @@ $event_link = PostifyFunctions::postify_event_link($event, $options);
 $event_price = PostifyFunctions::postify_comment_count($event);
 
 $postify_page_link_type = isset($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
-if ($postify_page_link_type === 'popup') {
-    $link_attr = 'class="popup-modal"';
-} elseif ($postify_page_link_type === 'none') {
-    $link_attr = '';
-} else {
-    $link_attr = 'href="' . esc_url($event_link) . '"';
-}
+// Honours the view's Detail Page settings: popup / none / link with Target and Nofollow.
+$link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . '; --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style . ' content_' . $content_alignment) . '" data-id="' . esc_attr($event->ID) . '">';
 echo '<div class="event__image">
-<a target="_self" ' . wp_kses_post($link_attr) . '><img src="' . esc_url($postify_image_attr['src']) . '" alt="' . wp_kses_post($event_title) . '" width="' . esc_attr($postify_image_attr['width']) . '" height="' . esc_attr($postify_image_attr['height']) . '" /></a>';
+<a ' . wp_kses_post($link_attr) . '><img src="' . esc_url($postify_image_attr['src']) . '" alt="' . esc_attr(wp_strip_all_tags($event_title)) . '" width="' . esc_attr($postify_image_attr['width']) . '" height="' . esc_attr($postify_image_attr['height']) . '" /></a>';
 
 ob_start();
 PostifyFunctions::postify_thumb_meta(
@@ -211,7 +207,7 @@ if ($event_read_more_button_display || $event_price_display) {
     }
     if ($event_read_more_button_display) {
         $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'postify');
-        echo '<a class="event__btn ' . ($postify_page_link_type === 'popup' ? 'popup-modal' : '') . '" target="_self" ' . (in_array($postify_page_link_type, array('single_page', 'custom'), true) ? 'href="' . esc_url($event_link) . '"' : '') . '>' . esc_html($read_more_label) . '</a>';
+        echo '<a ' . wp_kses_post(PostifyFunctions::postify_premade_link_attr($event, $options, 'event__btn')) . '>' . esc_html($read_more_label) . '<i class="icofont-long-arrow-right" aria-hidden="true"></i></a>';
     }
     if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {
         echo PostifyFunctions::event_price_content($event_price, $event->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin-built markup; escaped in event_price_content().

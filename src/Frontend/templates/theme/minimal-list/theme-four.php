@@ -82,7 +82,8 @@ if ('excerpt' === $template_content_type) {
         } else if ('words' === $template_content_length_unit) {
             $_trimmed_content = PostifyFunctions::postify_limit_text($event_content, $template_content_length_limit, $event_content_ellipsis);
         } else {
-            $_trimmed_content = $event_content;
+            // Lines: plain text, clamped by CSS.
+            $_trimmed_content = PostifyFunctions::postify_line_clamp_text($event_content, $template_content_length_limit);
         }
     } else {
         $_trimmed_content = $event_content;
@@ -95,13 +96,8 @@ $event_read_more_button_display = isset($options['event_read_more_button_display
 $event_read_more_button_label = isset($options['event_read_more_button_label']) ? $options['event_read_more_button_label'] : '';
 
 $postify_page_link_type = !empty($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
-if ($postify_page_link_type === 'popup') {
-    $link_attr = 'class="popup-modal"';
-} elseif ($postify_page_link_type === 'none') {
-    $link_attr = '';
-} else {
-    $link_attr = 'href="' . esc_url($event_link) . '"';
-}
+// Honours the view's Detail Page settings: popup / none / link with Target and Nofollow.
+$link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
 // The badge above the title names the post's primary category.
 $event_categories = get_the_terms($event->ID, 'category');
@@ -116,7 +112,10 @@ $event_schedule = get_the_date('', $event) . ' · ' . sprintf(
 );
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
-echo '<div class="event__type"><span class="event__type-icon"><i class="icofont-ui-folder"></i></span><span class="event__type-label">' . esc_html($event_type_label) . '</span></div>';
+$event_category_display = isset($options['event_category_display']) ? $options['event_category_display'] : true;
+if ($event_category_display) {
+    echo '<div class="event__type"><span class="event__type-icon"><i class="icofont-ui-folder"></i></span><span class="event__type-label">' . esc_html($event_type_label) . '</span></div>';
+}
 echo '<div class="event__wrapper">';
 if ($event_title_display) {
     echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';
@@ -125,11 +124,18 @@ if ($event_content_display) {
     echo '<div class="event__content">' . wp_kses($postify_post_content, PostifyFunctions::allowed_tags()) . '</div>';
 }
 echo '</div>';
-echo '<div class="event__schedule">' . esc_html($event_schedule) . '</div>';
+// Date and reading time as two pieces, so a narrow column wraps between them
+// rather than in the middle of "1 min read".
+$event_schedule_parts = array_map('trim', explode(' · ', $event_schedule, 2));
+echo '<div class="event__schedule">';
+foreach ($event_schedule_parts as $event_schedule_part) {
+    echo '<span>' . esc_html($event_schedule_part) . '</span>';
+}
+echo '</div>';
 if ($event_read_more_button_display) {
     echo '<div class="event__buttons">';
     $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'postify');
-    echo '<a class="event__btn ' . ($postify_page_link_type === 'popup' ? 'popup-modal' : '') . '" target="_self" ' . (in_array($postify_page_link_type, array('single_page', 'custom'), true) ? 'href="' . esc_url($event_link) . '"' : '') . '>' . esc_html($read_more_label) . '<i class="icofont-long-arrow-right"></i></a>';
+    echo '<a ' . wp_kses_post(PostifyFunctions::postify_premade_link_attr($event, $options, 'event__btn')) . '>' . esc_html($read_more_label) . '<i class="icofont-long-arrow-right"></i></a>';
     echo '</div>';
 }
 echo '</div>';

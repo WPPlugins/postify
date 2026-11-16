@@ -243,6 +243,71 @@ class PostifyLoopHtml
 	}
 
 	/**
+	 * The thumbnail aspect ratio as a CSS variable.
+	 *
+	 * When the thumbnail size is "Custom", every image is meant to be
+	 * width × height. The resizer can only crop images at least that large, so
+	 * smaller uploads and the no-image placeholder used to come out at their
+	 * own proportions and leave cards in a row at different heights. The
+	 * stylesheet uses this ratio to frame every thumbnail the same way.
+	 *
+	 * @param array  $options       View options.
+	 * @param string $layout_preset Resolved layout.
+	 * @return string `--postify-thumb-ratio: W / H;` or ''.
+	 */
+	public static function postify_thumb_ratio_var($options, $layout_preset)
+	{
+		if (!is_array($options)) {
+			return '';
+		}
+		$is_slider = ('slider' === $layout_preset);
+		if (isset($options['template_style']) && 'pre-made' === $options['template_style']) {
+			$size = $is_slider
+				? (isset($options['slider_thumbnail_size']) ? $options['slider_thumbnail_size'] : 'full')
+				: (isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom');
+			$dims = $is_slider
+				? (isset($options['slider_thumbnail_custom_size']) ? $options['slider_thumbnail_custom_size'] : array())
+				: (isset($options['thumbnail_custom_size']) ? $options['thumbnail_custom_size'] : array());
+		} else {
+			$thumb = isset($options['event_content_sorter']['postify_event_thumb']) ? $options['event_content_sorter']['postify_event_thumb'] : array();
+			$size  = $is_slider
+				? (isset($thumb['postify_slider_thumb_sizes']) ? $thumb['postify_slider_thumb_sizes'] : 'full')
+				: (isset($thumb['postify_thumb_sizes']) ? $thumb['postify_thumb_sizes'] : 'custom');
+			$dims  = $is_slider
+				? (isset($thumb['postify_slider_image_crop_size']) ? $thumb['postify_slider_image_crop_size'] : array())
+				: (isset($thumb['postify_image_crop_size']) ? $thumb['postify_image_crop_size'] : array());
+		}
+		$width  = isset($dims['top']) ? (int) $dims['top'] : 0;
+		$height = isset($dims['right']) ? (int) $dims['right'] : 0;
+		if ('custom' !== $size || $width <= 0 || $height <= 0) {
+			return '';
+		}
+		return "--postify-thumb-ratio: {$width} / {$height};";
+	}
+
+	/**
+	 * Light-text modifier for Overlay cards.
+	 *
+	 * Overlay cards put the text on top of the image, so the dark title, meta
+	 * and content colours meant for a plain card are unreadable there. When
+	 * the view has not chosen its own colours in Typography, the card gets
+	 * `postify-overlay-light` and the stylesheet switches its text to white.
+	 * A colour the user did pick always wins.
+	 *
+	 * @param array $options View options.
+	 * @return string Leading-space class name, or ''.
+	 */
+	public static function postify_overlay_color_class($options)
+	{
+		foreach (array('event_title_typography', 'event_meta_typography', 'event_content_typography') as $key) {
+			if (!empty($options[$key]['color'])) {
+				return '';
+			}
+		}
+		return ' postify-overlay-light';
+	}
+
+	/**
 	 * HTML classes for Event.
 	 *
 	 * @return string
@@ -565,9 +630,9 @@ class PostifyLoopHtml
 					echo '</div></div>';
 				} elseif ('overlay' === $content_template_style) {
 					$animation_class = ('on_hover' === PostifyFunctions::postify_metabox_value('post_overlay_content_visibility', $options)) ? PostifyFunctions::postify_metabox_value('post_animation', $options) . ' animated' : '';
-					echo '<div class="' . esc_attr($item_wrapper_class) . ' ta-overlay" data-id="' . esc_attr($event->ID) . '">';
+					echo '<div class="' . esc_attr($item_wrapper_class . ' ta-overlay' . self::postify_overlay_color_class($options)) . '" data-id="' . esc_attr($event->ID) . '">';
 					self::postify_event_thumb_html($sorter, $scode_id, $event, $options, $layout_preset);
-					echo '<div class="postify__item__details' . esc_html($animation_class) . '">';
+					echo '<div class="' . esc_attr(trim('postify__item__details ' . $animation_class)) . '">';
 					self::postify_post_content_without_thumb($sorter, $layout_preset, $scode_id, $event, $options);
 					echo '</div></div>';
 				} else {
@@ -611,9 +676,9 @@ class PostifyLoopHtml
 					echo '</div></div>';
 				} elseif ('overlay' === $content_template_style) {
 					$animation_class = ('on_hover' === PostifyFunctions::postify_metabox_value('post_overlay_content_visibility', $options)) ? PostifyFunctions::postify_metabox_value('post_animation', $options) . ' animated' : '';
-					echo '<div class="' . esc_attr($item_wrapper_class) . ' ta-overlay" data-id="' . esc_attr($event->ID) . '">';
+					echo '<div class="' . esc_attr($item_wrapper_class . ' ta-overlay' . self::postify_overlay_color_class($options)) . '" data-id="' . esc_attr($event->ID) . '">';
 					self::postify_event_thumb_html($sorter, $scode_id, $event, $options, $layout_preset);
-					echo '<div class="postify__item__details' . esc_html($animation_class) . '">';
+					echo '<div class="' . esc_attr(trim('postify__item__details ' . $animation_class)) . '">';
 					self::postify_post_content_without_thumb($sorter, $layout_preset, $scode_id, $event, $options);
 					echo '</div></div>';
 				} else {
@@ -640,7 +705,10 @@ class PostifyLoopHtml
 		list($layout_preset) = PostifyFunctions::postify_resolve_layout(
 			array('postify_layout_preset' => $layout_preset)
 		);
-		$wrapper_class = "ta-postify-section ta-container postify-wrapper-{$postify_gl_id}";
+		// Layout and template hooks for the stylesheet (and for theme authors):
+		// e.g. `postify-layout-grid_layout postify-template-pre-made`.
+		$template_type = (is_array($options) && isset($options['template_style']) && 'pre-made' === $options['template_style']) ? 'pre-made' : 'custom';
+		$wrapper_class = "ta-postify-section ta-container postify-wrapper-{$postify_gl_id} postify-layout-{$layout_preset} postify-template-{$template_type}";
 		switch ($layout_preset) {
 			case 'carousel_layout':
 			case 'slider':
@@ -846,7 +914,13 @@ class PostifyLoopHtml
 		);
 		$postify_event_border_radius_unit     = PostifyFunctions::postify_metabox_value('unit', $_postify_event_border_radius);
 		$postify_event_border_radius_length   = PostifyFunctions::postify_metabox_value('all', $_postify_event_border_radius);
-		$postify_event_border_radius = $postify_event_border_radius_length > 0 ? $postify_event_border_radius_length . $postify_event_border_radius_unit : '0';
+		// The Post Box radius field stores no unit (its value is just {"all": "10"}),
+		// and a bare number is not a valid border-radius — every card rendered
+		// square. Default to px, the field's only unit.
+		if ('' === (string) $postify_event_border_radius_unit || !in_array($postify_event_border_radius_unit, array('px', '%', 'em', 'rem'), true)) {
+			$postify_event_border_radius_unit = 'px';
+		}
+		$postify_event_border_radius = $postify_event_border_radius_length > 0 ? (float) $postify_event_border_radius_length . $postify_event_border_radius_unit : '0';
 
 		$postify_event_border     = PostifyFunctions::postify_metabox_value(
 			'postify_event_border',
@@ -863,7 +937,12 @@ class PostifyLoopHtml
 		$postify_event_border = "{$all}px {$style} {$color}";
 		$inner_padding_css = $emit_inner_padding ? "--event_inner_padding: $event_inner_padding;" : '';
 		$item_style_var = "--postify_event_border: $postify_event_border;--postify_event_border_radius: $postify_event_border_radius;{$inner_padding_css}$postify_event_box_shadow_property;--postify_event_alignment: $event_alignment;";
+		$item_style_var .= self::postify_thumb_ratio_var($options, $layout_preset);
 		if ('minimal_list' !== $layout_preset && 'overlay' === $content_template_style) {
+			// Overlay text needs breathing room even when Inner Padding is 0 (its default).
+			if ('0px 0px 0px 0px' !== $event_inner_padding) {
+				$item_style_var .= "--postify-overlay-padding: $event_inner_padding;";
+			}
 			$item_style_var .= "--postify_background_overlay:  $postify_background_overlay;--margin_between_event: {$margin_between_event}px;";
 		} else {
 			$item_style_var .= "--postify_event_background_color: $postify_event_background_color;--postify_event_background_hover_color: $postify_event_background_hover_color;--postify_featured_event_background_color: $postify_featured_event_background_color;--postify_featured_event_background_hover_color: $postify_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;";

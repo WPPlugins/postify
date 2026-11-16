@@ -40,7 +40,7 @@ class PostifyAdvanced
 						'id'         => 'clean_up_data',
 						'type'       => 'checkbox',
 						'title'      => esc_html__('Delete All Data On Uninstall', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Delete all Postify data from the database when the plugin is uninstalled or deleted.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/advanced/?ref=1') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Delete all Postify data from the database when the plugin is uninstalled or deleted.', 'postify') . '</div>',
 					),
 					array(
 						'id'    => 'timeframe_include_ongoing',

@@ -162,7 +162,9 @@ class Assets
             'dirUrl'    => POSTIFY_DIR_URL,
             'version'   => POSTIFY_VERSION,
             'pageSlug'  => self::PAGE_SLUG,
-            'docsUrl'   => POSTIFY_DEMO_URL . 'docs/',
+            // No 'docsUrl': there is no external documentation. The Help screen
+            // is the manual, and links only to the WordPress.org support forum.
+            'supportUrl' => 'https://wordpress.org/support/plugin/postify/',
             'canManage' => \current_user_can(PostifyFunctions::postify_dashboard_capability()),
             'codeEditor' => $this->code_editor_settings,
             // Custom JavaScript is saved only for users who may post unfiltered

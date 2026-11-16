@@ -239,7 +239,7 @@ class PostifyDisplay
 										'type'       => 'button_set',
 										'title'      => esc_html__('Template Type', 'postify'),
 										'subtitle' => __('Choose whether to use a custom template or a pre-made layout.', 'postify'),
-										'title_help' => '<div class="postify-info-content">' . __('Custom lets you fully control the layout. Pre-made Templates provide ready-to-use designs you can customize.', 'postify') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+										'title_help' => '<div class="postify-info-content">' . __('Custom lets you fully control the layout. Pre-made Templates provide ready-to-use designs you can customize.', 'postify') . '</div>',
 										'options'    => array(
 											'custom'   => esc_html__('Custom', 'postify'),
 											'pre-made' => esc_html__('Pre-made Templates', 'postify'),
@@ -257,22 +257,18 @@ class PostifyDisplay
 											'default' => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/default.svg',
 												'text'  => esc_html__('Default', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'post-content-positions/#default',
 											),
 											'on_right' => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/event-right.svg',
 												'text'  => esc_html__('Right', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'post-content-positions/#right',
 											),
 											'on_left' => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/event-left.svg',
 												'text'  => esc_html__('Left', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'post-content-positions/#left',
 											),
 											'overlay' => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/overlay.svg',
 												'text'  => esc_html__('Overlay', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'post-content-positions/#overlay',
 											),
 										),
 										'default'    => 'default',
@@ -296,17 +292,33 @@ class PostifyDisplay
 										'class'      => 'theme_style_minimal_list',
 										'preview'    => 'minimal_list',
 										'type'       => 'select',
-										'title'      => esc_html__('Template Style Minimal List', 'postify'),
-										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'postify') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'pre-made-event-templates/') . '">' . esc_html__('Demo', 'postify') . '</a>',
+										'title'      => esc_html__('Template Style', 'postify'),
+										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div>',
 										'subtitle' => esc_html__('Select which template style you want to display.', 'postify'),
 										'options'    => array(
-											'theme-one'   => esc_html__('Template One', 'postify'),
-											'theme-two'   => esc_html__('Template Two', 'postify'),
-											'theme-three'   => esc_html__('Template Three', 'postify'),
-											'theme-four'    => esc_html__('Template Four', 'postify'),
+											'theme-one'   => esc_html__('Template One — Date strip', 'postify'),
+											'theme-two'   => esc_html__('Template Two — Compact thumbnail', 'postify'),
+											'theme-three'   => esc_html__('Template Three — Agenda', 'postify'),
+											'theme-four'    => esc_html__('Template Four — Index table', 'postify'),
 										),
 										'default'    => 'theme-one',
 										'dependency' => array('postify_layout_preset|template_style', '==|==', 'minimal_list|pre-made', 'any'),
+									),
+									array(
+										'id'         => 'theme_style',
+										'class'      => 'theme_style_grid',
+										'preview'    => 'grid',
+										'type'       => 'select',
+										'title'      => esc_html__('Template Style', 'postify'),
+										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div>',
+										'subtitle' => esc_html__('Classic card: date and category on the image. Editorial: date band and arrow link. Date badge: badge overlapping the image and a solid button.', 'postify'),
+										'options'    => array(
+											'theme-one'   => esc_html__('Template One — Classic card', 'postify'),
+											'theme-two'   => esc_html__('Template Two — Editorial', 'postify'),
+											'theme-three' => esc_html__('Template Three — Date badge', 'postify'),
+										),
+										'default'    => 'theme-one',
+										'dependency' => array('postify_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list,table_layout,accordion,calendar|pre-made', 'any'),
 									),
 									array(
 										'id'         => 'list_template',
@@ -318,12 +330,10 @@ class PostifyDisplay
 											'left_thumb'  => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/left.svg',
 												'text'  => esc_html__('Left Image', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'posts-list/#left-image',
 											),
 											'right_thumb' => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/right.svg',
 												'text'  => esc_html__('Right Image', 'postify'),
-												'option_demo_url' => POSTIFY_DEMO_URL . 'posts-list/#right-image',
 											),
 										),
 										'default'    => 'left_thumb',
@@ -337,7 +347,7 @@ class PostifyDisplay
 										'type'     => 'sortable',
 										'class'    => 'event_content_sorter',
 										'title'    => esc_html__('Content Fields', 'postify'),
-										'title_help' => '<div class="postify-info-content">' . __('Drag and drop elements to reorder them, and enable or disable items to control what appears in the post layout.', 'postify') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'postify') . '</a><a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . '/post-content-positions/#content_position') . '">' . esc_html__('Demo', 'postify') . '</a>',
+										'title_help' => '<div class="postify-info-content">' . __('Drag and drop elements to reorder them, and enable or disable items to control what appears in the post layout.', 'postify') . '</div>',
 										'dependency' => array(
 											array('template_style', '==', 'custom', 'any'),
 										),
@@ -583,7 +593,7 @@ class PostifyDisplay
 															array(
 																'id'      => 'event_title_limit',
 																'type'    => 'checkbox',
-																'title'   => esc_html__('Limit Character', 'postify'),
+																'title'   => esc_html__('Limit Title Length', 'postify'),
 																'desc' => esc_html__('Enable to limit the number of characters in the title.', 'postify'),
 																'default' => false,
 																'dependency' => array('show_event_title', '==', 'true'),
@@ -1289,22 +1299,6 @@ class PostifyDisplay
 										'dependency' => array('postify_layout_preset|content_template_style|template_style', 'any|==|==', 'carousel_layout,slider,grid_layout,masonry_layout,timeline|overlay|custom', true),
 									),
 									array(
-										'id'         => 'theme_style',
-										'class'      => 'theme_style_grid',
-										'preview'    => 'grid',
-										'type'       => 'select',
-										'title'      => esc_html__('Template Style', 'postify'),
-										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'postify') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'pre-made-event-templates/') . '">' . esc_html__('Demo', 'postify') . '</a>',
-										'subtitle' => esc_html__('Select which template style you want to display.', 'postify'),
-										'options'    => array(
-											'theme-one'   => esc_html__('Template One', 'postify'),
-											'theme-two'   => esc_html__('Template Two', 'postify'),
-											'theme-three' => esc_html__('Template Three', 'postify'),
-										),
-										'default'    => 'theme-one',
-										'dependency' => array('postify_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list,table_layout,accordion,calendar|pre-made', 'any'),
-									),
-									array(
 										'id'       => 'event_thumb_meta_color',
 										'type'     => 'color_group',
 										'title'    => esc_html__('Theme Color Scheme', 'postify'),
@@ -1544,9 +1538,11 @@ class PostifyDisplay
 										'all_placeholder' => '',
 										'all_icon'        => '',
 										'units'           => array('words', 'characters', 'lines'),
+										// Three lines keep every card's excerpt the same height,
+										// whatever the post's word lengths.
 										'default'         => array(
-											'all'  => '5',
-											'unit' => 'words',
+											'all'  => '3',
+											'unit' => 'lines',
 										),
 										'attributes'      => array(
 											'min' => 1,
@@ -1562,7 +1558,7 @@ class PostifyDisplay
 									array(
 										'id'       => 'event_read_more_button_display',
 										'type'     => 'switcher',
-										'title'    => esc_html__('Post Read More Button', 'postify'),
+										'title'    => esc_html__('Read More Button', 'postify'),
 										'title_help' => esc_html__('Show/Hide post read more button.', 'postify'),
 										'text_on'  => esc_html__('Show', 'postify'),
 										'text_off' => esc_html__('Hide', 'postify'),
@@ -1577,7 +1573,7 @@ class PostifyDisplay
 									array(
 										'id'       => 'event_read_more_button_label',
 										'type'     => 'text',
-										'title'    => esc_html__('Post Read More Button Label', 'postify'),
+										'title'    => esc_html__('Read More Label', 'postify'),
 										'title_help' => esc_html__('Set the label for the post read more button.', 'postify'),
 										'default'  => esc_html__('Read More', 'postify'),
 										'dependency' => array(

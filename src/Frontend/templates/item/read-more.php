@@ -26,10 +26,7 @@ $read_more_type     = isset($postify_event_content['read_more_type']) ? $postify
 $postify_read_label     = isset($postify_event_content['postify_read_label']) ? $postify_event_content['postify_read_label'] : '';
 $postify_page_link_type = PostifyFunctions::postify_metabox_value('postify_page_link_type', $options);
 $postify_link_rel       = PostifyFunctions::postify_metabox_value('postify_link_rel', $options);
-$postify_link_rel_text  = '';
-if ($postify_link_rel) {
-    $postify_link_rel_text = "rel='nofollow'";
-}
+$postify_link_rel_text  = '' !== PostifyFunctions::postify_link_rel_value($options) ? 'rel="' . esc_attr(PostifyFunctions::postify_link_rel_value($options)) . '"' : ''; // Pre-escaped attribute.
 $readmore_target = PostifyFunctions::postify_metabox_value('postify_link_target', $options);
 
 $setting_options = get_option('ta_postify_options');
@@ -116,11 +113,11 @@ if ($read_more_type === 'button') {
 
 if ('text_link' === $read_more_type) {
     if ('popup' === $postify_page_link_type) { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="popup-modal postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($postify_link_rel_text); ?>><?php echo esc_html($postify_read_label); ?></a>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="popup-modal postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>><?php echo esc_html($postify_read_label); ?></a>
     <?php } elseif ('none' === $postify_page_link_type) { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($postify_link_rel_text); ?>><?php echo esc_html($postify_read_label); ?></a>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>><?php echo esc_html($postify_read_label); ?></a>
     <?php } else { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" ta rel="<?php echo esc_attr($postify_link_rel); ?>" href="<?php echo esc_url(PostifyFunctions::postify_event_link($event, $options)); ?>" <?php echo esc_html($postify_link_rel_text); ?>>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="postify__item__link" target="<?php echo esc_attr($readmore_target); ?>" href="<?php echo esc_url(PostifyFunctions::postify_event_link($event, $options)); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>>
             <?php echo esc_html($postify_read_label); ?> </a>
     <?php }
 } else {
@@ -148,11 +145,11 @@ if ('text_link' === $read_more_type) {
             "
             >';
     if ('popup' === $postify_page_link_type) { ?>
-        <a class="popup-modal postify__item__btn" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($postify_link_rel_text); ?>><?php echo esc_html($postify_read_label); ?></a>
+        <a class="popup-modal postify__item__btn" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>><?php echo esc_html($postify_read_label); ?></a>
     <?php } elseif ('none' === $postify_page_link_type) { ?>
-        <a class="postify__item__btn" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($postify_link_rel_text); ?>><?php echo esc_html($postify_read_label); ?></a>
+        <a class="postify__item__btn" target="<?php echo esc_attr($readmore_target); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>><?php echo esc_html($postify_read_label); ?></a>
     <?php } else { ?>
-        <a class="postify__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php echo esc_url(PostifyFunctions::postify_event_link($event, $options)); ?>" <?php echo esc_html($postify_link_rel_text); ?>><?php echo esc_html($postify_read_label); ?></a>
+        <a class="postify__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php echo esc_url(PostifyFunctions::postify_event_link($event, $options)); ?>" <?php echo $postify_link_rel_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped rel attribute. ?>><?php echo esc_html($postify_read_label); ?></a>
 <?php }
     echo '</div>';
 }

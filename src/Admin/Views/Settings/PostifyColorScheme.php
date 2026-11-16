@@ -44,7 +44,7 @@ class PostifyColorScheme
 						'id'         => 'filter_bar_button_color',
 						'type'       => 'color_group',
 						'title'      => esc_html__('Filter Bar Button Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize the text, border, and background colors for filter bar buttons, including hover and active states.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#filter-bar') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize the text, border, and background colors for filter bar buttons, including hover and active states.', 'postify') . '</div>',
 						'options'  => array(
 							'text_color'        => esc_html__('Text', 'postify'),
 							'text_acolor'       => esc_html__('Text Active', 'postify'),
@@ -88,7 +88,7 @@ class PostifyColorScheme
 						'id'         => 'read_more_button_color',
 						'type'       => 'color_group',
 						'title'      => esc_html__('Read More Button Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Control text, background, and border colors for the Read More button in normal and hover states for Read more button.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#content-fields') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Control text, background, and border colors for the Read More button in normal and hover states for Read more button.', 'postify') . '</div>',
 						'options' => array(
 							'color'   => esc_html__('Color', 'postify'),
 							'hover_color'   => esc_html__('Hover Color', 'postify'),
@@ -160,7 +160,7 @@ class PostifyColorScheme
 						'id'         => 'g_pagination_color',
 						'type'       => 'color_group',
 						'title'      => esc_html__('Pagination Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize text, border, and background colors for pagination, including active states.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#pagination') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize text, border, and background colors for pagination, including active states.', 'postify') . '</div>',
 						'options'    => array(
 							'text_color'        => esc_html__('Text Color', 'postify'),
 							'text_acolor'       => esc_html__('Text Active Color', 'postify'),
@@ -210,7 +210,7 @@ class PostifyColorScheme
 						'id'       => 'pre_made_theme_color_scheme',
 						'type'     => 'color_group',
 						'title'      => esc_html__('Theme Color Scheme', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Set primary colors for featured and non-featured post layouts.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#pre-made-theme') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Set primary colors for featured and non-featured post layouts.', 'postify') . '</div>',
 						'options'  => array(
 							'featured' => esc_html__('Featured', 'postify'),
 							'non_featured'    => esc_html__('Non Featured', 'postify'),
@@ -228,7 +228,7 @@ class PostifyColorScheme
 						'id'         => 'carousel_preloader_color',
 						'type'       => 'color',
 						'title'      => esc_html__('Carousel Lazy Preloader Color', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Select the color of the loading spinner shown while carousel slides load.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#carousel') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Select the color of the loading spinner shown while carousel slides load.', 'postify') . '</div>',
 						'default'    => '#222222',
 					),
 					array(
@@ -293,7 +293,7 @@ class PostifyColorScheme
 						'id'       => 'timeline_colors',
 						'type'     => 'color_group',
 						'title'      => esc_html__('Timeline Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize the colors used in the timeline view, including the date badge, timeline line, and post dot to match your design.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#single-event-popup') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Customize the colors used in the timeline view, including the date badge, timeline line, and post dot to match your design.', 'postify') . '</div>',
 						'options'  => array(
 							'date_badge'       => esc_html__('Date Badge', 'postify'),
 							'timeline_line'        => esc_html__('Timeline Line', 'postify'),
@@ -315,7 +315,7 @@ class PostifyColorScheme
 						'id'       => 'g_popup_content_color',
 						'type'     => 'color_group',
 						'title'      => esc_html__('Popup Content Text Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Define individual text colors for popup title, meta, and content fields.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#single-event-popup') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Define individual text colors for popup title, meta, and content fields.', 'postify') . '</div>',
 						'options'  => array(
 							'event_title'       => esc_html__('Title', 'postify'),
 							'event_meta'        => esc_html__('Meta', 'postify'),
@@ -385,7 +385,7 @@ class PostifyColorScheme
 						'id'       => 'section_title_color',
 						'type'     => 'color_group',
 						'title'      => esc_html__('Section Title Color', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Set the text color for section headings.', 'postify') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(POSTIFY_DEMO_URL . 'docs/color-scheme/#typography') . '">' . esc_html__('Open Docs', 'postify') . '</a>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Set the text color for section headings.', 'postify') . '</div>',
 						'sanitize' => 'spf_postify_sanitize_color_group_field',
 						'options'  => array(
 							'color'       => esc_html__('Color', 'postify'),

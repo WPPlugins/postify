@@ -39,27 +39,22 @@ class PostifyTimeline
 							'style_01'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/timeline.svg',
 								'text'  => esc_html__('Style 01', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_01',
 							),
 							'style_02'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-2.svg',
 								'text'  => esc_html__('Style 02', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_02',
 							),
 							'style_03'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-3.svg',
 								'text'  => esc_html__('Style 03', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_03',
 							),
 							'style_04'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-4.svg',
 								'text'  => esc_html__('Style 04', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_04',
 							),
 							'style_05'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-5.svg',
 								'text'  => esc_html__('Style 05', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_05',
 							),
 						),
 						'default'    => 'style_01',
@@ -75,17 +70,14 @@ class PostifyTimeline
 							'style_01'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/horizontal-timeline.svg',
 								'text'  => esc_html__('Style 01', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'vertical-timeline/#vertical_style_01',
 							),
 							'style_04'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/horizontal-timeline-top.svg',
 								'text'  => esc_html__('Style 02', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'horizontal-timeline/#vertical_style_02',
 							),
 							'style_05'  => array(
 								'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/horizontal-timeline-bottom.svg',
 								'text'  => esc_html__('Style 03', 'postify'),
-								'option_demo_url' => POSTIFY_DEMO_URL . 'horizontal-timeline/#vertical_style_03',
 							),
 						),
 						'default'    => 'style_01',

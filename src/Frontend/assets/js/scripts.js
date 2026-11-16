@@ -1406,9 +1406,38 @@ jQuery(document).ready(function ($) {
          * Grid masonry.
          */
         if ($(postify_Wrapper_ID).hasClass("postify-masonry")) {
-          $(postify_Wrapper_ID + " .ta-masonry_layout").masonry({
+          var $postify_masonry_grid = $(postify_Wrapper_ID + " .ta-masonry_layout");
+          $postify_masonry_grid.masonry({
             itemSelector: ".ta-masonry-item",
           });
+
+          // The first layout runs before lazy-loaded thumbnails, web fonts and
+          // late images have settled, so cards change height afterwards and
+          // leave gaps. Re-run the layout (debounced) whenever that happens.
+          var postify_masonry_timer;
+          var postify_masonry_relayout = function () {
+            clearTimeout(postify_masonry_timer);
+            postify_masonry_timer = setTimeout(function () {
+              if ($postify_masonry_grid.data("masonry")) {
+                $postify_masonry_grid.masonry("layout");
+              }
+            }, 60);
+          };
+          if ($postify_masonry_grid[0]) {
+            $postify_masonry_grid[0].addEventListener(
+              "load",
+              function (e) {
+                if (e.target && "IMG" === e.target.tagName) {
+                  postify_masonry_relayout();
+                }
+              },
+              true,
+            );
+          }
+          $(window).on("load", postify_masonry_relayout);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(postify_masonry_relayout);
+          }
         }
 
         /**
