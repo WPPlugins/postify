@@ -51,6 +51,12 @@ class Admin
         add_action('admin_head', array($this, 'suppress_admin_notices'));
         new DBUpdates();
 
+        // A per-term "Postify Layout" on category, tag and taxonomy screens.
+        // Late on `init`, once every taxonomy is registered.
+        if (is_admin()) {
+            add_action('init', array(PostifyTermLayout::class, 'init'), PHP_INT_MAX);
+        }
+
         // The React admin: its asset loader and the REST controllers that feed
         // it. Each controller hooks itself onto `rest_api_init`.
         new Assets();

@@ -1,65 +1,106 @@
-=== Postify – Post Grid, Carousel, Timeline & Masonry Layouts ===
+=== Postify – Post Grid, Carousel, Slider & Ajax Post Filter ===
 Contributors: faysal61, shshakib2001
-Tags: post grid, post carousel, post slider, post timeline, post filter
+Tags: post grid, post carousel, post filter, post slider, related posts
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Show your blog posts as a carousel, slider, grid, minimal list, timeline or masonry layout, with live filters, sorting and pagination.
+Show posts, products and events as a grid, carousel, slider, list, timeline or masonry, with Ajax filters, search, sorting and related posts.
 
 == Description ==
 
 Postify turns your posts into a polished, responsive layout you can place anywhere — no code and no page builder required.
 
-Create a **layout** in the visual editor: pick one of six presets, choose which posts it shows, decide what each card displays, and style every part of it while the live preview updates. Postify gives you a shortcode, a block and an Elementor widget to place it with.
+Build a **layout** in the visual editor: pick one of six presets, choose which posts it shows, decide what each card displays, and preview it before you publish. Place it with a shortcode, the Postify block or the Postify Elementor widget.
+
+It works with **any post type**: blog posts, pages, WooCommerce products, The Events Calendar events, portfolios, recipes, team members — whatever your theme and plugins add. When a post type needs options of its own, Postify shows them for that type only, so the editor never fills up with settings you can't use.
+
+[youtube https://youtu.be/lIl2bHD7Fao]
 
 = Six layout presets =
 
-*   **Carousel** — four styles: Standard, Ticker (continuous scroll), Center and Multi Row
-*   **Slider** — one post at a time, with slide, fade, coverflow, cube and flip transitions
-*   **Grid** — responsive columns at five screen widths
-*   **Minimal List** — a compact list, with the image on the left or right
-*   **Timeline** — vertical (five styles, with optional month separators) or horizontal (three styles)
+*   **Post Grid** — responsive columns at five screen widths
+*   **Post Carousel** — Standard, Ticker (continuous scroll), Center and Multi Row styles
+*   **Post Slider** — one post at a time, with slide, fade, coverflow, cube and flip transitions
+*   **Minimal List** — a compact list for sidebars and "latest posts" boxes
+*   **Post Timeline** — vertical (five styles, optional month separators) or horizontal (three styles)
 *   **Masonry** — posts of different heights packed together without cropping
 
-Every layout can use the **Custom** template, built from reorderable content fields, or one of the **pre-made templates** (three for the grid family, four for Minimal List).
+Every layout can use the **Custom** template, built from reorderable content fields, or one of the **pre-made templates**.
+
+= Ajax post filter and search =
+
+Let visitors find what they want without reloading the page:
+
+*   Filter by category, tag, any custom taxonomy, **author**, publish date, month or year
+*   A **Sort by** dropdown: newest, oldest, title A–Z, most commented, recently updated — and price, best selling or top rated for products
+*   Live keyword search and a Reset link
+*   Show each filter as pill buttons, a dropdown, radio buttons or checkboxes, with post counts and empty choices hidden
+*   An inline filter bar that puts the search box and dropdowns on one tidy row
+*   Load More, Ajax page numbers, infinite scroll or classic pagination, with a separate choice for mobile
 
 = Choose exactly which posts appear =
 
-*   Latest posts, sticky (featured) posts, or posts you pick by hand
-*   Include or exclude specific posts, the current post and password-protected posts
-*   Sticky posts in their normal place, pinned to the top, or hidden
-*   Filter by category and tag (match any, all or none), keyword, publish timeframe, month, year, a specific date, year or period
-*   Hide posts without a featured image
-*   Order by date, modified date, title, slug, ID, comment count, menu order or random
-*   Limit the number of posts
+*   Latest posts, sticky posts, hand-picked posts, or **related posts** that share a category, tag or other term with the post being viewed
+*   Only some categories, tags or terms — or everything except them
+*   Only some authors, or everyone except them
+*   Exclude specific posts, the post being viewed and password-protected posts
+*   Limit by date: one date, one year, a period, or the last few days
+*   A custom field condition, such as "featured is yes" or "price below 50"
+*   Order by date, title, comment count, menu order, random or a custom field
+*   A limit, and "skip first" to leave out posts another layout already shows
 
-= Live filters, search and pagination =
+= Blog and archive pages =
 
-*   Ajax live filters by category, tag, timeframe, month and year — as buttons, a dropdown, radio buttons or checkboxes, with post counts
-*   Live keyword search, a reset button and a show/hide filter toggle
-*   Pagination as Load More, Ajax page numbers, infinite scroll or classic page numbers, with a separate choice for mobile
+Show your blog page and archives with a Postify layout instead of the theme's template. In **Postify › Settings › Archive Pages**, pick a layout for:
+
+*   The **Posts page** (your blog)
+*   **Category**, **tag**, **author** and **date** archives
+*   The archive of every post type, such as the WooCommerce **Shop** or The Events Calendar's **Events** page
+*   Every custom taxonomy, such as product categories or event categories
+*   **Search results**
+
+Each page lists its own posts — a category page shows that category's posts — with the layout's filters, sorting and pagination, under the archive's title and description. The filter for the archive's own taxonomy is hidden, so a category page doesn't offer other categories. One category or term can have its own layout, or keep the theme's template, from its edit screen. Archives left on "Theme default" keep the theme's template.
+
+Page numbers are real links to `/page/2/`, `/page/3/` and so on, so search engines can follow them, while visitors still get Ajax pagination. In block themes the page uses a "Postify Archive" template you can edit in the Site Editor.
+
+= WooCommerce product grid and carousel =
+
+Choose **Products** as the post type and Postify becomes a product showcase:
+
+*   Show all products, products on sale, or featured products
+*   Hide out-of-stock products; products hidden from your catalog never appear
+*   Order by price, sales or rating
+*   Price with a Sale badge, star rating and an Ajax **Add to Cart** button on every card
+
+= Event lists for The Events Calendar =
+
+Choose **Events** as the post type to list upcoming or past events, sorted by event date, with the date and venue on every card.
 
 = Every detail is adjustable =
 
 *   Card border, radius, box shadow, padding, background and hover background
-*   Thumbnail size and hard or soft crop, retina images, zoom and grayscale effects, lazy loading, and first-image/video/audio fallback
-*   Title tag and length, meta fields (author with avatar, date or "time ago", categories or tags, comment count, reading time) with icons and separators
+*   Thumbnail size and crop, retina images, zoom and grayscale effects, lazy loading, and first-image/video/audio fallback
+*   Title tag and length, meta fields (author with avatar, date or "time ago", categories or tags, comment count, reading time) with icons
 *   Excerpt, trimmed content or full content; Read More as a button or text link
 *   Social share buttons for 13 networks
 *   Custom fields from ACF, Pods, Toolset or plain post meta
 *   Open posts on their page, in a new tab, in a popup (with next/previous), at a custom-field URL, or not at all
-*   Typography for the section title, title, meta, content, Read More and custom fields — including Google Fonts and separate tablet and mobile sizes
-*   Carousel controls: autoplay, speed, loop, direction, rows, slides to scroll, nine arrow positions, seven arrow styles, dots or numbers, touch, mouse drag, mouse wheel and keyboard navigation
+*   Typography for every element, including Google Fonts and tablet and mobile sizes
+*   Carousel controls: autoplay, speed, loop, direction, rows, arrows, dots, touch, mouse wheel and keyboard navigation
 
 = Built for real sites =
 
-*   Global Color Scheme, Custom CSS and Custom JavaScript, and accessibility labels for the carousel
+*   Live preview at desktop, tablet and phone widths — even before a layout is first saved
+*   Works on cached pages, and stays fast on large blogs: post counts and lists are cached until your content changes
+*   Accessible filters: labelled groups and fields, keyboard use, and screen readers hear how many posts were found
+*   Right-to-left languages and multisite networks are supported
+*   Global Color Scheme, Custom CSS and JavaScript, and accessibility labels for the carousel
 *   Export and import layouts and settings
-*   SEO schema markup (an ItemList of BlogPosting) for each layout
+*   SEO schema markup for each layout: an ItemList of articles, products (price, availability, rating) or events (dates, venue)
 *   Assets load only on pages that show a layout
 *   Translation ready; every template can be overridden from your theme
 
@@ -78,7 +119,39 @@ Yes. Shortcodes you added with Postify 1.x, such as `[postify layout="carousel" 
 
 = Which posts can Postify show? =
 
-Standard WordPress posts, with their categories, tags, authors and dates.
+Any public post type: posts, pages, WooCommerce products, The Events Calendar events, and the custom post types your theme or other plugins add. Filters work with their categories, tags and custom taxonomies.
+
+= Can I show related posts under each article? =
+
+Yes. Set **Filter Posts → Posts → Show** to "Related to the current post" and choose what they should share (category, tag or any term). Add the layout to your single post template or below the content. On pages that are not a single post, it shows the latest posts instead.
+
+= Does it work with WooCommerce? =
+
+Yes. Choose Products as the post type to show products on sale, featured products or best sellers, with the price, rating and an Add to Cart button. Visitors can sort by price, popularity or rating.
+
+= Can visitors filter and sort the posts? =
+
+Yes. Turn on the search box and filters on the **Visitor Filters** tab. Each filter can be buttons or a dropdown, and filtering, search and pagination all happen without reloading the page.
+
+= Can I preview a layout before publishing it? =
+
+Yes. Press **Show Preview** in the editor at any time — even for a layout you have not saved yet — or open the preview in a new tab.
+
+= Can Postify replace my blog page and category archives? =
+
+Yes. Go to **Postify › Settings › Archive Pages** and pick a layout for the Posts page, category, tag, author or date archives, search results, any post type's archive (such as the Shop page) or any custom taxonomy.
+
+To give one category or term a different layout, edit it under Posts › Categories (or the taxonomy's screen) and choose one under **Postify Layout**, or "Theme default" to keep the theme's page there.
+
+In a block theme, change the page around the layout in **Appearance › Editor › Templates › Postify Archive**; the **Postify Archive Layout** block shows the layout. In a classic theme, copy `src/Frontend/templates/archive.php` to `postify/archive.php` in the theme.
+
+= Can search engines follow the pages of an archive? =
+
+Yes. With **Crawlable Page Links** on (Settings › Archive Pages, on by default), page numbers link to `/page/2/` and so on, and those pages show the same posts the layout would. Visitors who click still get Ajax pagination. Load More and infinite scroll have no page numbers, so choose number pagination for archives that should be crawled.
+
+= Does Postify slow my site down? =
+
+No. A layout's post counts and lists are cached for up to 15 minutes, and the cache is cleared whenever a post, term or custom field changes. Searches and random orders are not cached. Turn it off under **Settings › Advanced › Cache Post Counts**, or change the time with the `postify_cache_ttl` filter.
 
 = Can I use more than one layout on a page? =
 
@@ -90,7 +163,7 @@ Copy any file from `postify/src/Frontend/templates/` to `your-theme/postify/temp
 
 = What happens to my layouts if I delete the plugin? =
 
-They are kept, so reinstalling brings them back. To remove everything instead, tick **Settings → Advanced → Delete All Data On Uninstall** before deleting the plugin.
+They are kept, so reinstalling brings them back. To remove everything instead, tick **Settings → Advanced → Delete All Data On Uninstall** before deleting the plugin. On a multisite network each site's own setting decides for that site.
 
 = Why can't I save Custom JavaScript? =
 
@@ -111,13 +184,55 @@ Custom JavaScript runs for every visitor, so it can only be changed by users who
 11. The layout editor: name the layout, pick one of six layout presets, and copy its shortcode.
 12. Template Styles: choose Custom or Pre-made, pick a template from its preview, and set its colours, alignment, image size and excerpt length.
 13. Live preview: see the layout update as you edit, at desktop, tablet and phone widths, before you publish.
-14. Filtering: keyword search and advanced filters by category, tag, timeframe, month or year, shown to visitors as buttons, a dropdown, radio buttons or checkboxes.
+14. Filter Posts: choose the post type and which posts appear on the Posts tab; add a search box, filters and a sort dropdown for visitors on the Visitor Filters tab.
 15. Carousel controls: Standard, Ticker, Center and Multi Row styles, slides to scroll, autoplay, speed, loop, navigation and pagination.
 16. Typography: font family, style, transform, alignment, size and line height for desktop, tablet and mobile, with colours.
 17. Built-in Help: a searchable manual covering every setting, with troubleshooting steps.
 18. All Layouts: every saved layout with its shortcode, preset and status.
 
 == Changelog ==
+
+= 2.2.0 – 4 December 2026 =
+A release about choosing and filtering posts. Postify now shows any post type, with options for WooCommerce products and The Events Calendar events, related posts, and a cleaner, easier filter bar. Saved layouts keep their settings and look.
+* New: any post type — pages, WooCommerce products, The Events Calendar events and other custom post types — with their taxonomies in filters.
+* New: WooCommerce options — all, on sale or featured products; hide out of stock; order by price, sales or rating; price, Sale badge, star rating and Ajax Add to Cart on cards. Products hidden from the catalog are never listed.
+* New: The Events Calendar options — upcoming, past or all events; order by event date; event date and venue on cards.
+* New: Archive Pages — show the blog page, category, tag, author and date archives, every post type's archive (Shop, Events, …) and every custom taxonomy with a Postify layout, under Postify › Settings › Archive Pages. Filters, sorting and Load More stay on the archive's posts.
+* New: Related posts — posts sharing a category, tag or any term with the post being viewed.
+* New: narrow a layout to some categories, tags, terms or authors, or leave them out.
+* New: Skip First (offset), a custom field condition, ordering by a custom field, and "last N days" under Limit by Date.
+* New: Author and Sort by filters for visitors.
+* New: inline filter bar layout, and a cleaner filter design — pill buttons in sentence case, compact dropdowns, keyboard focus, and empty choices such as an unused "Uncategorized" hidden on new layouts.
+* New: preview a layout before it is first saved.
+* New: Postify widget settings in Elementor itself, with the same choices as the layout editor: related posts, terms, authors, product and event options, Skip First, the new sort orders, Author and Sort filters, and the filter bar layout.
+* Improved: Filter Posts is split into a Posts tab and a Visitor Filters tab, with plainer labels. Options that belong to one post type only appear for that type.
+* Improved: "Specific Date, Year or Period" is now "Limit by Date" on the Posts tab; layouts that used it keep working unchanged.
+* Improved: Exclude works with every source, not only hand-picked posts.
+* Improved: faster filters, search and pagination on large blogs; carousels, sliders and the horizontal timeline show up to 100 posts when no Limit is set.
+* Fixed: filters, pagination and popups on cached pages.
+* Fixed: the Postify block in the block editor.
+* Fixed: the Reset button text can now be translated.
+* Fixed: "All events" now includes past events; The Events Calendar no longer limits them to upcoming ones.
+* Fixed: Add to Cart links after filtering or Load More now point to the visitor's page.
+* Fixed: filter Alignment now works for buttons, radios and checkboxes in both filter bar layouts, and for the search box, whose label now shows.
+* Fixed: Match "AND" now applies to what visitors tick, and each choice's count shows what picking it would list.
+* Fixed: with the "All" option left empty, no choice looked selected while every post was listed.
+* Fixed: the Filter Icon on buttons, and filter labels now keep their text as typed in one consistent style.
+* Fixed: the comments count in the meta row sat lower than the author and date and had no icon; the filter Reset link, reading time and social link icons were also blank.
+* Fixed: pre-made templates — the comment icon had extra space before its count, and Minimal List four squeezed the title to a sliver in narrower content areas.
+* Fixed: the Show/Hide Filter button appeared only when the filter types were ticked in a particular order.
+* New: search results with a Postify layout; filters and Load More keep the visitor's keyword.
+* New: choose a layout for one category, tag or term, or keep the theme's template there, from its edit screen.
+* New: on an archive, the filter for its own category, tag, author or date is hidden.
+* New: page numbers on archives are real links search engines can follow (Crawlable Page Links), and pages past the last one return "not found".
+* New: "Postify Archive" template and Postify Archive Layout block for block themes, editable in the Site Editor.
+* New: schema markup for products (price, currency, availability, rating) and events (dates, status, venue or online), with a switch under Settings › Advanced.
+* New: post counts and lists behind layouts and filters are cached until content changes (Settings › Advanced › Cache Post Counts).
+* Improved: accessibility — filter groups, dropdowns and the search box are labelled for screen readers, page links say which page they open, the Show/Hide Filter button reports its state, and the number of posts found is announced after filtering or Load More.
+* Improved: right-to-left languages — spacing in cards and the filter bar follows the reading direction.
+* Improved: the admin app uses WordPress's own React, so it loads less code.
+* Fixed: two layouts filtering the same taxonomy on one page no longer share a dropdown ID.
+* Fixed: deleting the plugin with "Delete All Data" on now also removes its cache and term settings, on every site of a network.
 
 = 2.1.0 – 16 November 2026 =
 A design and polish release. Every layout and pre-made template was reviewed and refined, settings are easier to find, and Postify now has a built-in manual. Your saved layouts and 1.x shortcodes keep working; no settings are renamed or migrated.
@@ -192,6 +307,9 @@ A complete rebuild. Postify now has the same editor, options and front-end desig
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Products, events and any post type; blog, archive and search pages shown with your layouts; related posts; author and sort filters; a cleaner filter bar; and previews before publishing. Saved layouts keep their settings and look.
 
 = 2.1.0 =
 Refined layouts and pre-made templates, a built-in Help manual, a Text Alignment option and many display fixes (border radius, nofollow, overlay, masonry). Saved layouts keep their settings; some cards will look more polished after updating.

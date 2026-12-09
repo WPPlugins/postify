@@ -99,8 +99,10 @@ $postify_page_link_type = !empty($options['postify_page_link_type']) ? $options[
 // Honours the view's Detail Page settings: popup / none / link with Target and Nofollow.
 $link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
-// The badge above the title names the post's primary category.
-$event_categories = get_the_terms($event->ID, 'category');
+// The badge above the title names the post's primary category (or, for a
+// post type without Categories, its primary taxonomy's first term).
+$event_badge_taxonomy = PostifyFunctions::postify_primary_taxonomy($event->post_type);
+$event_categories     = $event_badge_taxonomy ? get_the_terms($event->ID, $event_badge_taxonomy) : false;
 $event_type_label = (!empty($event_categories) && !is_wp_error($event_categories)) ? reset($event_categories)->name : esc_html__('Article', 'postify');
 $event_type_label = apply_filters('postify_minimal_list_theme_four_type_label', $event_type_label, $event);
 
@@ -120,6 +122,7 @@ echo '<div class="event__wrapper">';
 if ($event_title_display) {
     echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';
 }
+echo wp_kses(\ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::card_details($event, $options), \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::allowed_html());
 if ($event_content_display) {
     echo '<div class="event__content">' . wp_kses($postify_post_content, PostifyFunctions::allowed_tags()) . '</div>';
 }

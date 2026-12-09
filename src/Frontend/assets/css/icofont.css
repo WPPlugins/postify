@@ -981,4 +981,21 @@ url("./fonts/icofont.woff") format("woff");
 {
   color: #fff;
 }
-	
+
+/* Postify: icons the subset font has no glyph for, drawn as SVG masks in the
+   text colour. Each rule carries the marker below so tools/build-icon-list.js
+   offers them in the icon picker. */
+.icofont-comment:before, .icofont-ui-reply:before, .icofont-book-mark:before, .icofont-ui-social-link:before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--postify-icon) center / contain no-repeat;
+  mask: var(--postify-icon) center / contain no-repeat;
+}
+.icofont-comment:before { /* postify-svg-icon */ --postify-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E"); }
+.icofont-ui-reply:before { /* postify-svg-icon */ --postify-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 8V4L2.5 11 10 18v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z'/%3E%3C/svg%3E"); }
+.icofont-book-mark:before { /* postify-svg-icon */ --postify-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h12a1 1 0 0 1 1 1v19l-7-4.5L5 22V3a1 1 0 0 1 1-1z'/%3E%3C/svg%3E"); }
+.icofont-ui-social-link:before { /* postify-svg-icon */ --postify-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.2 1.2'/%3E%3Cpath d='M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.2-1.2'/%3E%3C/svg%3E"); }

@@ -41,7 +41,7 @@ class PostifyTypography
 						'id'         => 'section_title_typography',
 						'type'       => 'typography',
 						'title'      => esc_html__('Section Title', 'postify'),
-						'subtitle'   => esc_html__('Set post showcase section title font properties.', 'postify'),
+						'subtitle'   => esc_html__('Font of the heading above the posts.', 'postify'),
 						'title_help' => '<div class="postify-info-label">' . esc_html__('Set typography options for the section title, including font, size, and line height.', 'postify') . '</div>',
 						'default'    => array(
 							'color'              => '',

@@ -100,6 +100,13 @@ class LayoutsRest extends AbstractRestController
             'permission_callback' => [$this, 'can_manage'],
         ]);
 
+        // A layout not saved yet: previewed under id 0.
+        \register_rest_route(self::NS, "/posts/{$type}/preview", [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [$this, 'preview_post'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
+
         \register_rest_route(self::NS, "/posts/{$type}/(?P<id>\d+)/preview", [
             'methods'             => WP_REST_Server::CREATABLE,
             'callback'            => [$this, 'preview_post'],
@@ -358,8 +365,31 @@ class LayoutsRest extends AbstractRestController
     {
         $filter = isset($options['event_filter']) ? $options['event_filter'] : null;
 
-        if (\is_string($filter) && ! \in_array($filter, ['latest', 'feature', 'specific'], true)) {
+        if (\is_string($filter) && ! \in_array($filter, ['latest', 'feature', 'specific', 'related'], true)) {
             $options['event_filter'] = 'latest';
+        }
+
+        // "Specific Date, Year or Period" moved from the visitor filter types
+        // to its own "Limit by Date" switch on the Posts tab.
+        if (isset($options['postify_advanced_filter']) && \is_array($options['postify_advanced_filter'])) {
+            $kept = \array_values(\array_diff($options['postify_advanced_filter'], ['event_start_end']));
+            if (\count($kept) !== \count($options['postify_advanced_filter'])) {
+                $options['postify_limit_by_date'] = true;
+            }
+            $options['postify_advanced_filter'] = $kept;
+        }
+
+        // Settings added in 2.2 whose new-layout default differs from how
+        // layouts made before them behave. Without these, the editor would
+        // show (and the next save would store) the new default.
+        $legacy = [
+            'filter_bar_layout'    => 'stacked', // Filters each on their own row.
+            'postify_event_period' => 'all',     // Every event, past and future.
+        ];
+        foreach ($legacy as $key => $value) {
+            if (! \array_key_exists($key, $options)) {
+                $options[$key] = $value;
+            }
         }
 
         return $options;
@@ -717,10 +747,10 @@ class LayoutsRest extends AbstractRestController
     public function preview_post(WP_REST_Request $request): WP_REST_Response
     {
         $cfg  = $this->type_config((string) $request['type']);
-        $id   = (int) $request['id'];
-        $post = \get_post($id);
+        $id   = isset($request['id']) ? (int) $request['id'] : 0;
+        $post = $id ? \get_post($id) : null;
 
-        if (! $cfg || ! $post || $post->post_type !== $cfg['post_type']) {
+        if (! $cfg || ($id && (! $post || $post->post_type !== $cfg['post_type']))) {
             return new WP_REST_Response(['message' => \__('Not found.', 'postify')], 404);
         }
 

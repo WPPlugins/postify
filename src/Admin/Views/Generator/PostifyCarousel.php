@@ -51,7 +51,7 @@ class PostifyCarousel
 										'id'       => 'postify_number_of_row',
 										'type'     => 'column',
 										'title'    => esc_html__('Rows', 'postify'),
-										'desc' => esc_html__('Set number of row in different devices for responsive view.', 'postify'),
+										'desc' => esc_html__('How many rows of posts the carousel shows on each screen size.', 'postify'),
 										'title_help' => '<i class="icofont-imac"></i> <b>' . esc_html__('Large Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 1200px<br>' . '<i class="icofont-monitor"></i> <b>' . esc_html__('Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 992px<br>' . '<i class="icofont-laptop-alt"></i> <b>' . esc_html__('Tablet', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 768px<br>' . '<i class="icofont-ipad"></i> <b>' . esc_html__('Mobile Landscape', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 576px<br>' . '<i class="icofont-android-tablet"></i> <b>' . esc_html__('Mobile', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &lt;= 576px',
 										'default'  => array(
 											'lg_desktop'       => '2',
@@ -67,7 +67,7 @@ class PostifyCarousel
 										'id'         => 'postify_slides_to_scroll',
 										'type'       => 'column',
 										'title'      => esc_html__('Slides To Scroll', 'postify'),
-										'desc'   => esc_html__('Number of post(s) to scroll at a time.', 'postify'),
+										'desc'   => esc_html__('How many posts move with each arrow click or swipe.', 'postify'),
 										'title_help' => '<i class="icofont-imac"></i> <b>' . esc_html__('Large Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 1200px<br>' . '<i class="icofont-monitor"></i> <b>' . esc_html__('Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 992px<br>' . '<i class="icofont-laptop-alt"></i> <b>' . esc_html__('Tablet', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 768px<br>' . '<i class="icofont-ipad"></i> <b>' . esc_html__('Mobile Landscape', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 576px<br>' . '<i class="icofont-android-tablet"></i> <b>' . esc_html__('Mobile', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &lt;= 576px',
 										'unit'       => false,
 										'default'    => array(
@@ -124,7 +124,7 @@ class PostifyCarousel
 										'id'         => 'postify_autoplay_speed',
 										'type'       => 'spinner',
 										'title'      => esc_html__('AutoPlay Speed', 'postify'),
-										'subtitle' => esc_html__('Control the delay time between slides during autoplay.', 'postify'),
+										'subtitle' => esc_html__('How long each slide stays before the next one, in milliseconds (1000 = 1 second).', 'postify'),
 										'sanitize'   => 'postify_sanitize_number_field',
 										'default'    => '2000',
 										'min'        => 0,
@@ -137,7 +137,7 @@ class PostifyCarousel
 										'id'         => 'postify_carousel_speed',
 										'type'       => 'spinner',
 										'title'      => esc_html__('Carousel Speed', 'postify'),
-										'subtitle' => esc_html__('Adjust the transition animation speed between slides.', 'postify'),
+										'subtitle' => esc_html__('How long the move from one slide to the next takes, in milliseconds.', 'postify'),
 										'sanitize'   => 'postify_sanitize_number_field',
 										'default'    => '600',
 										'min'        => 0,
@@ -199,10 +199,10 @@ class PostifyCarousel
 										'id'         => 'postify_carousel_direction',
 										'type'       => 'button_set',
 										'title'      => esc_html__('Carousel Direction', 'postify'),
-										'subtitle' => esc_html__('Choose the reading and sliding direction of the carousel.', 'postify'),
+										'subtitle' => esc_html__('Left to Right suits most sites. Use Right to Left on Arabic, Hebrew or other right-to-left sites; it also reverses the slide order.', 'postify'),
 										'options'    => array(
-											'ltr' => esc_html__('Right to Left', 'postify'),
-											'rtl' => esc_html__('Left to Right', 'postify'),
+											'ltr' => esc_html__('Left to Right', 'postify'),
+											'rtl' => esc_html__('Right to Left', 'postify'),
 										),
 										'default'    => 'ltr',
 									),
@@ -225,7 +225,7 @@ class PostifyCarousel
 										'id'         => 'slider_style',
 										'type'       => 'layout_preset',
 										'title'      => esc_html__('Slider Style', 'postify'),
-										'subtitle' => esc_html__('Select how slides transition between each other (e.g., fade, cube, or flip).', 'postify'),
+										'subtitle' => esc_html__('How the slider moves from one post to the next.', 'postify'),
 										'options'    => array(
 											'slide'  => array(
 												'image' => POSTIFY_DIR_URL . 'src/Admin/assets/images/fields/slider.svg',

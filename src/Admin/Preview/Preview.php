@@ -126,10 +126,7 @@ class Preview
 		$event_content_sorter              = isset($view_options['event_content_sorter']) ? $view_options['event_content_sorter'] : '';
 		$query_args                       = PostifyQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
 		$event_limit                       = isset($view_options['postify_event_limit']) && !empty($view_options['postify_event_limit']) ? $view_options['postify_event_limit'] : 10000;
-		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $view_options);
 		$query_args                       = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $view_options, $views_id);
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
@@ -300,14 +297,11 @@ class Preview
 		$pagination_type     = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
 		$query_args          = PostifyQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
 
-		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
-		$event_limit                       = isset($view_options['postify_event_limit']) && !empty($view_options['postify_event_limit']) ? $view_options['postify_event_limit'] : 10000;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $view_options);
 		$query_args         = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $view_options, $views_id);
 		$query_args['lang'] = '';
-		$query_args['posts_per_page'] = -1;
+		// Without a Limit, count up to the same 10000 the listing itself pages through.
+		$query_args['posts_per_page'] = null === $query_event_ids ? 10000 : -1;
 		$events_found          = PostifyFunctions::postify_count_events($query_args);
 		PostifyLoopHtml::postify_pagination_bar($events_found, $view_options, $layout, $views_id, $paged);
 		die();
@@ -344,12 +338,10 @@ class Preview
 		$query_args          = PostifyQueryInside::get_filtered_content($view_options, $views_id, $layout_preset, 'on_mobile');
 		// The listing's own IDs, exactly as the desktop bar computes them. An
 		// array('') here became `ID IN (0)` and counted nothing.
-		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
-		$new_query_args['posts_per_page'] = isset($view_options['postify_event_limit']) && !empty($view_options['postify_event_limit']) ? $view_options['postify_event_limit'] : 10000;
-		$query_event_ids                   = PostifyFunctions::postify_get_ids($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $view_options);
 		$query_args = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $view_options, $views_id);
-		$query_args['posts_per_page'] = -1;
+		// Without a Limit, count up to the same 10000 the listing itself pages through.
+		$query_args['posts_per_page'] = null === $query_event_ids ? 10000 : -1;
 		$events_found  = PostifyFunctions::postify_count_events($query_args);
 		PostifyLoopHtml::postify_pagination_bar($events_found, $view_options, $layout, $views_id, $paged, 'on_mobile');
 		die();
@@ -384,11 +376,7 @@ class Preview
 		$pagination_type_mobile = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
 		$event_content_sorter    = isset($view_options['event_content_sorter']) ? $view_options['event_content_sorter'] : '';
 		$query_args             = PostifyQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
-		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
-		$event_limit                       = isset($view_options['postify_event_limit']) && !empty($view_options['postify_event_limit']) ? $view_options['postify_event_limit'] : 10000;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $view_options);
 		$query_args                       = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $view_options, $views_id);
 		$postify_query                        = new \WP_Query($query_args);
 		PostifyLoopHtml::postify_get_posts($view_options, $layout, $event_content_sorter, $postify_query->posts, $views_id);
@@ -643,12 +631,16 @@ class Preview
 			wp_die(esc_html__('This preview link has expired. Reopen it from the layout editor.', 'postify'), 403);
 		}
 
-		$post = get_post($layout_id);
-		if (! $post || 'postify_view' !== $post->post_type) {
+		// Layout 0 is one not saved yet: only its parked draft exists.
+		$post = $layout_id ? get_post($layout_id) : null;
+		if ($layout_id && (! $post || 'postify_view' !== $post->post_type)) {
 			wp_die(esc_html__('That layout no longer exists.', 'postify'), 404);
 		}
 
 		$draft = get_transient(self::draft_key($layout_id, get_current_user_id()));
+		if (! $layout_id && ! is_array($draft)) {
+			wp_die(esc_html__('This preview has expired. Press "Show Preview" in the layout editor again.', 'postify'), 404);
+		}
 
 		if (is_array($draft) && isset($draft['layouts'], $draft['options'])) {
 			$layouts = (array) $draft['layouts'];

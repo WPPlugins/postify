@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Postify – Post Grid, Carousel, Timeline & Masonry Layouts
+ * Plugin Name:       Postify – Post Grid, Carousel, Slider & Ajax Post Filter
  * Plugin URI:        https://wordpress.org/plugins/postify/
- * Description:       Showcase your blog posts in carousel, slider, grid, minimal list, timeline and masonry layouts — with live filters, sorting and pagination.
- * Version:           2.1.0
+ * Description:       Show posts, products and events as a grid, carousel, slider, list, timeline or masonry, with Ajax filters, search, sorting and related posts.
+ * Version:           2.2.0
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -26,7 +26,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 use ThemeAtelier\Postify\Includes\Postify;
 
 if ( ! defined( 'POSTIFY_VERSION' ) ) {
-	define( 'POSTIFY_VERSION', '2.1.0' );
+	define( 'POSTIFY_VERSION', '2.2.0' );
 }
 if ( ! defined( 'POSTIFY_FILE' ) ) {
 	define( 'POSTIFY_FILE', __FILE__ );

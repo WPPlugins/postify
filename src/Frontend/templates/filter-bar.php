@@ -52,29 +52,34 @@ if (is_array($advanced_filter)) {
 	} else {
 		$search_bar_width = $search_bar_width . $search_br_unit;
 	}
-	$live_filter_align   = !empty($ajax_filter_options['postify_live_filter_align']) ? $ajax_filter_options['postify_live_filter_align'] : 'center';
+	$live_filter_align   = !empty($ajax_filter_options['postify_live_filter_align']) && in_array($ajax_filter_options['postify_live_filter_align'], array('left', 'center', 'right'), true) ? $ajax_filter_options['postify_live_filter_align'] : 'center';
 	$show_hide_button = '';
 	if ($keyword && $filter_option && $show_hide_filter_button && $add_filter_post) {
 		$show_hide_button = 'activate_show_hide_button';
 	}
 
 	$advance_filter_reset_button = isset($options['advance_filter_reset_button']) ? $options['advance_filter_reset_button'] : true;
+	// "inline": the search box and every filter on one wrapping toolbar.
+	// "stacked": each filter on a row of its own, as layouts made before 2.2 show them.
+	$filter_bar_layout = isset($options['filter_bar_layout']) && 'inline' === $options['filter_bar_layout'] ? 'inline' : 'stacked';
 	if (! empty($ex_filter_bar) || ! empty($filter_bar)) {
-		echo '<div class="postify_filter_wrapper ' . esc_attr($show_hide_button) . '" style="--wrapper_margin: ' . esc_attr($wrapper_margin) . ';--search_bar_width: ' . esc_attr($search_bar_width) . ';">';
+		echo '<div class="postify_filter_wrapper postify_filter_' . esc_attr($filter_bar_layout) . ' ' . esc_attr($show_hide_button) . '" style="--wrapper_margin: ' . esc_attr($wrapper_margin) . ';--search_bar_width: ' . esc_attr($search_bar_width) . ';">';
 
 		if (! empty($ex_filter_bar)) { ?>
 			<div class="postify_ex_filter_bar <?php echo esc_attr('align_' . $live_filter_align); ?>">
 				<?php $allowed_tags = array(
-					'div'   => array('class' => array()),
-					'i'     => array('class' => array()),
+					'div'   => array('class' => array(), 'role' => array()),
+					'label' => array('for' => array(), 'class' => array()),
+					'i'     => array('class' => array(), 'aria-hidden' => array()),
 					'input' => array(
 						'id'          => array(),
 						'type'        => array(),
 						'value'       => array(),
 						'class'       => array(),
 						'placeholder' => array(),
+						'aria-label'  => array(),
 					),
-					'button' => array('class' => array(),'style' => array(),'data-show_button' => array(),'data-hide_button' => array(),'type' => array(),),
+					'button' => array('class' => array(),'style' => array(),'data-show_button' => array(),'data-hide_button' => array(),'type' => array(),'aria-expanded' => array()),
 				);
 				echo wp_kses($ex_filter_bar, $allowed_tags); ?>
 			</div>
@@ -93,7 +98,7 @@ if (is_array($advanced_filter)) {
 			</div>
 		<?php }
 		if ($advance_filter_reset_button) {
-			echo '<div class="search_filter"><button class="reset_search_filter"><i class="icofont-ui-reply"></i> Reset</button></div>';
+			echo '<div class="search_filter"><button type="button" class="reset_search_filter"><i class="icofont-ui-reply" aria-hidden="true"></i> ' . esc_html__('Reset', 'postify') . '</button></div>';
 		}
 		echo '</div>';
 	}

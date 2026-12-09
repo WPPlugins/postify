@@ -135,7 +135,8 @@ class Assets
         \wp_enqueue_script(
             self::HANDLE,
             $base_url . 'postify-admin-app.js',
-            ['wp-i18n'],
+            // React is WordPress's own copy, not bundled (see vite.config.js).
+            ['wp-i18n', 'react', 'react-dom', 'react-jsx-runtime'],
             self::asset_version('postify-admin-app.js'),
             true
         );

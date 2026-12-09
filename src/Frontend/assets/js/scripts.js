@@ -22,10 +22,14 @@ jQuery(document).ready(function ($) {
     e.preventDefault();
     e.stopPropagation();
 
-    $(".postify__filter_bar").toggleClass("active");
+    // Only this layout's filters: other layouts on the page keep theirs.
+    const $scope = $(this).closest(".ta-container");
+    const $bars = $scope.length ? $scope.find(".postify__filter_bar") : $(".postify__filter_bar");
+    $bars.toggleClass("active");
 
     // Toggle button text
-    const isActive = $(".postify__filter_bar").hasClass("active");
+    const isActive = $bars.hasClass("active");
+    $(this).attr("aria-expanded", isActive ? "true" : "false");
     const showHtml = $(this).data("show_button");
     const hideHtml = $(this).data("hide_button");
 
@@ -693,7 +697,7 @@ jQuery(document).ready(function ($) {
                       "postify-popup postify-popup-" + postify_sid,
                     showCloseBtn: false,
                     closeBtnInshortcode_ide: false,
-                    enableEscapeall_key: true,
+                    enableEscapeKey: true,
                     closeOnBgClick: true,
                     items: {
                       src: $newElements,
@@ -905,7 +909,7 @@ jQuery(document).ready(function ($) {
                   .removeClass("finished")
                   .removeClass("postify-hide")
                   .html(
-                    '<button postifycessing="0">' +
+                    '<button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button>",
                   );
@@ -958,7 +962,7 @@ jQuery(document).ready(function ($) {
                   .removeClass("finished")
                   .removeClass("postify-hide")
                   .html(
-                    '<button postifycessing="0">' +
+                    '<button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button>",
                   );
@@ -1613,7 +1617,7 @@ jQuery(document).ready(function ($) {
                 $(".postify__event_pagination", postify_Wrapper_ID)
                   .eq(0)
                   .before(
-                    '<div class="postify-load-more"><button postifycessing="0">' +
+                    '<div class="postify-load-more"><button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button></div>",
                   );
@@ -1642,7 +1646,7 @@ jQuery(document).ready(function ($) {
                     ).length
                   ) {
                     $(".postify-load-more button").attr(
-                      "postifycessing",
+                      "data-postify-processing",
                       1,
                     );
                     var current_page = parseInt(
@@ -1741,7 +1745,7 @@ jQuery(document).ready(function ($) {
                           $(".postify-load-more").show();
                         }
                         $(".postify-load-more button").attr(
-                          "postifycessing",
+                          "data-postify-processing",
                           0,
                         );
                         if (totalPage == current_page) {
@@ -1791,7 +1795,7 @@ jQuery(document).ready(function ($) {
                       $(
                         ".postify-load-more button",
                         postify_Wrapper_ID,
-                      ).attr("postifycessing") == 0
+                      ).attr("data-postify-processing") == 0
                     ) {
                       $(
                         ".postify-load-more button",
@@ -2233,3 +2237,40 @@ jQuery(document).ready(function ($) {
     init();
   }
 })();
+
+/**
+ * Screen readers hear what a filter, search or Load More changed: a polite
+ * live region in each layout announces how many posts it now shows.
+ */
+(function ($) {
+  if (!$) return;
+  var i18n = (window.ta_postify && window.ta_postify.i18n) || {};
+  var watched = { postify_post_order: "shown", postify_post_grid_ajax: "loaded" };
+
+  function announce(id, kind) {
+    var $wrapper = $('.ta-container[data-sid="' + id + '"]').first();
+    if (!$wrapper.length) return;
+    var $status = $wrapper.children(".postify-sr-status");
+    if (!$status.length) {
+      $status = $('<div class="postify-sr-status" role="status" aria-live="polite" aria-atomic="true"></div>').prependTo($wrapper);
+    }
+    var count = $wrapper.find(".postify__item").length;
+    var text = !count
+      ? i18n.none || "No posts found."
+      : (kind === "loaded" ? i18n.loaded || "%d posts shown." : i18n.shown || "%d posts found.").replace("%d", count);
+    // Emptied first, so the same message twice is still read out.
+    $status.text("");
+    setTimeout(function () { $status.text(text); }, 120);
+  }
+
+  $(document).ajaxSuccess(function (event, xhr, settings) {
+    var data = settings && settings.data;
+    if (!data) return;
+    if (typeof data !== "string") data = $.param(data);
+    var action = (data.match(/(?:^|&)action=([a-z_]+)/) || [])[1];
+    var id = (data.match(/(?:^|&)id=(\d+)/) || [])[1];
+    if (!action || !id || !watched[action]) return;
+    // After the layout's own success handler has put the posts in.
+    setTimeout(function () { announce(id, watched[action]); }, 400);
+  });
+})(window.jQuery);

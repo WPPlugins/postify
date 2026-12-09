@@ -317,28 +317,33 @@ class PostifyFunctions
 	}
 
 	/**
-	 * The years that actually have published posts, newest first.
+	 * The years that actually have published posts of a type, newest first.
 	 *
 	 * One DISTINCT query over the posts table instead of loading every post, so
-	 * it scales on large blogs. Cached for the current request.
+	 * it scales on large blogs. Cached per post type for the current request.
 	 *
+	 * @param string $post_type Post type. Default 'post'.
 	 * @return array List of 4-digit year strings (descending).
 	 */
-	public static function postify_get_post_years()
+	public static function postify_get_post_years($post_type = 'post')
 	{
-		static $years_cache = null;
-		if (is_array($years_cache)) {
-			return $years_cache;
+		static $years_cache = array();
+		$post_type = is_string($post_type) && '' !== $post_type ? $post_type : 'post';
+		if (isset($years_cache[$post_type])) {
+			return $years_cache[$post_type];
 		}
 
 		global $wpdb;
 
 		$results = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- No core API returns distinct post years; cached for the request.
-			"SELECT DISTINCT YEAR(post_date) AS post_year
-			FROM {$wpdb->posts}
-			WHERE post_type = 'post'
-				AND post_status = 'publish'
-			ORDER BY post_year DESC"
+			$wpdb->prepare(
+				"SELECT DISTINCT YEAR(post_date) AS post_year
+				FROM {$wpdb->posts}
+				WHERE post_type = %s
+					AND post_status = 'publish'
+				ORDER BY post_year DESC",
+				$post_type
+			)
 		);
 
 		$years = array();
@@ -350,8 +355,223 @@ class PostifyFunctions
 			}
 		}
 
-		$years_cache = $years;
-		return $years_cache;
+		$years_cache[$post_type] = $years;
+		return $years;
+	}
+
+	/**
+	 * The post being viewed, for "Related" layouts and "Exclude current post".
+	 *
+	 * On a page load that is the singular post the page shows. Pagination,
+	 * Load More and the live filters run over AJAX, where there is no queried
+	 * post: the page that made the request is read from its referer instead,
+	 * so page two of a related list stays related to the same post.
+	 *
+	 * @return int Post ID, 0 when there is none.
+	 */
+	public static function postify_current_post_id()
+	{
+		if (wp_doing_ajax()) {
+			$referer = wp_get_raw_referer();
+			if ($referer && wp_parse_url($referer, PHP_URL_HOST) === wp_parse_url(home_url(), PHP_URL_HOST)) {
+				$id = url_to_postid($referer);
+				$id = (int) apply_filters('postify_current_post_id', $id, $referer);
+				return $id > 0 ? $id : 0;
+			}
+			return 0;
+		}
+		if (is_singular()) {
+			return (int) get_queried_object_id();
+		}
+		// A shortcode in the content of a post an archive lists.
+		$id = in_the_loop() ? get_the_ID() : 0;
+		return $id ? (int) $id : 0;
+	}
+
+	/**
+	 * Post types a layout can show: the public ones, without media
+	 * attachments and Postify's own layouts.
+	 *
+	 * Read on demand rather than cached: plugins register their post types on
+	 * `init`, after Postify loads.
+	 *
+	 * @return array<string,string> Post type slug => plural label.
+	 */
+	public static function postify_post_types()
+	{
+		$types = array();
+		foreach (get_post_types(array('public' => true), 'objects') as $slug => $object) {
+			if (in_array($slug, array('attachment', 'postify_view'), true)) {
+				continue;
+			}
+			// Page builders register their templates and parts as public types
+			// (Elementor's "My Templates", Divi's layouts, …) and keep them out of
+			// nav menus. Content types — products, events — appear in menus.
+			if (!$object->_builtin && !$object->show_in_nav_menus) {
+				continue;
+			}
+			$types[$slug] = $object->labels->name;
+		}
+
+		/**
+		 * Filters the post types a Postify layout can show.
+		 *
+		 * @param array<string,string> $types Post type slug => label.
+		 */
+		$types = (array) apply_filters('postify_post_types', $types);
+
+		// Whatever a filter adds, never offer non-public types.
+		foreach (array_keys($types) as $slug) {
+			if (!is_string($slug) || !post_type_exists($slug) || !is_post_type_viewable($slug)) {
+				unset($types[$slug]);
+			}
+		}
+
+		return $types;
+	}
+
+	/**
+	 * The post type a layout shows: its "Post Type" setting when that type is
+	 * still available, 'post' for layouts saved before the setting existed.
+	 *
+	 * @param array $options The layout's view options.
+	 * @return string|null The post type, or null when the saved one is no longer
+	 *                     available (its plugin was deactivated, say).
+	 */
+	public static function postify_layout_post_type($options)
+	{
+		$type = is_array($options) && !empty($options['postify_post_type']) ? sanitize_key((string) $options['postify_post_type']) : 'post';
+		return array_key_exists($type, self::postify_post_types()) ? $type : null;
+	}
+
+	/**
+	 * Taxonomies besides Categories and Tags that a filter can use: the public
+	 * taxonomies of the post types a layout can show.
+	 *
+	 * @return array<string,string> Taxonomy slug => "Genres (Books)".
+	 */
+	public static function postify_custom_filter_taxonomies()
+	{
+		$post_types = self::postify_post_types();
+		$reserved   = array('category', 'post_tag', 'post_format', 'event_tag', 'event_timeframe', 'event_month', 'event_year');
+		$out        = array();
+
+		foreach (get_taxonomies(array('public' => true), 'objects') as $slug => $taxonomy) {
+			if (in_array($slug, $reserved, true) || !is_taxonomy_viewable($taxonomy)) {
+				continue;
+			}
+			$types = array_values(array_intersect((array) $taxonomy->object_type, array_keys($post_types)));
+			if (!$types) {
+				continue;
+			}
+			$type_labels = array();
+			foreach ($types as $type) {
+				$type_labels[] = $post_types[$type];
+			}
+			/* translators: 1: taxonomy name, 2: post type name(s). */
+			$out[$slug] = sprintf(__('%1$s (%2$s)', 'postify'), $taxonomy->labels->name, implode(', ', $type_labels));
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Whether a filter row filters by a taxonomy (as opposed to a date).
+	 *
+	 * @param string $filter_option The row's "Select Option" value.
+	 * @return bool
+	 */
+	public static function postify_is_taxonomy_filter($filter_option)
+	{
+		return in_array($filter_option, array('category', 'event_tag'), true)
+			|| array_key_exists((string) $filter_option, self::postify_custom_filter_taxonomies());
+	}
+
+	/**
+	 * The terms a filter row was limited to in the editor.
+	 *
+	 * Categories and Tags keep their own pickers. Every other taxonomy shares
+	 * one picker listing the terms of all of them, so only the ones that belong
+	 * to this row's taxonomy count.
+	 *
+	 * @param array  $item          The filter row.
+	 * @param string $filter_option The row's "Select Option" value.
+	 * @return int[] Term IDs; empty for "all terms".
+	 */
+	public static function postify_filter_selected_terms($item, $filter_option)
+	{
+		if ('category' === $filter_option) {
+			$selected = isset($item['postify_select_categories']) ? $item['postify_select_categories'] : array();
+		} elseif ('event_tag' === $filter_option) {
+			$selected = isset($item['postify_select_tags']) ? $item['postify_select_tags'] : array();
+		} else {
+			$selected = isset($item['postify_select_terms']) ? $item['postify_select_terms'] : array();
+		}
+		$selected = array_values(array_filter(array_map('intval', (array) $selected)));
+		if (!$selected || in_array($filter_option, array('category', 'event_tag'), true)) {
+			return $selected;
+		}
+
+		$in_taxonomy = get_terms(array(
+			'taxonomy'   => self::postify_filter_taxonomy($filter_option),
+			'include'    => $selected,
+			'fields'     => 'ids',
+			'hide_empty' => false,
+		));
+		if (is_wp_error($in_taxonomy)) {
+			return array();
+		}
+		// Keep the editor's order.
+		return array_values(array_intersect($selected, array_map('intval', $in_taxonomy)));
+	}
+
+	/**
+	 * The taxonomy a post's "category" badge shows: Categories when its type
+	 * has them, else its first hierarchical public taxonomy, else its first
+	 * public one.
+	 *
+	 * @param string $post_type Post type.
+	 * @return string Taxonomy slug, or '' when the type has none.
+	 */
+	public static function postify_primary_taxonomy($post_type)
+	{
+		if (is_object_in_taxonomy($post_type, 'category')) {
+			return 'category';
+		}
+		$fallback = '';
+		foreach (get_object_taxonomies($post_type, 'objects') as $slug => $taxonomy) {
+			if ('post_format' === $slug || !is_taxonomy_viewable($taxonomy)) {
+				continue;
+			}
+			if ($taxonomy->hierarchical) {
+				return $slug;
+			}
+			if ('' === $fallback) {
+				$fallback = $slug;
+			}
+		}
+		return $fallback;
+	}
+
+	/**
+	 * The taxonomy to print for a post when a layout asks for one.
+	 *
+	 * The requested one when the post's type has it. "Categories" (the
+	 * default) falls back to the type's primary taxonomy, so a layout of
+	 * products or portfolio items shows their categories without extra
+	 * settings. Anything else the type lacks shows nothing.
+	 *
+	 * @param \WP_Post $post      The post.
+	 * @param string   $requested The taxonomy the layout asks for.
+	 * @return string Taxonomy slug, or '' for none.
+	 */
+	public static function postify_display_taxonomy($post, $requested)
+	{
+		$requested = is_string($requested) && '' !== $requested ? $requested : 'category';
+		if (taxonomy_exists($requested) && is_taxonomy_viewable($requested) && is_object_in_taxonomy($post->post_type, $requested)) {
+			return $requested;
+		}
+		return 'category' === $requested ? self::postify_primary_taxonomy($post->post_type) : '';
 	}
 
 	/**
@@ -388,8 +608,10 @@ class PostifyFunctions
 			return $ids_cache[$cache_key];
 		}
 
-		$ids                   = get_posts($args);
-		$ids                   = is_array($ids) ? array_map('intval', $ids) : array();
+		$ids = PostifyCache::remember('ids', $args, static function () use ($args) {
+			$found = get_posts($args);
+			return is_array($found) ? array_map('intval', $found) : array();
+		});
 		$ids_cache[$cache_key] = $ids;
 
 		return $ids;
@@ -398,8 +620,13 @@ class PostifyFunctions
 	/**
 	 * Count the posts matching a query without loading them.
 	 *
-	 * Asking only for IDs returns the same number as loading every post, at a
-	 * fraction of the cost; the result is memoized for the current request.
+	 * Returns what count(get_posts($args)) would, including its posts_per_page,
+	 * paged and offset window, but lets MySQL do the counting: the query asks
+	 * for one ID and reads the total from found_posts. Fetching every matching
+	 * ID just to count them meant shipping up to thousands of IDs into PHP on
+	 * each filter click, search keystroke and page of Load More.
+	 *
+	 * Memoized for the current request.
 	 *
 	 * @param array $args WP_Query arguments.
 	 * @return int Number of matching posts.
@@ -408,24 +635,87 @@ class PostifyFunctions
 	{
 		static $count_cache = array();
 
-		$args                           = is_array($args) ? $args : array();
-		$args['fields']                 = 'ids';
-		$args['no_found_rows']          = true;
-		$args['ignore_sticky_posts']    = true;
-		$args['update_post_meta_cache'] = false;
-		$args['update_post_term_cache'] = false;
-		$args['suppress_filters']       = false;
+		$args = is_array($args) ? $args : array();
 
 		$cache_key = md5(maybe_serialize($args));
 		if (isset($count_cache[$cache_key])) {
 			return $count_cache[$cache_key];
 		}
 
-		$posts                   = get_posts($args);
-		$count                   = is_array($posts) ? count($posts) : 0;
+		// The window get_posts() would have returned: its default of five
+		// posts, WP_Query's 0 → 1 rule, and offset taking precedence over paged.
+		if (isset($args['posts_per_page'])) {
+			$per_page = (int) $args['posts_per_page'];
+		} elseif (isset($args['numberposts'])) {
+			$per_page = (int) $args['numberposts'];
+		} else {
+			$per_page = 5;
+		}
+		if (0 === $per_page) {
+			$per_page = 1;
+		} elseif ($per_page < -1) {
+			$per_page = abs($per_page);
+		}
+		$skip = 0;
+		if ($per_page > 0) {
+			if (!empty($args['offset'])) {
+				$skip = absint($args['offset']);
+			} elseif (!empty($args['paged'])) {
+				$skip = (max(1, absint($args['paged'])) - 1) * $per_page;
+			}
+		}
+
+		// get_posts() defaults; WP_Query alone would read a tax query as 'any'.
+		if (empty($args['post_type'])) {
+			$args['post_type'] = 'post';
+		}
+		if (empty($args['post_status'])) {
+			$args['post_status'] = 'publish';
+		}
+		$args['fields']                 = 'ids';
+		$args['posts_per_page']         = 1;
+		$args['paged']                  = 1;
+		$args['no_found_rows']          = false;
+		$args['ignore_sticky_posts']    = true;
+		$args['update_post_meta_cache'] = false;
+		$args['update_post_term_cache'] = false;
+		$args['suppress_filters']       = false;
+		unset($args['offset'], $args['numberposts'], $args['nopaging']);
+
+		$total = (int) PostifyCache::remember('count', $args, static function () use ($args) {
+			return (int) (new \WP_Query($args))->found_posts;
+		});
+		$found = max(0, $total - $skip);
+		$count = $per_page > 0 ? min($per_page, $found) : $found;
+
 		$count_cache[$cache_key] = $count;
 
 		return $count;
+	}
+
+	/**
+	 * The IDs a layout's Limit allows, to scope AJAX queries to them.
+	 *
+	 * With a Limit, a layout shows only its first N posts, so filtering, search
+	 * and pagination must stay inside those N: their IDs become `post__in`.
+	 * Without one, that set is simply every post the same query matches, so it
+	 * would narrow nothing; returning null skips fetching it and keeps a
+	 * `post__in` list of thousands of IDs out of every query that follows.
+	 *
+	 * @param array $query_args The layout's query, from get_filtered_content().
+	 * @param array $options    The layout's view options.
+	 * @return int[]|null The allowed IDs, or null when there is no Limit.
+	 */
+	public static function postify_limited_ids($query_args, $options)
+	{
+		$limit = !empty($options['postify_event_limit']) ? absint($options['postify_event_limit']) : 0;
+		if (!$limit) {
+			return null;
+		}
+
+		$query_args['posts_per_page'] = $limit;
+
+		return self::postify_get_ids($query_args);
 	}
 
 	/**
@@ -603,6 +893,28 @@ class PostifyFunctions
 	}
 
 	/**
+	 * A filter's name for screen readers when it has no visible label.
+	 *
+	 * @param string $filter_option The filter option key or taxonomy.
+	 * @return string
+	 */
+	public static function postify_filter_label($filter_option)
+	{
+		$names = array(
+			'postify_author'  => __('Author', 'postify'),
+			'postify_sort'    => __('Sort by', 'postify'),
+			'event_timeframe' => __('Publish date', 'postify'),
+			'event_month'     => __('Month', 'postify'),
+			'event_year'      => __('Year', 'postify'),
+		);
+		if (isset($names[$filter_option])) {
+			return $names[$filter_option];
+		}
+		$taxonomy = get_taxonomy(self::postify_filter_taxonomy($filter_option));
+		return $taxonomy ? $taxonomy->labels->name : __('Filter', 'postify');
+	}
+
+	/**
 	 * The WordPress taxonomy behind a filter option key.
 	 *
 	 * @param string $filter_option category | event_tag (or the taxonomy itself).
@@ -612,6 +924,9 @@ class PostifyFunctions
 	{
 		if ('event_tag' === $filter_option || 'post_tag' === $filter_option) {
 			return 'post_tag';
+		}
+		if (is_string($filter_option) && array_key_exists($filter_option, self::postify_custom_filter_taxonomies())) {
+			return $filter_option;
 		}
 		return 'category';
 	}
@@ -630,7 +945,7 @@ class PostifyFunctions
 	 * @param  int    $layout_id          the view (shortcode) ID.
 	 * @return array
 	 */
-	public static function modify_query_params($query_args, $keyword, $selected_term_list, $lang = '', $event_in = [], $view_options = array(), $layout_id = 0)
+	public static function modify_query_params($query_args, $keyword, $selected_term_list, $lang = '', $event_in = null, $view_options = array(), $layout_id = 0)
 	{
 		if (!empty($keyword)) {
 			$query_args['s'] = $keyword;
@@ -638,7 +953,12 @@ class PostifyFunctions
 		if (!empty($lang)) {
 			$query_args['lang'] = $lang;
 		}
-		$query_args['post__in'] = $event_in;
+		// Null: no Limit to scope to (see postify_limited_ids()).
+		if (null !== $event_in) {
+			// An empty list means "none of them", but WP_Query reads an empty
+			// post__in as no restriction at all and returns everything.
+			$query_args['post__in'] = $event_in ? $event_in : array(0);
+		}
 
 		if (empty($selected_term_list) || !is_array($selected_term_list)) {
 			return $query_args;
@@ -649,6 +969,16 @@ class PostifyFunctions
 
 		$tax_settings['relation']  = 'AND';
 		$date_settings['relation'] = 'AND';
+
+		// Each group's Match: "AND" means a post must have every term the
+		// visitor ticked; otherwise any of them.
+		$match = array();
+		$rows  = isset($view_options['postify_filter_options']['filter_options_group']) && is_array($view_options['postify_filter_options']['filter_options_group']) ? $view_options['postify_filter_options']['filter_options_group'] : array();
+		foreach ($rows as $row) {
+			if (is_array($row) && !empty($row['filter_option']) && self::postify_is_taxonomy_filter($row['filter_option']) && isset($row['filter_option_operator']) && 'AND' === $row['filter_option_operator']) {
+				$match[self::postify_filter_taxonomy($row['filter_option'])] = 'AND';
+			}
+		}
 
 		foreach ($selected_term_list as $tax_type) {
 			if (!is_array($tax_type) || empty($tax_type['taxonomy']) || !isset($tax_type['term_id']) || '' === (string) $tax_type['term_id']) {
@@ -661,7 +991,25 @@ class PostifyFunctions
 				continue;
 			}
 
-			if (in_array($taxonomy, array('event_timeframe', 'event_month', 'event_year'), true)) {
+			if ('postify_author' === $taxonomy) {
+				// The visitor's pick, within the authors the layout allows.
+				$picked = array_values(array_filter(array_map('absint', $terms_list)));
+				if (!empty($query_args['author__in'])) {
+					$picked = array_values(array_intersect($picked, array_map('intval', (array) $query_args['author__in'])));
+				}
+				if (!empty($query_args['author__not_in'])) {
+					$picked = array_values(array_diff($picked, array_map('intval', (array) $query_args['author__not_in'])));
+				}
+				$query_args['author__in'] = $picked ? $picked : array(0);
+			} elseif ('postify_sort' === $taxonomy) {
+				$key     = sanitize_key((string) reset($terms_list));
+				$choices = PostifyPostTypeSupport::sort_choices();
+				$type    = isset($query_args['post_type']) && is_string($query_args['post_type']) ? $query_args['post_type'] : 'post';
+				if (isset($choices[$key]) && (empty($choices[$key]['types']) || in_array($type, $choices[$key]['types'], true))) {
+					unset($query_args['meta_key'], $query_args['meta_type']);
+					$query_args = array_merge($query_args, (array) PostifyPostTypeSupport::sort_args($key));
+				}
+			} elseif (in_array($taxonomy, array('event_timeframe', 'event_month', 'event_year'), true)) {
 				$or_group = array('relation' => 'OR');
 				foreach ($terms_list as $single_term) {
 					$clause = self::postify_date_clause($single_term, $view_options, $layout_id);
@@ -672,12 +1020,22 @@ class PostifyFunctions
 				if (count($or_group) > 1) {
 					$date_settings[] = $or_group;
 				}
-			} elseif (taxonomy_exists($taxonomy)) {
-				$tax_settings[] = array(
+			} elseif (in_array($taxonomy, array('category', 'post_tag'), true) || array_key_exists($taxonomy, self::postify_custom_filter_taxonomies())) {
+				// Only taxonomies a filter can offer. Selections come from the
+				// visitor's request, and a non-public taxonomy accepted here would
+				// let anyone probe which posts carry its terms.
+				// Named, so a filter's own counts can set it aside
+				// (PostifyLiveFilter::postify_without_filter()).
+				$terms_ids = array_map('absint', $terms_list);
+				if (isset($tax_settings['visitor_' . $taxonomy]['terms'])) {
+					// A count adding one choice to an "AND" group's ticks.
+					$terms_ids = array_values(array_unique(array_merge((array) $tax_settings['visitor_' . $taxonomy]['terms'], $terms_ids)));
+				}
+				$tax_settings['visitor_' . $taxonomy] = array(
 					'taxonomy'         => $taxonomy,
 					'field'            => 'term_id',
-					'terms'            => array_map('absint', $terms_list),
-					'operator'         => 'IN',
+					'terms'            => $terms_ids,
+					'operator'         => isset($match[$taxonomy]) && count($terms_ids) > 1 ? 'AND' : 'IN',
 					'include_children' => false,
 				);
 			}
@@ -1169,8 +1527,8 @@ class PostifyFunctions
 
 				case 'taxonomy':
 					$taxonomy = isset($each_meta['postify_meta_select_taxonomy']) ? $each_meta['postify_meta_select_taxonomy'] : 'category';
-					$taxonomy = 'post_tag' === $taxonomy ? 'post_tag' : 'category';
-					$terms    = get_the_terms($event->ID, $taxonomy);
+					$taxonomy = self::postify_display_taxonomy($event, $taxonomy);
+					$terms    = $taxonomy ? get_the_terms($event->ID, $taxonomy) : false;
 
 					if (!empty($terms) && !is_wp_error($terms)) {
 						$term_links = array();
@@ -1482,7 +1840,16 @@ class PostifyFunctions
 	}
 
 	/**
-	 * Postify dashboard capability.
+	 * The capability needed to manage Postify: its admin screens, REST routes,
+	 * the admin preview, and the `postify_view` post type.
+	 *
+	 * Filter it to hand Postify to another role, for example Editors:
+	 *
+	 *     add_filter( 'postify_dashboard_capability', fn() => 'edit_pages' );
+	 *
+	 * Add the filter before `init` (a theme's functions.php or a plugin's main
+	 * file): the post type copies the value when it registers on `init`.
+	 * Saving Custom JavaScript still needs `unfiltered_html`.
 	 *
 	 * @return string
 	 */
@@ -1508,15 +1875,64 @@ class PostifyFunctions
 	}
 
 	/**
+	 * Check a front-end AJAX request (filters, search, sorting, pagination,
+	 * load more, popup) and settle whose eyes it is answered for.
+	 *
+	 * These requests only read: a layout's posts, a pagination bar, one post in
+	 * a popup. A valid `postify_nonce` proves the request came from a page this
+	 * user loaded, so it is answered for them (a logged-in user's private posts
+	 * included). A missing or expired one is common and harmless: a page cache
+	 * serves the same HTML, nonce and all, for longer than a nonce lives (12–24
+	 * hours), and every logged-out visitor shares one nonce anyway. Rejecting
+	 * those left every filter and button on a cached page dead. So the request
+	 * is answered as for a logged-out visitor instead, which can never show
+	 * more than the public page already does.
+	 *
+	 * @return void
+	 */
+	public static function postify_verify_public_ajax()
+	{
+		if (check_ajax_referer('postify_nonce', 'nonce', false)) {
+			return;
+		}
+		if (is_user_logged_in()) {
+			wp_set_current_user(0);
+		}
+	}
+
+	/**
+	 * The layout ID a public AJAX request names, with a virtual view's settings
+	 * made readable (see PostifyVirtualViews) — an Elementor widget, say.
+	 *
+	 * Call after postify_verify_public_ajax(), so a virtual view is resolved
+	 * for the user the request is answered as.
+	 *
+	 * @param string $key The POST field holding the ID.
+	 * @return int|string The ID, or '' when the request has none.
+	 */
+	public static function postify_request_view_id($key = 'id')
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked by postify_verify_public_ajax() first.
+		if (!isset($_POST[$key])) {
+			return '';
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- As above.
+		$id = absint(wp_unslash($_POST[$key]));
+		PostifyVirtualViews::resolve($id);
+		return $id;
+	}
+
+	/**
 	 * The post a public popup request asks for, if the visitor may see it.
 	 *
-	 * @param int $event_id The requested post ID.
+	 * @param int    $event_id  The requested post ID.
+	 * @param string $post_type The post type the layout shows.
 	 * @return \WP_Post|null The post, or null when it is missing or not viewable.
 	 */
-	public static function postify_viewable_event($event_id)
+	public static function postify_viewable_event($event_id, $post_type = 'post')
 	{
 		$event = $event_id ? get_post($event_id) : null;
-		if (!$event || 'post' !== $event->post_type) {
+		if (!$event || !$post_type || $post_type !== $event->post_type) {
 			return null;
 		}
 		if (!is_post_publicly_viewable($event) && !current_user_can('read_post', $event->ID)) {
@@ -1598,14 +2014,14 @@ class PostifyFunctions
 	public static function postify_filter_bar_allowed_tags()
 	{
 		return array(
-			'form'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
-			'div'    => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
-			'i'      => array('class' => array()),
+			'form'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array(), 'role' => array(), 'aria-label' => array()),
+			'div'    => array('class' => array(), 'style' => array(), 'data-taxonomy' => array(), 'role' => array()),
+			'i'      => array('class' => array(), 'aria-hidden' => array()),
 			'p'      => array('class' => array()),
 			'label'  => array('class' => array(), 'for' => array()),
 			'span'   => array('class' => array()),
-			'select' => array('id' => array(), 'class' => array(), 'data-taxonomy' => array()),
-			'option' => array('value' => array(), 'selected' => array(), 'data-taxonomy' => array()),
+			'select' => array('id' => array(), 'class' => array(), 'data-taxonomy' => array(), 'aria-label' => array()),
+			'option' => array('value' => array(), 'selected' => array(), 'hidden' => array(), 'data-taxonomy' => array()),
 			'input'  => array(
 				'id'            => array(),
 				'class'         => array(),
@@ -1614,6 +2030,8 @@ class PostifyFunctions
 				'value'         => array(),
 				'checked'       => array(),
 				'data-taxonomy' => array(),
+				'placeholder'   => array(),
+				'aria-label'    => array(),
 			),
 		);
 	}
@@ -1677,6 +2095,110 @@ class PostifyFunctions
 		return $resized;
 	}
 	/**
+	 * The schema.org type for one item of a layout's ItemList: BlogPosting for
+	 * posts, WebPage for pages, CreativeWork for anything else. Typed schemas
+	 * such as Product need fields Postify does not have (price, availability),
+	 * so they are left to the plugin that owns the post type.
+	 *
+	 * @param \WP_Post $post The item.
+	 * @return string
+	 */
+	public static function postify_schema_type($post)
+	{
+		$types = array('post' => 'BlogPosting', 'page' => 'WebPage');
+		$type  = isset($types[$post->post_type]) ? $types[$post->post_type] : 'CreativeWork';
+		if ('product' === $post->post_type && function_exists('wc_get_product') && wc_get_product($post)) {
+			$type = 'Product';
+		} elseif ('tribe_events' === $post->post_type && function_exists('tribe_get_start_date') && tribe_get_start_date($post, false, 'c')) {
+			$type = 'Event';
+		}
+
+		/**
+		 * Filters the schema.org type of an item in a layout's ItemList.
+		 *
+		 * @param string   $type The type.
+		 * @param \WP_Post $post The item.
+		 */
+		return (string) apply_filters('postify_schema_type', $type, $post);
+	}
+
+	/**
+	 * A WooCommerce product as a schema.org Product with its offer.
+	 *
+	 * @param \WP_Post   $post      The product.
+	 * @param string     $url       Its link.
+	 * @param array|bool $thumb_src Its image.
+	 * @return array
+	 */
+	public static function postify_product_schema($post, $url, $thumb_src)
+	{
+		$product = wc_get_product($post);
+		$data    = array(
+			'@type'       => 'Product',
+			'name'        => wp_strip_all_tags($product->get_name()),
+			'description' => wp_strip_all_tags($product->get_short_description() ? $product->get_short_description() : get_the_excerpt($post)),
+			'url'         => $url,
+			'image'       => !empty($thumb_src[0]) ? array($thumb_src[0]) : null,
+			'sku'         => $product->get_sku(),
+		);
+		$price = $product->get_price();
+		if ('' !== (string) $price) {
+			$data['offers'] = array(
+				'@type'         => 'Offer',
+				'price'         => wc_format_decimal($price, wc_get_price_decimals()),
+				'priceCurrency' => get_woocommerce_currency(),
+				'availability'  => 'https://schema.org/' . ($product->is_in_stock() ? 'InStock' : 'OutOfStock'),
+				'url'           => $url,
+			);
+		}
+		if ($product->get_review_count() > 0 && $product->get_average_rating() > 0) {
+			$data['aggregateRating'] = array(
+				'@type'       => 'AggregateRating',
+				'ratingValue' => (float) $product->get_average_rating(),
+				'reviewCount' => (int) $product->get_review_count(),
+			);
+		}
+		return array_filter($data);
+	}
+
+	/**
+	 * An event of The Events Calendar as a schema.org Event.
+	 *
+	 * @param \WP_Post   $post      The event.
+	 * @param string     $url       Its link.
+	 * @param array|bool $thumb_src Its image.
+	 * @return array
+	 */
+	public static function postify_event_schema($post, $url, $thumb_src)
+	{
+		$data = array(
+			'@type'       => 'Event',
+			'name'        => wp_strip_all_tags(get_the_title($post)),
+			'description' => wp_strip_all_tags(get_the_excerpt($post)),
+			'url'         => $url,
+			'image'       => !empty($thumb_src[0]) ? array($thumb_src[0]) : null,
+			'startDate'   => tribe_get_start_date($post, false, 'c'),
+			'endDate'     => function_exists('tribe_get_end_date') ? tribe_get_end_date($post, false, 'c') : null,
+			'eventStatus' => 'https://schema.org/EventScheduled',
+		);
+		$venue = function_exists('tribe_get_venue') ? wp_strip_all_tags((string) tribe_get_venue($post->ID)) : '';
+		if ('' !== $venue) {
+			$address = function_exists('tribe_get_full_address') ? wp_strip_all_tags((string) tribe_get_full_address($post->ID)) : '';
+			$data['location'] = array_filter(array(
+				'@type'   => 'Place',
+				'name'    => $venue,
+				'address' => '' !== trim($address) ? preg_replace('/\s+/', ' ', trim($address)) : $venue,
+			));
+		} else {
+			$data['location'] = array(
+				'@type' => 'VirtualLocation',
+				'url'   => $url,
+			);
+		}
+		return array_filter($data);
+	}
+
+	/**
 	 * Print the view's posts as schema.org structured data.
 	 *
 	 * One ItemList of BlogPosting entries, so search engines read the view as
@@ -1689,6 +2211,11 @@ class PostifyFunctions
 	public static function postify_seo_schema_script($postify_query, $options)
 	{
 		$seo_schema = isset($options['seo_schema']) ? $options['seo_schema'] : true;
+		// Settings › Advanced › Schema Markup turns it off for every layout.
+		$settings = get_option('ta_postify_options');
+		if (is_array($settings) && isset($settings['schema_markup']) && empty($settings['schema_markup'])) {
+			$seo_schema = false;
+		}
 		if (!$seo_schema || empty($postify_query)) {
 			return;
 		}
@@ -1716,8 +2243,18 @@ class PostifyFunctions
 			$thumb_src = wp_get_attachment_image_src(get_post_thumbnail_id($event->ID), 'full');
 			$url       = get_permalink($event);
 
+			$type = self::postify_schema_type($event);
+			if ('Product' === $type || 'Event' === $type) {
+				$items[] = array(
+					'@type'    => 'ListItem',
+					'position' => ++$position,
+					'item'     => 'Product' === $type ? self::postify_product_schema($event, $url, $thumb_src) : self::postify_event_schema($event, $url, $thumb_src),
+				);
+				continue;
+			}
+
 			$article = array_filter(array(
-				'@type'            => 'BlogPosting',
+				'@type'            => $type,
 				'headline'         => wp_strip_all_tags(get_the_title($event)),
 				'description'      => wp_strip_all_tags(get_the_excerpt($event)),
 				'url'              => $url,
@@ -1784,8 +2321,11 @@ class PostifyFunctions
 		if (in_array($type, array('venue', 'organizer', 'author'), true)) {
 			return;
 		}
-		if ('taxonomy' === $type && !in_array($taxonomy, array('category', 'post_tag'), true)) {
-			$taxonomy = 'category';
+		if ('taxonomy' === $type) {
+			$taxonomy = self::postify_display_taxonomy($event, in_array($taxonomy, array('category', 'post_tag'), true) ? $taxonomy : 'category');
+			if ('' === $taxonomy) {
+				return;
+			}
 		}
 
 		// Gradient styles
@@ -1797,7 +2337,7 @@ class PostifyFunctions
 		// Base icon markup
 		$icon = '';
 		if ($type === 'taxonomy') {
-			$icon = 'category' === $taxonomy ? '<i class="icofont-ui-folder"></i>' : '<i class="icofont-tags"></i>';
+			$icon = 'post_tag' === $taxonomy ? '<i class="icofont-tags"></i>' : '<i class="icofont-ui-folder"></i>';
 		} elseif ($type === 'date') {
 			$icon = '<i class="icofont-clock-time"></i>';
 		} elseif ($type === 'author') {
@@ -1864,7 +2404,8 @@ class PostifyFunctions
 	}
 
 	/**
-	 * Print the post's category: the first one, or every one linked.
+	 * Print the post's category: the first one, or every one linked. Post
+	 * types without Categories use their primary taxonomy instead.
 	 *
 	 * @param WP_Post $event The post.
 	 * @param bool    $all   Whether to print every category.
@@ -1872,7 +2413,8 @@ class PostifyFunctions
 	 */
 	public static function category($event, $all = false)
 	{
-		$terms = get_the_terms($event->ID, 'category');
+		$taxonomy = self::postify_primary_taxonomy($event->post_type);
+		$terms    = $taxonomy ? get_the_terms($event->ID, $taxonomy) : false;
 
 		if (empty($terms) || is_wp_error($terms)) {
 			return;

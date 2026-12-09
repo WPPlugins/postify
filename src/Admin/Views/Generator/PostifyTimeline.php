@@ -136,7 +136,7 @@ class PostifyTimeline
 						'id'         => 'timeline_navigation_color',
 						'type'       => 'color',
 						'title'      => esc_html__('Timeline Navigation Background', 'postify'),
-						'subtitle'   => esc_html__('Color of the navigation next prev button background color.', 'postify'),
+						'subtitle'   => esc_html__('Background of the previous and next buttons on the horizontal timeline.', 'postify'),
 						'dependency' => array('postify_layout_preset|timeline_style', 'any|any', 'timeline|horizontal', true),
 					),
 				),

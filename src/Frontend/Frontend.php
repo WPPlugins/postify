@@ -16,11 +16,15 @@
 
 namespace ThemeAtelier\Postify\Frontend;
 
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyArchives;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyArchiveBlock;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyCache;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyLiveFilter;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyQueryInside;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyLegacyShortcode;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyLoopHtml;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyVirtualViews;
 if (!defined('ABSPATH')) {
 	die;
 } // Cannot access directly.
@@ -57,6 +61,9 @@ class Frontend
 	private function load_public_dependencies()
 	{
 		new PostifyLiveFilter();
+		PostifyArchives::init();
+		PostifyCache::init();
+		PostifyArchiveBlock::init();
 	}
 
 	private function postify_public_action()
@@ -208,6 +215,13 @@ class Frontend
 			array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
 				'nonce'   => wp_create_nonce('postify_nonce'),
+				'i18n'    => array(
+					/* translators: %d: number of posts. Read out by screen readers after filtering. */
+					'shown'  => __('%d posts found.', 'postify'),
+					/* translators: %d: number of posts. Read out by screen readers after Load More. */
+					'loaded' => __('%d posts shown.', 'postify'),
+					'none'   => __('No posts found.', 'postify'),
+				),
 			)
 		);
 
@@ -223,15 +237,14 @@ class Frontend
 	 */
 	public static function postify_post_popup()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
 		$event_id              = isset($_POST['event_id']) ? absint($_POST['event_id']) : '';
-		$views_id             = isset($_POST['scode_id']) ? absint($_POST['scode_id']) : '';
+		$views_id             = PostifyFunctions::postify_request_view_id('scode_id');
 		$options         	  = get_post_meta($views_id, 'ta_postify_view_options', true);
 		$popup_content_sorter = isset($options['popup_event_content_sorter']) ? $options['popup_event_content_sorter'] : '';
 		$popup_type           = isset($options['postify_popup_type']) ? $options['postify_popup_type'] : 'single_popup';
-		$postify_post             = PostifyFunctions::postify_viewable_event($event_id);
+		$postify_post             = PostifyFunctions::postify_viewable_event($event_id, PostifyFunctions::postify_layout_post_type($options));
 		if (!$postify_post) {
 			wp_send_json_error(array('message' => esc_html__('Post not found.', 'postify')), 404);
 		}
@@ -297,26 +310,27 @@ class Frontend
 		?>
 		</div>
 <?php
-		die();
+		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 	/**
 	 * Post next prev modal.
 	 */
 	public static function postify_post_popup_next_prev()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
 		$event_id              	= isset($_POST['event_id']) ? absint($_POST['event_id']) : '';
-		$views_id             	= isset($_POST['scode_id']) ? absint($_POST['scode_id']) : '';
+		$views_id             	= PostifyFunctions::postify_request_view_id('scode_id');
 		$options         		= get_post_meta($views_id, 'ta_postify_view_options', true);
 		$popup_content_sorter 	= isset($options['popup_event_content_sorter']) ? $options['popup_event_content_sorter'] : '';
-		$postify_post             = PostifyFunctions::postify_viewable_event($event_id);
+		$postify_post             = PostifyFunctions::postify_viewable_event($event_id, PostifyFunctions::postify_layout_post_type($options));
 		if (!$postify_post) {
 			wp_send_json_error(array('message' => esc_html__('Post not found.', 'postify')), 404);
 		}
 		PostifyLoopHtml::postify_single_event($postify_post, $popup_content_sorter, $options);
-		die();
+		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -324,10 +338,9 @@ class Frontend
 	 */
 	public static function postify_post_grid_ajax()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
-		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
+		$views_id            = PostifyFunctions::postify_request_view_id();
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
@@ -336,7 +349,7 @@ class Frontend
 		$paged               = isset($_POST['page']) ? max(1, absint($_POST['page'])) : 1;
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by postify_sanitize_term_list().
 		$selected_term_list  = isset($_POST['term_list']) ? PostifyFunctions::postify_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
-		if (!$views_id || 'postify_view' !== get_post_type($views_id)) {
+		if (!$views_id || ('postify_view' !== get_post_type($views_id) && !PostifyVirtualViews::has($views_id))) {
 			wp_send_json_error(array('message' => esc_html__('Layout not found.', 'postify')), 400);
 		}
 		$layout        = get_post_meta($views_id, 'ta_postify_layouts', true);
@@ -345,9 +358,7 @@ class Frontend
 		$event_content_sorter              = isset($options['event_content_sorter']) ? $options['event_content_sorter'] : '';
 		$query_args                       = PostifyQueryInside::get_filtered_content($options, $views_id, $layout_preset);
 		$event_limit                       = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
-		$new_query_args                   = $query_args;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = PostifyFunctions::postify_get_ids($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $options);
 		$query_args                       = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $views_id);
 		$new_query_args                   = $query_args;
 		$new_query_args['posts_per_page'] = $event_limit;
@@ -382,6 +393,7 @@ class Frontend
 		$start_count = isset($offset) ? (int) $offset + 1 : 1;
 		PostifyLoopHtml::postify_get_posts($options, $layout, $event_content_sorter, $postify_query->posts, $views_id, $start_count);
 		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 
@@ -390,10 +402,9 @@ class Frontend
 	 */
 	public static function postify_post_pagination_bar()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
-		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
+		$views_id            = PostifyFunctions::postify_request_view_id();
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$postify_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
@@ -403,16 +414,15 @@ class Frontend
 		$layout              = get_post_meta($views_id, 'ta_postify_layouts', true);
 		$layout_preset       = isset($layout['postify_layout_preset']) ? $layout['postify_layout_preset'] : '';
 		$query_args          = PostifyQueryInside::get_filtered_content($options, $views_id, $layout_preset);
-		$new_query_args                   = $query_args;
-		$event_limit                       = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = PostifyFunctions::postify_get_ids($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $options);
 		$query_args         = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $views_id);
 		$query_args['lang'] = '';
-		$query_args['posts_per_page'] = -1;
+		// Without a Limit, count up to the same 10000 the listing itself pages through.
+		$query_args['posts_per_page'] = null === $query_event_ids ? 10000 : -1;
 		$events_found          = PostifyFunctions::postify_count_events($query_args);
 		PostifyLoopHtml::postify_pagination_bar($events_found, $options, $layout, $views_id, $paged);
-		die();
+		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -420,10 +430,9 @@ class Frontend
 	 */
 	public static function postify_post_pagination_bar_mobile()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
-		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
+		$views_id            = PostifyFunctions::postify_request_view_id();
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$postify_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
@@ -435,14 +444,14 @@ class Frontend
 		$query_args          = PostifyQueryInside::get_filtered_content($options, $views_id, $layout_preset, 'on_mobile');
 		// The listing's own IDs, exactly as the desktop bar computes them. An
 		// array('') here became `ID IN (0)` and counted nothing.
-		$new_query_args                   = $query_args;
-		$new_query_args['posts_per_page'] = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
-		$query_event_ids                   = PostifyFunctions::postify_get_ids($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $options);
 		$query_args = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $views_id);
-		$query_args['posts_per_page'] = -1;
+		// Without a Limit, count up to the same 10000 the listing itself pages through.
+		$query_args['posts_per_page'] = null === $query_event_ids ? 10000 : -1;
 		$events_found  = PostifyFunctions::postify_count_events($query_args);
 		PostifyLoopHtml::postify_pagination_bar($events_found, $options, $layout, $views_id, $paged, 'on_mobile');
-		die();
+		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -450,10 +459,9 @@ class Frontend
 	 */
 	public static function postify_post_order()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
-		$views_id               = isset($_POST['id']) ? absint($_POST['id']) : '';
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
+		$views_id               = PostifyFunctions::postify_request_view_id();
 		$keyword                = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$postify_lang               = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by postify_sanitize_term_list().
@@ -464,15 +472,13 @@ class Frontend
 		$event_content_sorter    = isset($options['event_content_sorter']) ? $options['event_content_sorter'] : '';
 		$query_args             = PostifyQueryInside::get_filtered_content($options, $views_id, $layout_preset);
 
-		$new_query_args                   = $query_args;
-		$event_limit                       = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = PostifyFunctions::postify_get_ids($new_query_args);
+		$query_event_ids                   = PostifyFunctions::postify_limited_ids($query_args, $options);
 		$query_args                       = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $views_id);
 
 		$postify_query                        = new \WP_Query($query_args);
 		PostifyLoopHtml::postify_get_posts($options, $layout, $event_content_sorter, $postify_query->posts, $views_id);
-		die();
+		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**

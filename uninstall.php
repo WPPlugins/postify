@@ -34,6 +34,7 @@ function postify_delete_plugin_data() {
 		'ta_postify_settings',
 		'ta_postify_version',
 		'ta_postify_upgraded_from_legacy',
+		'postify_cache_version',
 	);
 
 	foreach ( $options as $option_name ) {
@@ -57,11 +58,43 @@ function postify_delete_plugin_data() {
 		// wp_delete_post() removes the view's meta along with it.
 		wp_delete_post( $view_id, true );
 	}
+
+	// Each term's own Archive Pages layout.
+	delete_metadata( 'term', 0, 'postify_archive_layout', '', true );
+
+	// Cached post counts and ID lists (see PostifyCache). With a persistent
+	// object cache they live there and expire on their own.
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup on uninstall.
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_postify_' ) . '%', $wpdb->esc_like( '_transient_timeout_postify_' ) . '%' ) );
 }
 
-$postify_plugin_settings = get_option( 'ta_postify_options' );
-$postify_data_delete     = is_array( $postify_plugin_settings ) && ! empty( $postify_plugin_settings['clean_up_data'] );
+/**
+ * Delete one site's data if its settings ask for it.
+ *
+ * @return void
+ */
+function postify_maybe_delete_site_data() {
+	$settings = get_option( 'ta_postify_options' );
+	if ( is_array( $settings ) && ! empty( $settings['clean_up_data'] ) ) {
+		postify_delete_plugin_data();
+	}
+}
 
-if ( $postify_data_delete ) {
-	postify_delete_plugin_data();
+// On a network, each site keeps its own layouts and settings, and decides
+// for itself whether they go with the plugin.
+if ( is_multisite() ) {
+	$postify_site_ids = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	);
+	foreach ( $postify_site_ids as $postify_site_id ) {
+		switch_to_blog( $postify_site_id );
+		postify_maybe_delete_site_data();
+		restore_current_blog();
+	}
+} else {
+	postify_maybe_delete_site_data();
 }

@@ -118,25 +118,35 @@ class PostifyLiveFilter
 		$checked  = $pre_checked;
 		$selected = $pre_selected;
 
+		// Button, radio and checkbox groups line up by this class (flexbox), so
+		// left, center and right are exact in both filter bar layouts.
+		$align_class = 'postify-align-' . (in_array($align, array('left', 'center', 'right'), true) ? $align : 'center');
+
+		// A group of choices is announced with its label, or the taxonomy's name.
+		$group_label = $label ? $label : PostifyFunctions::postify_filter_label($taxonomy);
+		$group_attrs = ' role="group" aria-label="' . esc_attr($group_label) . '"';
+		// IDs must be unique when two layouts on a page filter the same taxonomy.
+		$select_id = 'postify-filter-' . sanitize_html_class($taxonomy) . ($id ? '-' . sanitize_html_class((string) $id) : '');
+
 		if ('fl_checkbox' === $btn_type) {
 			$all_label  = !empty($all_text) ? esc_html($all_text) : '';
-			$all_button = !empty($all_text) ? '<div class="fl_checkbox"><label><input checked type="checkbox" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '"value="all">' . $all_label . '</label></div>' : '';
-			$first_item = '<form class="postify__filter_by-checkbox postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . '" data-taxonomy="' . esc_attr($taxonomy) . '" style="text-align:' . esc_attr($align) . ';">';
+			$all_button = !empty($all_text) ? '<div class="fl_checkbox"><label><input checked type="checkbox" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '" value="all">' . $all_label . '</label></div>' : '';
+			$first_item = '<form class="postify__filter_by-checkbox postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . ' ' . esc_attr($align_class) . '" data-taxonomy="' . esc_attr($taxonomy) . '" style="text-align:' . esc_attr($align) . ';"' . $group_attrs . '>';
 			if ($label) {
 				$first_item .= '<p>' . esc_html($label) . '</p>';
 			}
 
-			$push_item  = '<div class="fl_checkbox"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="checkbox" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '">' . esc_html($name) . $event_count_markup . '</span></label></div>';
+			$push_item  = '<div class="fl_checkbox"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="checkbox" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '">' . esc_html($name) . $event_count_markup . '</label></div>';
 		} elseif ('fl_radio' === $btn_type) {
 			$all_label  = !empty($all_text) ? esc_html($all_text) : '';
-			$all_button = !empty($all_text) ? '<div class="fl_radio"><label><input checked type="radio" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '"value="all">' . $all_label . '</label></div>' : '';
-			$first_item = '<form class="postify__filter_by postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . '" style="text-align:' . esc_attr($align) . ';"> <p>' . esc_html($label) . '</p>' . $all_button;
-			$push_item  = '<div class="fl_radio"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="radio" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '">' . esc_html($name) . $event_count_markup . '</span></label></div>';
+			$all_button = !empty($all_text) ? '<div class="fl_radio"><label><input checked type="radio" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '" value="all">' . $all_label . '</label></div>' : '';
+			$first_item = '<form class="postify__filter_by postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . ' fl_radio_group ' . esc_attr($align_class) . '" style="text-align:' . esc_attr($align) . ';"' . $group_attrs . '>' . ($label ? '<p>' . esc_html($label) . '</p>' : '') . $all_button;
+			$push_item  = '<div class="fl_radio"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="radio" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '">' . esc_html($name) . $event_count_markup . '</label></div>';
 		} elseif ('fl_btn' === $btn_type) {
 			$all_label  = !empty($all_text) ? '<div><i class="' . esc_attr($ajax_filter_icon) . '"></i>' . esc_html($all_text) . '</div>' : '';
 			$all_button = !empty($all_text) ? '<div class="fl_radio"><label><input checked type="radio" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '" value="all">' . $all_label . '</label></div>' : '';
 
-			$first_item = '<form class="postify__filter_by postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . ' fl_button filter-' . esc_attr($taxonomy) . '" 
+			$first_item = '<form class="postify__filter_by postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . ' fl_button filter-' . esc_attr($taxonomy) . ' ' . esc_attr($align_class) . '" 
 				style="
 					text-align: ' . esc_attr($align) . ';
 					--postify-filter-btn-text-color: ' . esc_attr($filter_btn_text_color) . ';
@@ -144,7 +154,7 @@ class PostifyLiveFilter
 					--postify_filter_btn_border_color: ' . esc_attr($filter_btn_border_color) . ';
 					--postify_filter_btn_border_acolor: ' . esc_attr($filter_btn_border_acolor) . ';
 					--postify_filter_btn_background: ' . esc_attr($filter_btn_background) . ';
-					--postify_filter_btn_active_background: ' . esc_attr($filter_btn_active_background) . ';">';
+					--postify_filter_btn_active_background: ' . esc_attr($filter_btn_active_background) . ';"' . $group_attrs . '>';
 			if (!empty($label)) {
 				$first_item .= '<p>' . esc_html($label) . '</p>';
 			}
@@ -153,14 +163,18 @@ class PostifyLiveFilter
 			$push_item  = '<div class="fl_radio"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="radio" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '"><div>' . esc_html($name) . $event_count_markup . '</div></label></div>';
 		} else {
 			$all_label  = !empty($all_text) ? esc_html($all_text) : '';
-			$all_button = !empty($all_text) ? '<option value="all"  data-taxonomy="' . esc_attr($taxonomy) . '">' . $all_label . '</option>' : '';
+			// Without an "All" choice the dropdown still starts on nothing chosen,
+			// matching the unfiltered listing, rather than seeming to show the first term.
+			$all_button = !empty($all_text)
+				? '<option value="all" data-taxonomy="' . esc_attr($taxonomy) . '">' . $all_label . '</option>'
+				: '<option value="all" data-taxonomy="' . esc_attr($taxonomy) . '" selected hidden>' . esc_html__('Select…', 'postify') . '</option>';
 
 			$first_item = '<form class="postify__filter_by postify__bar ' . esc_attr(PostifyLoopHtml::postify_post_responsive_columns($layout = "", $number_of_columns)) . '" style="text-align:' . esc_attr($align) . ';">';
 
 			if ($label) {
-				$first_item .= '<label for="' . esc_attr($taxonomy) . '" class="postify-label">' . esc_html($label) . '</label>';
+				$first_item .= '<label for="' . esc_attr($select_id) . '" class="postify-label">' . esc_html($label) . '</label>';
 			}
-			$first_item .= '<div class="postify_select_area"> <i class="' . esc_attr($ajax_filter_icon) . '"></i><select id="' . esc_attr($taxonomy) . '">' . $all_button;
+			$first_item .= '<div class="postify_select_area"> <i class="' . esc_attr($ajax_filter_icon) . '" aria-hidden="true"></i><select id="' . esc_attr($select_id) . '"' . ($label ? '' : ' aria-label="' . esc_attr($group_label) . '"') . '>' . $all_button;
 			$push_item  = '<option data-taxonomy="' . esc_attr($taxonomy) . '" ' . esc_attr($selected) . ' ' . esc_attr($is_selected) . ' value="' . esc_attr($term) . '">' . esc_html($name) . $event_count_markup . '</option>';
 		}
 		$filter_output = array(
@@ -175,10 +189,9 @@ class PostifyLiveFilter
 	 */
 	public static function postify_live_filter_reset()
 	{
-		if (! check_ajax_referer('postify_nonce', 'nonce', false)) {
-			PostifyFunctions::postify_ajax_denied();
-		}
-		$postify_gl_id           = isset($_POST['id']) ? absint($_POST['id']) : '';
+		PostifyFunctions::postify_verify_public_ajax();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Checked above: read-only, and a failed check answers as a logged-out visitor.
+		$postify_gl_id           = PostifyFunctions::postify_request_view_id();
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$postify_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$last_filter         = isset($_POST['last_filter']) ? sanitize_text_field(wp_unslash($_POST['last_filter'])) : '';
@@ -188,12 +201,13 @@ class PostifyLiveFilter
 		$query_args['fields']         = 'ids';
 		$event_limit                   = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
 		$query_args['posts_per_page'] = $event_limit;
-		$query_event_ids               = PostifyFunctions::postify_get_ids($query_args);
+		$query_event_ids               = PostifyFunctions::postify_limited_ids($query_args, $options);
 
 		$query_args = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $postify_gl_id);
 
 		self::postify_live_filter_options($options, $query_args, $postify_gl_id, $selected_term_list, $last_filter);
 		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -233,32 +247,20 @@ class PostifyLiveFilter
 					$add_filter = isset($filter_options_group[$index]['add_filter_option_event']) ? $filter_options_group[$index]['add_filter_option_event'] : '';
 					if ($add_filter) {
 						$filter_option = isset($item['filter_option']) ? $item['filter_option'] : '';
-						$terms = self::postify_filter_terms($item, $filter_option);
-						if ('category' === $filter_option || 'event_tag' === $filter_option) {
+						$terms = self::postify_filter_terms($item, $filter_option, (string) PostifyFunctions::postify_layout_post_type($options), $options);
+						if (PostifyFunctions::postify_is_taxonomy_filter($filter_option)) {
 							$filter_option = PostifyFunctions::postify_filter_taxonomy($filter_option);
-						} elseif (!in_array($filter_option, array('event_timeframe', 'event_month', 'event_year'), true)) {
+						} elseif (!in_array($filter_option, array('event_timeframe', 'event_month', 'event_year', 'postify_author', 'postify_sort'), true)) {
 							// Filters Postify does not offer (venue, organizer and the like
 							// from a view imported from Eventful) are skipped.
 							$index++;
 							continue;
 						}
 
-						$all_post_ids = PostifyFunctions::postify_get_ids($query_args);
-						$event_limit = count($all_post_ids);
-						// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
-						$url_last_filter = isset($_GET['slf']) ? sanitize_text_field(wp_unslash($_GET['slf'])) : '';
-
-						if (! empty($selected_term_list) && is_array($selected_term_list)) {
-							if ($last_filter == $filter_option && 'AND' === $relation) {
-								$new_query = $query_args;
-								$all_post_ids = PostifyFunctions::postify_get_ids(self::postify_without_filter($new_query, $filter_option));
-								$event_limit  = count($all_post_ids);
-							}
-						} elseif ($url_last_filter == $filter_option && 'AND' === $relation) {
-							$new_query = $query_args;
-							$all_post_ids = PostifyFunctions::postify_get_ids(self::postify_without_filter($new_query, $filter_option));
-							$event_limit  = count($all_post_ids);
-						}
+						// A choice's count: its posts within the other groups'
+						// selections. With Match "AND" the group's own ticks narrow
+						// it too, since ticking this one adds to them.
+						$count_without_own = !(isset($item['filter_option_operator']) && 'AND' === $item['filter_option_operator']);
 
 						$filter_options = isset($item['ajax_filter_options']) ? $item['ajax_filter_options'] : '';
 						$all_text = !empty($filter_options['ajax_rename_all_text']) ? $filter_options['ajax_rename_all_text'] : '';
@@ -269,9 +271,14 @@ class PostifyLiveFilter
 						$hide_empty = isset($filter_options['ajax_hide_empty']) ? $filter_options['ajax_hide_empty'] : '';
 						$show_count = isset($filter_options['ajax_show_count']) ? $filter_options['ajax_show_count'] : '';
 						$align = isset($filter_options['postify_live_filter_align']) ? $filter_options['postify_live_filter_align'] : 'center';
+						// A sort order is not a subset of posts: nothing to count, nothing empty.
+						if ('postify_sort' === $filter_option) {
+							$show_count = false;
+							$hide_empty = false;
+						}
 
 						if (!empty($terms) && !empty($filter_option)) {
-							$filter_item = self::postify_filter_style($filter_option_columns, $item, $btn_style, $ajax_filter_icon, $filter_option, $label, $all_text, $align);
+							$filter_item = self::postify_filter_style($filter_option_columns, $item, $btn_style, $ajax_filter_icon, $filter_option, $label, $all_text, $align, false, null, null, null, $id);
 							$newterm_array[$index] = array($filter_item['first_item']);
 
 							foreach ($terms as $term) {
@@ -299,17 +306,20 @@ class PostifyLiveFilter
 								// keystroke from fanning out into a query per term.
 								$term_post_count = 0;
 								if ($show_count || $hide_empty) {
+									// One COUNT per term. This used to fetch the term's
+									// IDs and the selection's IDs and intersect them in
+									// PHP; adding the term to the selection's own query
+									// gives the same number.
 									$count_query = PostifyFunctions::modify_query_params(
-										self::postify_without_filter($query_args, $filter_option),
+										$count_without_own ? self::postify_without_filter($query_args, $filter_option, $options) : $query_args,
 										'',
 										array(array('taxonomy' => $filter_option, 'term_id' => (string) $term)),
 										'',
-										isset($query_args['post__in']) ? $query_args['post__in'] : array(),
+										isset($query_args['post__in']) ? $query_args['post__in'] : null,
 										$options,
 										$id
 									);
-									$count_posts     = PostifyFunctions::postify_get_ids($count_query);
-									$term_post_count = count(array_intersect($count_posts, $all_post_ids));
+									$term_post_count = PostifyFunctions::postify_count_events($count_query);
 								}
 
 								if (!$hide_empty || ($hide_empty && $term_post_count > 0)) {
@@ -317,10 +327,6 @@ class PostifyLiveFilter
 									array_push($newterm_array[$index], $push_item);
 								}
 							}
-							if (!$all_text) {
-								$newterm_array[$index][1] = preg_replace('/ type=/i', ' selected checked type=', $newterm_array[$index][1]);
-							}
-
 							$tax_html = implode('', $newterm_array[$index]);
 
 							$output .= force_balance_tags($tax_html);
@@ -338,28 +344,55 @@ class PostifyLiveFilter
 	 * value there is when none were chosen.
 	 *
 	 * @param array  $item          The filter row.
-	 * @param string $filter_option category | event_tag | event_timeframe | event_month | event_year.
+	 * @param string $filter_option category | event_tag | a custom taxonomy | event_timeframe | event_month | event_year.
+	 * @param string $post_type     The layout's post type, for the years it has posts in.
 	 * @return array
 	 */
-	private static function postify_filter_terms($item, $filter_option)
+	private static function postify_filter_terms($item, $filter_option, $post_type = 'post', $options = array())
 	{
-		switch ($filter_option) {
-			case 'category':
-			case 'event_tag':
-				$key      = 'category' === $filter_option ? 'postify_select_categories' : 'postify_select_tags';
-				$selected = !empty($item[$key]) ? (array) $item[$key] : array();
-				if ($selected) {
-					return $selected;
+		if ('postify_author' === $filter_option) {
+			if (!empty($item['postify_select_authors'])) {
+				return array_values(array_filter(array_map('intval', (array) $item['postify_select_authors'])));
+			}
+			$args = array(
+				'has_published_posts' => array($post_type ? $post_type : 'post'),
+				'fields'              => 'ID',
+				'orderby'             => 'display_name',
+			);
+			// Only the authors the layout itself lists.
+			if (!empty($options['postify_authors'])) {
+				$key        = isset($options['postify_authors_mode']) && 'exclude' === $options['postify_authors_mode'] ? 'exclude' : 'include';
+				$args[$key] = array_map('intval', (array) $options['postify_authors']);
+			}
+			return array_map('intval', get_users($args));
+		}
+		if ('postify_sort' === $filter_option) {
+			$choices = PostifyPostTypeSupport::sort_choices();
+			$wanted  = !empty($item['postify_sort_choices']) ? (array) $item['postify_sort_choices'] : array('newest', 'oldest', 'title_asc', 'title_desc');
+			$out     = array();
+			foreach ($wanted as $key) {
+				if (isset($choices[$key]) && (empty($choices[$key]['types']) || in_array($post_type, $choices[$key]['types'], true))) {
+					$out[] = $key;
 				}
-				$all = get_terms(array('taxonomy' => PostifyFunctions::postify_filter_taxonomy($filter_option), 'fields' => 'ids', 'hide_empty' => false));
-				return is_wp_error($all) ? array() : $all;
+			}
+			return $out;
+		}
+		if (PostifyFunctions::postify_is_taxonomy_filter($filter_option)) {
+			$selected = PostifyFunctions::postify_filter_selected_terms($item, $filter_option);
+			if ($selected) {
+				return $selected;
+			}
+			$all = get_terms(array('taxonomy' => PostifyFunctions::postify_filter_taxonomy($filter_option), 'fields' => 'ids', 'hide_empty' => false));
+			return is_wp_error($all) ? array() : $all;
+		}
+		switch ($filter_option) {
 			case 'event_timeframe':
 				return !empty($item['select_start_end_date_type']) ? (array) $item['select_start_end_date_type'] : array('yesterday', 'today_only', 'this_week', 'this_month', 'this_year', 'week_ago', 'month_ago', 'year_ago');
 			case 'event_month':
 				return !empty($item['select_event_month']) ? (array) $item['select_event_month'] : array('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december');
 			case 'event_year':
 				// A manual selection narrows the years; empty means every year with posts.
-				return !empty($item['select_event_year']) ? (array) $item['select_event_year'] : PostifyFunctions::postify_get_post_years();
+				return !empty($item['select_event_year']) ? (array) $item['select_event_year'] : PostifyFunctions::postify_get_post_years($post_type);
 		}
 		return array();
 	}
@@ -373,6 +406,14 @@ class PostifyLiveFilter
 	 */
 	private static function postify_term_name($filter_option, $term)
 	{
+		if ('postify_author' === $filter_option) {
+			$user = get_userdata((int) $term);
+			return $user ? $user->display_name : null;
+		}
+		if ('postify_sort' === $filter_option) {
+			$choices = PostifyPostTypeSupport::sort_choices();
+			return isset($choices[$term]) ? $choices[$term]['label'] : null;
+		}
 		if ('event_timeframe' === $filter_option) {
 			$labels = array(
 				'yesterday'  => __('Yesterday', 'postify'),
@@ -407,18 +448,23 @@ class PostifyLiveFilter
 	 * @param string $filter_option Taxonomy or a date filter key.
 	 * @return array
 	 */
-	private static function postify_without_filter($query_args, $filter_option)
+	private static function postify_without_filter($query_args, $filter_option, $options = array())
 	{
-		if (in_array($filter_option, array('event_timeframe', 'event_month', 'event_year'), true)) {
+		if (in_array($filter_option, array('event_timeframe', 'event_month', 'event_year', 'postify_sort'), true)) {
 			return $query_args;
 		}
-		if (!empty($query_args['tax_query']) && is_array($query_args['tax_query'])) {
-			foreach ($query_args['tax_query'] as $key => $value) {
-				if (is_array($value) && isset($value['taxonomy']) && $value['taxonomy'] === $filter_option) {
-					unset($query_args['tax_query'][$key]);
-				}
+		if ('postify_author' === $filter_option) {
+			// Back to the authors the layout itself allows.
+			unset($query_args['author__in']);
+			$authors = !empty($options['postify_authors']) ? array_map('intval', (array) $options['postify_authors']) : array();
+			if ($authors && !(isset($options['postify_authors_mode']) && 'exclude' === $options['postify_authors_mode'])) {
+				$query_args['author__in'] = $authors;
 			}
+			return $query_args;
 		}
+		// Only the visitor's own clause (named in modify_query_params()); the
+		// layout's narrowing on the same taxonomy stays.
+		unset($query_args['tax_query']['visitor_' . $filter_option]);
 		return $query_args;
 	}
 
@@ -431,7 +477,7 @@ class PostifyLiveFilter
 			PostifyFunctions::postify_ajax_denied();
 		}
 		PostifyFunctions::postify_verify_admin_capability();
-		$postify_gl_id           = isset($_POST['id']) ? absint($_POST['id']) : '';
+		$postify_gl_id           = PostifyFunctions::postify_request_view_id();
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$postify_lang   = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$last_filter         = isset($_POST['last_filter']) ? sanitize_text_field(wp_unslash($_POST['last_filter'])) : '';
@@ -453,7 +499,7 @@ class PostifyLiveFilter
 		$query_args['fields']         = 'ids';
 		$event_limit                   = isset($options['postify_event_limit']) && !empty($options['postify_event_limit']) ? $options['postify_event_limit'] : 10000;
 		$query_args['posts_per_page'] = $event_limit;
-		$query_event_ids               = PostifyFunctions::postify_get_ids($query_args);
+		$query_event_ids               = PostifyFunctions::postify_limited_ids($query_args, $options);
 
 		$query_args = PostifyFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $postify_lang, $query_event_ids, $options, $postify_gl_id);
 		self::postify_live_filter_options($options, $query_args, $postify_gl_id, $selected_term_list, $last_filter);
@@ -500,21 +546,20 @@ class PostifyLiveFilter
 			$add_filter_post       = isset($postify_filter_by_keyword['add_search_filter_post']) ? $postify_filter_by_keyword['add_search_filter_post'] : '';
 			if ($add_filter_post) {
 				$ajax_filter_options   = isset($postify_filter_by_keyword['ajax_filter_options']) ? $postify_filter_by_keyword['ajax_filter_options'] : '';
-				$placeholder                 = isset($ajax_filter_options['ajax_filter_placeholder']) && !empty($ajax_filter_options['ajax_filter_placeholder']) ? $ajax_filter_options['ajax_filter_placeholder'] : 'Search...';
+				$placeholder                 = isset($ajax_filter_options['ajax_filter_placeholder']) && !empty($ajax_filter_options['ajax_filter_placeholder']) ? $ajax_filter_options['ajax_filter_placeholder'] : __('Search...', 'postify');
 				$label = isset($ajax_filter_options['ajax_search_filter_label']) && !empty($ajax_filter_options['ajax_search_filter_label']) ? $ajax_filter_options['ajax_search_filter_label'] : '';
-				$postify_live_filter_align = isset($ajax_filter_options['postify_live_filter_align']) ? $ajax_filter_options['postify_live_filter_align'] : 'center';
-				echo '<div style="text-align:' . esc_attr($postify_live_filter_align) . ';">';
+				echo '<div class="postify-search">';
+				$search_id = 'postify-search-' . sanitize_html_class((string) $sid);
 				if ($label) {
-					echo '<label for="search_event">' . esc_html($label) . '</label>';
+					echo '<label for="' . esc_attr($search_id) . '">' . esc_html($label) . '</label>';
 				}
 
-				echo '<div class="postify-ajax-search postify__bar">
-				<div class="search_input_area"><i class="icofont-search-1"></i><input id="search_event" type="text" value="' . esc_attr($final_keyword) . '" class="postify-search-field" placeholder="' . esc_attr($placeholder) . '"></div>';
+				echo '<div class="postify-ajax-search postify__bar" role="search">
+				<div class="search_input_area"><i class="icofont-search-1" aria-hidden="true"></i><input id="' . esc_attr($search_id) . '" type="text" value="' . esc_attr($final_keyword) . '" class="postify-search-field" placeholder="' . esc_attr($placeholder) . '"' . ($label ? '' : ' aria-label="' . esc_attr($placeholder) . '"') . '></div>';
 
-				$keyword = isset($filter_by[0]) ? $filter_by[0] : '';
-				$filter_option = isset($filter_by[1]) ? $filter_by[1] : '';
-				if ($keyword && $filter_option && $show_hide_filter_button && $add_filter_post) {
-					echo '<button data-show_button="' . esc_attr($show_button_text) . '" data-hide_button="' . esc_attr($hide_button_text) . '" style="--background_color: ' . esc_attr($background_color) . ';--hover_background_color: ' . esc_attr($hover_background_color) . ';--text_color: ' . esc_attr($text_color) . ';--hover_text_color: ' . esc_attr($hover_text_color) . '" class="show_hide_filter">' . esc_html($show_button_text) . '</button>';
+				// Membership, not position: see filter-bar.php.
+				if (in_array('filter_option', $filter_by, true) && $show_hide_filter_button && $add_filter_post) {
+					echo '<button data-show_button="' . esc_attr($show_button_text) . '" data-hide_button="' . esc_attr($hide_button_text) . '" style="--background_color: ' . esc_attr($background_color) . ';--hover_background_color: ' . esc_attr($hover_background_color) . ';--text_color: ' . esc_attr($text_color) . ';--hover_text_color: ' . esc_attr($hover_text_color) . '" class="show_hide_filter" aria-expanded="false">' . esc_html($show_button_text) . '</button>';
 				}
 				echo '</div></div>';
 			}

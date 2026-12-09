@@ -37,6 +37,12 @@ class PostifyColorScheme
 				'icon'   => 'icofont-ui-theme',
 				'fields' => array(
 					array(
+						'type'    => 'notice',
+						'style'   => 'info',
+						'content' => esc_html__('Site-wide default colors. Every layout uses them for any color it leaves empty (shown as "Default" in the layout editor); a color set in a layout overrides them for that layout only.', 'postify'),
+						'class'   => 'postify-info-box',
+					),
+					array(
 						'type'    => 'subheading',
 						'content' => esc_html__('Filter Bar', 'postify'),
 					),
@@ -88,7 +94,7 @@ class PostifyColorScheme
 						'id'         => 'read_more_button_color',
 						'type'       => 'color_group',
 						'title'      => esc_html__('Read More Button Colors', 'postify'),
-						'title_help' => '<div class="postify-info-desc">' . esc_html__('Control text, background, and border colors for the Read More button in normal and hover states for Read more button.', 'postify') . '</div>',
+						'title_help' => '<div class="postify-info-desc">' . esc_html__('Control text, background, and border colors for the Read More button in normal and hover states.', 'postify') . '</div>',
 						'options' => array(
 							'color'   => esc_html__('Color', 'postify'),
 							'hover_color'   => esc_html__('Hover Color', 'postify'),

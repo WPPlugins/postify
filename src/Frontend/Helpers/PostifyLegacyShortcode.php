@@ -23,16 +23,14 @@
  * - Carousel speeds were 2000ms (theme 1) or 1000ms (themes 2 and 3), with a
  *   30px gap, looping, and autoplay pausing on hover.
  *
- * Each shortcode is given a virtual view ID that no real post can have, and
- * the view's options are answered for that ID through `get_post_metadata`, so
- * the templates — which read options by view ID — work unchanged.
+ * Each shortcode is given a virtual view ID that no real post can have (see
+ * PostifyVirtualViews), so the templates — which read options by view ID —
+ * work unchanged.
  *
  * @package Postify
  */
 
 namespace ThemeAtelier\Postify\Frontend\Helpers;
-
-use ThemeAtelier\Postify\Admin\Rest\AbstractRestController;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -72,18 +70,11 @@ class PostifyLegacyShortcode
 	);
 
 	/**
-	 * Virtual views registered in this request: ID => array( layouts, options ).
+	 * How many 1.x shortcodes rendered in this request; numbers their views.
 	 *
-	 * @var array<int,array>
+	 * @var int
 	 */
-	private static $views = array();
-
-	/**
-	 * Whether the meta filter is hooked.
-	 *
-	 * @var bool
-	 */
-	private static $hooked = false;
+	private static $count = 0;
 
 	/**
 	 * Whether a shortcode's attributes are the 1.x form (no saved view ID).
@@ -108,16 +99,8 @@ class PostifyLegacyShortcode
 
 		list($layouts, $options) = self::translate($atts);
 
-		$view_id                = self::VIRTUAL_ID_BASE + count(self::$views) + 1;
-		self::$views[$view_id]  = array(
-			'ta_postify_layouts'      => $layouts,
-			'ta_postify_view_options' => $options,
-		);
-
-		if (!self::$hooked) {
-			add_filter('get_post_metadata', array(__CLASS__, 'virtual_meta'), 10, 4);
-			self::$hooked = true;
-		}
+		$view_id = self::VIRTUAL_ID_BASE + (++self::$count);
+		PostifyVirtualViews::register($view_id, $layouts, $options);
 
 		// 1.1.1 drew a placeholder for posts with no featured image. Saved views
 		// leave it off (see postify_sized_thumb()), so it is on only while a
@@ -130,39 +113,6 @@ class PostifyLegacyShortcode
 			remove_filter('postify_show_no_thumb_placeholder', '__return_true');
 		}
 		return ob_get_clean();
-	}
-
-	/**
-	 * Answer post meta reads for a virtual view.
-	 *
-	 * @param mixed  $value     Short-circuit value; null to carry on.
-	 * @param int    $object_id Post ID.
-	 * @param string $meta_key  Meta key.
-	 * @param bool   $single    Whether a single value is wanted.
-	 * @return mixed
-	 */
-	public static function virtual_meta($value, $object_id, $meta_key, $single)
-	{
-		if (!isset(self::$views[$object_id])) {
-			return $value;
-		}
-
-		$meta = self::$views[$object_id];
-
-		if ('' === $meta_key) {
-			$all = array();
-			foreach ($meta as $key => $stored) {
-				$all[$key] = array($stored);
-			}
-			return $all;
-		}
-
-		if (!isset($meta[$meta_key])) {
-			return $single ? '' : array();
-		}
-
-		// get_metadata() unwraps index 0 when a single value is asked for.
-		return array($meta[$meta_key]);
 	}
 
 	/**
@@ -190,36 +140,6 @@ class PostifyLegacyShortcode
 	}
 
 	/**
-	 * The defaults of a new 2.x view, as the editor would save them.
-	 *
-	 * @return array{0:array,1:array} [layouts, options]
-	 */
-	private static function view_defaults()
-	{
-		static $defaults = null;
-
-		if (null === $defaults) {
-			$schema = new class extends AbstractRestController {
-				public function __construct()
-				{
-					// Read the schema only; no routes.
-				}
-
-				public function register_routes(): void
-				{
-				}
-			};
-
-			$defaults = array(
-				$schema->collect_defaults($schema->get_registered_sections('ta_postify_layouts')),
-				$schema->collect_defaults($schema->get_registered_sections('ta_postify_view_options')),
-			);
-		}
-
-		return $defaults;
-	}
-
-	/**
 	 * Translate 1.1.1 attributes (defaults already applied) into view settings.
 	 *
 	 * @param array $atts Attributes.
@@ -227,7 +147,7 @@ class PostifyLegacyShortcode
 	 */
 	public static function translate(array $atts)
 	{
-		list($layouts, $options) = self::view_defaults();
+		list($layouts, $options) = PostifyVirtualViews::defaults();
 
 		$theme       = in_array((string) $atts['theme'], array('1', '2', '3'), true) ? (int) $atts['theme'] : 1;
 		$is_carousel = 'carousel' === $atts['layout'];

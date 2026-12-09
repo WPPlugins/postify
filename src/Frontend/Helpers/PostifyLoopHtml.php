@@ -172,6 +172,8 @@ class PostifyLoopHtml
 						break;
 					case 'postify_event_title':
 						self::postify_event_title($sorter, $layout_preset, $options, $event);
+						// Price, rating and cart for products; date and venue for events.
+						echo wp_kses(PostifyPostTypeSupport::card_details($event, $options), PostifyPostTypeSupport::allowed_html());
 						break;
 					case 'postify_event_content':
 						self::postify_content_html($sorter, $options, $event);
@@ -218,6 +220,8 @@ class PostifyLoopHtml
 				switch ($style_key) {
 					case 'postify_event_title':
 						self::postify_event_title($sorter, $layout_preset, $options, $event);
+						// Price, rating and cart for products; date and venue for events.
+						echo wp_kses(PostifyPostTypeSupport::card_details($event, $options), PostifyPostTypeSupport::allowed_html());
 						break;
 					case 'postify_event_content':
 						self::postify_content_html($sorter, $options, $event);
@@ -414,8 +418,24 @@ class PostifyLoopHtml
 					} else {
 						$data_page = 'data-page="' . $p_num . '"';
 					}
-					$link  = preg_replace('/<span[^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
-					$link  = preg_replace('/<a [^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
+					// On an archive, a page number links to that page of the
+					// archive, so search engines can follow it; script still
+					// pages without a reload.
+					$href  = '#';
+					$attrs = '';
+					if (strpos($data_page, '"next"') !== false) {
+						$attrs = ' aria-label="' . esc_attr__('Next page', 'postify') . '"';
+					} elseif (strpos($data_page, '"prev"') !== false) {
+						$attrs = ' aria-label="' . esc_attr__('Previous page', 'postify') . '"';
+					} else {
+						$archive_link = PostifyArchives::page_link($views_id, $p_num);
+						$href         = $archive_link ? $archive_link : '#';
+						/* translators: %d: page number. */
+						$attrs = ' aria-label="' . esc_attr(sprintf(__('Page %d', 'postify'), $p_num)) . '"' . (strpos($class, 'active') !== false ? ' aria-current="page"' : '');
+					}
+					$open  = '<a href="' . esc_url($href) . '" class="' . $class . '" ' . $data_page . $attrs . '>';
+					$link  = preg_replace('/<span[^>]*>/', $open, $link);
+					$link  = preg_replace('/<a [^>]*>/', $open, $link);
 					$link  = str_replace('</span>', '</a>', $link);
 					$html .= $link;
 					$p_num++;
@@ -864,6 +884,8 @@ class PostifyLoopHtml
 		$emit_inner_padding = true;
 
 		$event_alignment         = isset($options['event_alignment']) ? $options['event_alignment'] : 'left';
+		// Left and right follow the reading direction, so RTL sites line text up on the right.
+		$event_alignment         = 'left' === $event_alignment ? 'start' : ('right' === $event_alignment ? 'end' : $event_alignment);
 		$content_template_style         = PostifyFunctions::postify_metabox_value('content_template_style', $options);
 		$postify_event_background         = isset($options['postify_event_background']) ? $options['postify_event_background'] : '';
 		$postify_event_background_color         = isset($postify_event_background['color']) ? $postify_event_background['color'] : '';

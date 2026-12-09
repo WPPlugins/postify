@@ -90,7 +90,7 @@ if ($show_pagination) {
 ?>
 	<span class="ta-postify-pagination-data" style="display:none;" data-loadmoretext="<?php echo esc_attr($load_more_button_text); ?>" data-endingtext="<?php echo esc_attr($load_more_ending_message); ?>"></span>
 
-	<nav class="postify__event_pagination postify-on-desktop <?php echo esc_attr($pagination_type); ?>">
+	<nav class="postify__event_pagination postify-on-desktop <?php echo esc_attr($pagination_type); ?>" aria-label="<?php esc_attr_e('Pagination', 'postify'); ?>">
 		<?php PostifyLoopHtml::postify_pagination_bar($events_found, $options, $layout, $postify_gl_id, $postify_paged); ?>
 	</nav>
 <?php

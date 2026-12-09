@@ -37,7 +37,7 @@ class PostifyDetailSettings
 						'id'       => 'postify_page_link_type',
 						'type'     => 'radio',
 						'title'    => esc_html__('Detail Page Link Type', 'postify'),
-						'subtitle' => esc_html__('Choose a link type for the (item) detail page.', 'postify'),
+						'subtitle' => esc_html__('What happens when a visitor clicks a post: open its page, open it in a popup, or follow a link stored in a custom field.', 'postify'),
 						'options'  => array(
 							'single_page' => esc_html__('Single Page', 'postify'),
 							'none'        => esc_html__('None (no link action)', 'postify'),
@@ -50,7 +50,7 @@ class PostifyDetailSettings
 						'id'         => 'postify_link_target',
 						'type'       => 'radio',
 						'title'      => esc_html__('Target', 'postify'),
-						'subtitle' => 	esc_html__('Set a target for the item link.', 'postify'),
+						'subtitle' => 	esc_html__('Open post links in the same tab or a new one.', 'postify'),
 						'options'    => array(
 							'_self'   => esc_html__('Current Tab', 'postify'),
 							'_blank'  => esc_html__('New Tab', 'postify'),
@@ -95,7 +95,7 @@ class PostifyDetailSettings
 						'id'         => 'popup_event_content_sorter',
 						'type'       => 'sortable',
 						'title'      => esc_html__('Popup Fields', 'postify'),
-						'subtitle' => esc_html__('Show or hide elements in the popup they are also sortable.', 'postify'),
+						'subtitle' => esc_html__('Choose what the popup shows. Drag to reorder.', 'postify'),
 						'class'      => 'post_content_sorter_sortable',
 						'default'    => array(
 							'popup_show_event_thumb'   => true,
@@ -193,7 +193,7 @@ class PostifyDetailSettings
 						'id'         => 'popup_close_button',
 						'type'       => 'switcher',
 						'title'      => esc_html__('Close Button', 'postify'),
-						'subtitle' =>  esc_html__('Enable/Disable popup close button.', 'postify'),
+						'subtitle' =>  esc_html__('Show an × button in the popup corner. Visitors can still close it with Esc or by clicking outside.', 'postify'),
 						'text_on'    => esc_html__('Enabled', 'postify'),
 						'text_off'   => esc_html__('Disabled', 'postify'),
 						'text_width' => 100,
@@ -216,7 +216,7 @@ class PostifyDetailSettings
 						'id'       => 'popup_nav_color',
 						'type'     => 'color_group',
 						'title'    => esc_html__('Navigation Color', 'postify'),
-						'subtitle' => esc_html__('Customize the navigation background & colors for multi-popups.', 'postify'),
+						'subtitle' => esc_html__('Colors of the previous and next arrows that move between posts in the popup.', 'postify'),
 						'sanitize' => 'spf_postify_sanitize_color_group_field',
 						'options'  => array(
 							'color'       => esc_html__('Color', 'postify'),

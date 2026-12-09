@@ -11,6 +11,8 @@
 
 namespace ThemeAtelier\Postify\Admin;
 
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 } // Exit if accessed directly
@@ -124,8 +126,17 @@ class Postify_Duplicator {
 	 * @return array
 	 */
 	public function postify_duplicate_shortcode_link( $actions, $event ) {
-		$capability = apply_filters( 'postify_ui_permission', 'manage_options' );
-		$show_ui    = current_user_can( $capability ) ? true : false;
+		/**
+		 * Filters the capability needed to see the Duplicate row action.
+		 *
+		 * Defaults to the Postify dashboard capability, so granting Postify to a
+		 * role through `postify_dashboard_capability` shows the link too.
+		 * It used to default to `manage_options` regardless of that filter.
+		 *
+		 * @param string $capability Capability name.
+		 */
+		$capability = apply_filters( 'postify_ui_permission', PostifyFunctions::postify_dashboard_capability() );
+		$show_ui    = current_user_can( $capability );
 		if ( $show_ui && 'postify_view' === $event->post_type ) {
 			$actions['duplicate'] = '<a href="' . wp_nonce_url( 'admin.php?action=postify_duplicate_shortcode&post=' . $event->ID, basename( __FILE__ ), 'postify_duplicate_nonce' ) . '" rel="permalink">' . __( 'Duplicate', 'postify' ) . '</a>';
 		}

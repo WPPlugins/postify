@@ -353,6 +353,10 @@ abstract class AbstractRestController
             'required', 'hint_only', 'ajax', 'autosave',
             // Upsell markers the configs already carry.
             'only_pro', 'pro_only', 'option_demo_url', 'link',
+            // Post-type conditions: the post types a field, or each of its
+            // options, applies to. Read by FieldRenderer against the layout's
+            // Post Type.
+            'option_post_types', 'post_types', 'hide_when_no_options',
         ];
     }
 
@@ -385,6 +389,38 @@ abstract class AbstractRestController
             // server-side at render time; React only ever sees plain data.
             if (isset($clean['options']) && \is_string($clean['options'])) {
                 $clean['options'] = $this->resolve_options($field);
+                $map              = $this->option_post_types_for((string) $field['options'], $clean['options']);
+                if ($map) {
+                    $clean['option_post_types'] = $map + (isset($clean['option_post_types']) && \is_array($clean['option_post_types']) ? $clean['option_post_types'] : []);
+                }
+            }
+
+            // "taxonomy:category": the post types that have that taxonomy.
+            if (isset($clean['post_types']) && \is_string($clean['post_types']) && 0 === \strpos($clean['post_types'], 'taxonomy:')) {
+                $clean['post_types'] = $this->post_types_with_taxonomy(\substr($clean['post_types'], 9));
+            }
+            // A field whose options all belong to other post types has
+            // nothing to offer: it applies to the types its options cover.
+            if (! empty($clean['hide_when_no_options']) && isset($clean['options']) && \is_array($clean['options'])) {
+                $map   = isset($clean['option_post_types']) && \is_array($clean['option_post_types']) ? $clean['option_post_types'] : [];
+                $types = [];
+                foreach (\array_keys($clean['options']) as $key) {
+                    $types = \array_merge($types, $map[(string) $key] ?? []);
+                }
+                $clean['post_types'] = \array_values(\array_unique($types));
+            }
+            // Written as one more dependency condition, which the editor
+            // already evaluates against the layout's Post Type.
+            if (isset($clean['post_types']) && \is_array($clean['post_types'])) {
+                $rule = ['postify_post_type', 'any', $clean['post_types'] ? \implode(',', $clean['post_types']) : '__none__'];
+                $dep  = $clean['dependency'] ?? null;
+                if (empty($dep)) {
+                    $clean['dependency'] = $rule;
+                } elseif (\is_array($dep[0] ?? null)) {
+                    $clean['dependency'][] = $rule;
+                } else {
+                    $clean['dependency'] = [\array_slice($dep, 0, 3), $rule];
+                }
             }
 
             // The template-style pickers show what each style looks like. The
@@ -513,6 +549,132 @@ abstract class AbstractRestController
                 break;
             }
 
+            // Post types, taxonomies and terms for custom post type layouts.
+            // Resolved per request because plugins register them on `init`.
+            case 'post_types': {
+                $out = PostifyFunctions::postify_post_types();
+                break;
+            }
+
+            case 'layout_posts': {
+                $types = PostifyFunctions::postify_post_types();
+                if (! $types) {
+                    break;
+                }
+                $args                   = (isset($field['query_args']) && \is_array($field['query_args'])) ? $field['query_args'] : [];
+                $args['post_type']      = \array_keys($types);
+                $args['posts_per_page'] = $args['posts_per_page'] ?? -1;
+                $args['post_status']    = 'publish';
+                $args['orderby']        = ['post_type' => 'ASC', 'date' => 'DESC'];
+                foreach (\get_posts($args) as $post) {
+                    $title = ('' !== $post->post_title)
+                        ? $post->post_title
+                        /* translators: %d: post ID of an untitled post. */
+                        : \sprintf(\__('(no title) #%d', 'postify'), $post->ID);
+                    // Posts keep their bare titles, as before; other types say what they are.
+                    $out[(string) $post->ID] = 'post' === $post->post_type
+                        ? $title
+                        /* translators: 1: item title, 2: post type name. */
+                        : \sprintf(\__('%1$s — %2$s', 'postify'), $title, $types[$post->post_type]);
+                }
+                break;
+            }
+
+            // Published layouts, for the Archive Pages settings. "0" keeps
+            // the theme's template; as the lowest number it also stays first
+            // once the editor orders the numeric keys.
+            case 'postify_views': {
+                $out['0'] = \__('Theme default', 'postify');
+                $views    = \get_posts([
+                    'post_type'      => 'postify_view',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => -1,
+                    'orderby'        => 'title',
+                    'order'          => 'ASC',
+                ]);
+                foreach ($views as $post) {
+                    $out[(string) $post->ID] = ('' !== $post->post_title)
+                        ? $post->post_title
+                        /* translators: %d: post ID of an untitled layout. */
+                        : \sprintf(\__('(no title) #%d', 'postify'), $post->ID);
+                }
+                break;
+            }
+
+            case 'filter_options': {
+                $out = [
+                    'category'        => \__('Categories', 'postify'),
+                    'event_tag'       => \__('Tags', 'postify'),
+                    'postify_author'  => \__('Author', 'postify'),
+                    'postify_sort'    => \__('Sort by', 'postify'),
+                    'event_timeframe' => \__('Publish date: timeframe', 'postify'),
+                    'event_month'     => \__('Publish date: month', 'postify'),
+                    'event_year'      => \__('Publish date: year', 'postify'),
+                ] + PostifyFunctions::postify_custom_filter_taxonomies();
+                break;
+            }
+
+            case 'related_taxonomies': {
+                $out = [
+                    'all'      => \__('Any shared term', 'postify'),
+                    'category' => \__('Categories', 'postify'),
+                    'post_tag' => \__('Tags', 'postify'),
+                ] + PostifyFunctions::postify_custom_filter_taxonomies();
+                break;
+            }
+
+            case 'authors': {
+                $types = \array_keys(PostifyFunctions::postify_post_types());
+                $users = \get_users([
+                    'has_published_posts' => $types ? $types : ['post'],
+                    'orderby'             => 'display_name',
+                    'fields'              => ['ID', 'display_name'],
+                ]);
+                foreach ($users as $user) {
+                    $out[(string) $user->ID] = $user->display_name;
+                }
+                break;
+            }
+
+            case 'sort_choices': {
+                foreach (\ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::sort_choices() as $key => $choice) {
+                    $out[$key] = $choice['label'];
+                }
+                break;
+            }
+
+            case 'meta_taxonomies': {
+                $out = [
+                    'category' => \__('Categories', 'postify'),
+                    'post_tag' => \__('Tags', 'postify'),
+                ] + PostifyFunctions::postify_custom_filter_taxonomies();
+                break;
+            }
+
+            case 'custom_terms': {
+                foreach (PostifyFunctions::postify_custom_filter_taxonomies() as $taxonomy => $label) {
+                    $name = \get_taxonomy($taxonomy)->labels->name;
+                    foreach ($this->term_choices($taxonomy) as $id => $term) {
+                        // term_choices() indents children; the "Taxonomy ›" prefix replaces that.
+                        $out[$id] = $name . ' › ' . \preg_replace('/^[\x{00A0}\x{221F}\s]+/u', '', $term);
+                    }
+                }
+                break;
+            }
+
+            case 'post_years': {
+                $years = [];
+                foreach (\array_keys(PostifyFunctions::postify_post_types()) as $type) {
+                    $years = \array_merge($years, PostifyFunctions::postify_get_post_years($type));
+                }
+                $years = \array_unique($years);
+                \rsort($years);
+                foreach ($years as $year) {
+                    $out[(string) $year] = (string) $year;
+                }
+                break;
+            }
+
             // Custom field keys defined on posts, for the custom-field display
             // rows. Read from the registered meta keys rather than a hard-coded
             // list so ACF/Pods/Toolset fields show up too.
@@ -522,6 +684,79 @@ abstract class AbstractRestController
             }
         }
 
+        return $out;
+    }
+
+    /**
+     * Which post types each option of a resolved token applies to, for the
+     * options that do not apply to every type. The editor hides the rest
+     * once a Post Type is chosen.
+     *
+     * @param string $token   The options token.
+     * @param array  $options The resolved options.
+     * @return array<string,string[]>
+     */
+    protected function option_post_types_for(string $token, array $options): array
+    {
+        $map = [];
+        switch ($token) {
+            case 'filter_options':
+            case 'related_taxonomies':
+            case 'meta_taxonomies':
+                foreach (\array_keys($options) as $key) {
+                    $taxonomy = 'event_tag' === $key ? 'post_tag' : (string) $key;
+                    if (\in_array($taxonomy, ['all', 'postify_author', 'postify_sort', 'event_timeframe', 'event_month', 'event_year'], true)) {
+                        continue;
+                    }
+                    $map[(string) $key] = $this->post_types_with_taxonomy($taxonomy);
+                }
+                break;
+
+            case 'custom_terms':
+                $by_taxonomy = [];
+                foreach (\array_keys(PostifyFunctions::postify_custom_filter_taxonomies()) as $taxonomy) {
+                    $by_taxonomy[$taxonomy] = $this->post_types_with_taxonomy($taxonomy);
+                }
+                if (! $by_taxonomy || ! $options) {
+                    break;
+                }
+                $terms = \get_terms([
+                    'taxonomy'   => \array_keys($by_taxonomy),
+                    'include'    => \array_map('intval', \array_keys($options)),
+                    'hide_empty' => false,
+                ]);
+                if (! \is_wp_error($terms)) {
+                    foreach ($terms as $term) {
+                        $map[(string) $term->term_id] = $by_taxonomy[$term->taxonomy] ?? [];
+                    }
+                }
+                break;
+
+            case 'sort_choices':
+                foreach (\ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::sort_choices() as $key => $choice) {
+                    if (! empty($choice['types'])) {
+                        $map[$key] = $choice['types'];
+                    }
+                }
+                break;
+        }
+        return $map;
+    }
+
+    /**
+     * The post types a layout can show that have a taxonomy.
+     *
+     * @param string $taxonomy Taxonomy slug.
+     * @return string[]
+     */
+    protected function post_types_with_taxonomy(string $taxonomy): array
+    {
+        $out = [];
+        foreach (\array_keys(PostifyFunctions::postify_post_types()) as $type) {
+            if (\is_object_in_taxonomy($type, $taxonomy)) {
+                $out[] = $type;
+            }
+        }
         return $out;
     }
 

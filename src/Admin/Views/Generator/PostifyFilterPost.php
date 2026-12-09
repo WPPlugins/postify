@@ -29,15 +29,6 @@ class PostifyFilterPost
 	 */
 	public static function section($prefix)
 	{
-		// Build the "Choose Year(s)" options from the years that actually have
-		// published posts (deduped, newest → oldest).
-		$postify_year_options = array();
-		if (class_exists('\ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions')) {
-			foreach (\ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions::postify_get_post_years() as $postify_year) {
-				$postify_year_options[$postify_year] = $postify_year;
-			}
-		}
-
 		SchemaRegistry::createSection(
 			$prefix,
 			array(
@@ -46,37 +37,103 @@ class PostifyFilterPost
 				'icon'   => 'icofont-filter',
 				'fields' => array(
 					array(
-						'id'    => 'event_filter',
-						'type'  => 'select',
-						'title' => esc_html__('Filter Posts', 'postify'),
-						'title_help' => esc_html__('Select how posts should be chosen: the latest posts, sticky (featured) posts, or posts you pick by hand.', 'postify'),
-						'subtitle' => esc_html__('Filter the posts you want to show.', 'postify'),
-						'options' => array(
-							'latest'   => esc_html__('Latest', 'postify'),
-							'feature'  => esc_html__('Featured (Sticky)', 'postify'),
-							'specific' => esc_html__('Specific', 'postify'),
+						// Two tabs: which posts the layout lists, and the controls
+						// visitors use on the page. The fields keep their own ids,
+						// so they still save flat into the view options.
+						'id'   => 'filter_posts_tabs',
+						'type' => 'section_tab',
+						'tabs' => array(
+							array(
+								'title'  => esc_html__('Posts', 'postify'),
+								'icon'   => 'icofont-papers',
+								'fields' => self::posts_fields(),
+							),
+							array(
+								'title'  => esc_html__('Visitor Filters', 'postify'),
+								'icon'   => 'icofont-filter',
+								'fields' => self::visitor_fields(),
+							),
 						),
+					),
+				),
+			)
+		); // Filter settings section end.
+	}
+
+	/**
+	 * The Posts tab: which posts the layout lists, and in what order.
+	 *
+	 * @return array
+	 */
+	private static function posts_fields()
+	{
+		return array(
+					array(
+						'type'    => 'subheading',
+						'content' => esc_html__('Source', 'postify'),
+					),
+					array(
+						'id'       => 'postify_post_type',
+						'type'     => 'select',
+						'title'    => esc_html__('Post Type', 'postify'),
+						'subtitle' => esc_html__('What this layout lists: posts, pages, products, events or any other public post type.', 'postify'),
+						'title_help' => '<div class="postify-info-content">' . esc_html__('Every public post type is listed, including ones added by other plugins. Options that only apply to one type (price for products, upcoming events for events) appear when you choose it.', 'postify') . '</div>',
+						// Resolved per request: plugins register their post types on `init`.
+						'options'  => 'post_types',
+						'default'  => 'post',
 						'attributes' => array(
 							'style' => 'width: 200px;',
 						),
+					),
+					array(
+						'id'    => 'event_filter',
+						'type'  => 'select',
+						'title' => esc_html__('Show', 'postify'),
+						'subtitle' => esc_html__('Start from the latest posts, the sticky ones, posts you pick by hand, or posts related to the one being viewed.', 'postify'),
+						'options' => array(
+							'latest'   => esc_html__('Latest', 'postify'),
+							'feature'  => esc_html__('Sticky posts only', 'postify'),
+							'specific' => esc_html__('Hand-picked posts', 'postify'),
+							'related'  => esc_html__('Related to the current post', 'postify'),
+						),
+						// Only posts can be made sticky.
+						'option_post_types' => array(
+							'feature' => array('post'),
+						),
+						'attributes' => array(
+							'style' => 'width: 240px;',
+						),
 						'placeholder' => esc_html__('Select a filter', 'postify'),
 						// "latest" is what the front end falls back to for anything that is
-						// not "feature" or "specific".
+						// not one of the others.
 						'default' => 'latest',
+					),
+					array(
+						'id'       => 'postify_related_by',
+						'type'     => 'select',
+						'title'    => esc_html__('Related By', 'postify'),
+						'subtitle' => esc_html__('Posts that share a term with the post being viewed. On pages that are not a single post, the latest posts show instead.', 'postify'),
+						'options'  => 'related_taxonomies',
+						'default'  => 'category',
+						'attributes' => array(
+							'style' => 'width: 240px;',
+						),
+						'dependency' => array('event_filter', '==', 'related'),
 					),
 					array(
 						'id'    => 'postify_include_only_posts',
 						'type'  => 'select',
-						'title' => esc_html__('Include Only', 'postify'),
-						'subtitle' => esc_html__('Manually choose specific posts to include in the listing. Only selected posts will be shown.', 'postify'),
-						'options'     => 'posts',
+						'title' => esc_html__('Posts to Show', 'postify'),
+						'subtitle' => esc_html__('Pick the posts this layout shows. Drag to change their order when Order By is set to "Menu Order".', 'postify'),
+						// Items of every post type a layout can show, the type named
+						// beside the ones that are not posts; only the chosen type's apply.
+						'options'     => 'layout_posts',
 						'ajax'        => false,
 						'sortable'    => true,
 						'chosen'      => true,
 						'multiple'    => true,
 						'empty_message'	=> esc_html__('No posts found.', 'postify'),
 						'query_args'  => array(
-							'post_type'      => 'post',
 							'posts_per_page' => -1,
 							'cache_results'  => false,
 							'no_found_rows'  => true,
@@ -87,82 +144,299 @@ class PostifyFilterPost
 						'id'    => 'postify_exclude_post_set',
 						'type'  => 'fieldset',
 						'title' => esc_html__('Exclude', 'postify'),
-						'subtitle' => esc_html__('Exclude selected posts from appearing in the listing.', 'postify'),
+						'subtitle' => esc_html__('Posts this layout never shows.', 'postify'),
 						'class'  => 'postify_exclude_post_set',
 						'fields' => array(
 							array(
 								'id'          => 'postify_exclude_posts',
 								'type'        => 'select',
-								'options'     => 'posts',
+								'options'     => 'layout_posts',
 								'chosen'      => true,
 								'class'       => 'postify_exclude_posts',
 								'multiple'    => true,
 								'ajax'        => false,
 								'placeholder' => esc_html__('Choose posts to exclude', 'postify'),
 								'query_args'  => array(
-									'post_type'      => 'post',
 									'posts_per_page' => -1,
 									'cache_results'  => false,
 									'no_found_rows'  => true,
 								),
-								'dependency' => array('postify_include_only_posts', '==', '', true),
 							),
 							array(
 								'id'      => 'postify_exclude_too',
 								'type'    => 'checkbox',
 								'options' => array(
-									'current'            => esc_html__('Current Post', 'postify'),
-									'password_protected' => esc_html__('Password Protected Posts', 'postify'),
+									'current'            => esc_html__('The post being viewed', 'postify'),
+									'password_protected' => esc_html__('Password protected posts', 'postify'),
 								),
 							),
 						),
-						'dependency' => array('event_filter', 'any', 'specific'),
+						'dependency' => array('event_filter', '!=', 'feature'),
+					),
+					array(
+						'type'    => 'subheading',
+						'content' => esc_html__('Narrow Down', 'postify'),
+					),
+					array(
+						'id'          => 'postify_query_categories',
+						'type'        => 'select',
+						'title'       => esc_html__('Categories', 'postify'),
+						'subtitle'    => esc_html__('Leave empty for every category.', 'postify'),
+						'options'     => 'categories',
+						'multiple'    => true,
+						'chosen'      => true,
+						'placeholder' => esc_html__('All categories', 'postify'),
+						'empty_message' => esc_html__('No categories found.', 'postify'),
+						'post_types'  => 'taxonomy:category',
+					),
+					array(
+						'id'          => 'postify_query_tags',
+						'type'        => 'select',
+						'title'       => esc_html__('Tags', 'postify'),
+						'subtitle'    => esc_html__('Leave empty for every tag.', 'postify'),
+						'options'     => 'tags',
+						'multiple'    => true,
+						'chosen'      => true,
+						'placeholder' => esc_html__('All tags', 'postify'),
+						'empty_message' => esc_html__('No tags found.', 'postify'),
+						'post_types'  => 'taxonomy:post_tag',
+					),
+					array(
+						'id'          => 'postify_query_terms',
+						'type'        => 'select',
+						'title'       => esc_html__('Terms', 'postify'),
+						'subtitle'    => esc_html__('Product categories, genres, event categories… whatever this post type is organised by. Leave empty for all.', 'postify'),
+						// "Genres › Fiction" for every custom taxonomy; only the
+						// chosen post type's are offered.
+						'options'     => 'custom_terms',
+						'multiple'    => true,
+						'chosen'      => true,
+						'placeholder' => esc_html__('All terms', 'postify'),
+						'hide_when_no_options' => true,
+					),
+					array(
+						'id'       => 'postify_query_tax_operator',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Terms Above', 'postify'),
+						'subtitle' => esc_html__('Show only posts in the terms you chose, or every post except those.', 'postify'),
+						'options'  => array(
+							'IN'     => esc_html__('Show only these', 'postify'),
+							'NOT IN' => esc_html__('Leave these out', 'postify'),
+						),
+						'default'    => 'IN',
+						'dependency' => array('postify_query_terms', '()', 'postify_has_query_terms'),
+					),
+					array(
+						'id'          => 'postify_authors',
+						'type'        => 'select',
+						'title'       => esc_html__('Authors', 'postify'),
+						'subtitle'    => esc_html__('Leave empty for every author.', 'postify'),
+						'options'     => 'authors',
+						'multiple'    => true,
+						'chosen'      => true,
+						'placeholder' => esc_html__('All authors', 'postify'),
+						'empty_message' => esc_html__('No authors found.', 'postify'),
+					),
+					array(
+						'id'       => 'postify_authors_mode',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Authors Above', 'postify'),
+						'options'  => array(
+							'include' => esc_html__('Show only theirs', 'postify'),
+							'exclude' => esc_html__('Leave theirs out', 'postify'), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- A choice's key, not a query argument.
+						),
+						'default'    => 'include',
+						'dependency' => array('postify_authors', 'not-empty', ''),
+					),
+					array(
+						'id'       => 'product_show',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Products', 'postify'),
+						'subtitle' => esc_html__('Products hidden from your shop catalog are never shown.', 'postify'),
+						'options'  => array(
+							'all'      => esc_html__('All', 'postify'),
+							'on_sale'  => esc_html__('On sale', 'postify'),
+							'featured' => esc_html__('Featured', 'postify'),
+						),
+						'default'    => 'all',
+						'dependency' => array('postify_post_type', '==', 'product'),
+					),
+					array(
+						'id'         => 'product_hide_out_of_stock',
+						'type'       => 'switcher',
+						'title'      => esc_html__('Hide Out of Stock', 'postify'),
+						'subtitle'   => esc_html__('Leave out products that cannot be bought right now.', 'postify'),
+						'default'    => false,
+						'dependency' => array('postify_post_type', '==', 'product'),
+					),
+					array(
+						'id'       => 'postify_event_period',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Events', 'postify'),
+						'subtitle' => esc_html__('Upcoming includes events happening now.', 'postify'),
+						'options'  => array(
+							'upcoming' => esc_html__('Upcoming', 'postify'),
+							'past'     => esc_html__('Past', 'postify'),
+							'all'      => esc_html__('All', 'postify'),
+						),
+						'default'    => 'upcoming',
+						'dependency' => array('postify_post_type', '==', 'tribe_events'),
 					),
 					array(
 						'id'       => 'postify_sticky_post',
 						'type'     => 'button_set',
 						'title'    => esc_html__('Sticky Posts', 'postify'),
-						'subtitle' => esc_html__('Choose how posts marked "Stick to the top of the blog" are shown.', 'postify'),
+						'subtitle' => esc_html__('Posts marked "Stick to the top of the blog": in their normal place, pinned first, or left out.', 'postify'),
 						'options'  => array(
 							'normal'   => esc_html__('Normal Order', 'postify'),
 							'top_list' => esc_html__('Pin to Top', 'postify'),
 							'hide'     => esc_html__('Hide', 'postify'),
 						),
 						'default'    => 'normal',
-						'dependency' => array('event_filter', '!=', 'feature'),
+						'dependency' => array(
+							array('event_filter', '!=', 'feature'),
+							array('postify_post_type', '==', 'post'),
+						),
 					),
 					array(
 						'id'         => 'hide_event_without_thumbnail',
 						'type'       => 'checkbox',
-						'title'      => esc_html__('Hide Posts Without Featured Images', 'postify'),
-						'subtitle' 	=> esc_html__('Hide posts that have no featured image.', 'postify'),
+						'title'      => esc_html__('Only Posts With an Image', 'postify'),
+						'subtitle' 	=> esc_html__('Skip posts without a featured image, so every card has a picture.', 'postify'),
+					),
+					array(
+						'id'         => 'postify_limit_by_date',
+						'type'       => 'switcher',
+						'title'      => esc_html__('Limit by Date', 'postify'),
+						'subtitle'   => esc_html__('Only posts published on a date, in a year, in a period, or in the last few days.', 'postify'),
+						'default'    => false,
+					),
+					array(
+						'id'         => 'postify_filter_by_event_start_end_date',
+						'type'       => 'accordion',
+						'class'      => 'padding-t-0 postify-opened-accordion',
+						'accordions' => array(
+							array(
+								'title'  => esc_html__('Date', 'postify'),
+								'icon'   => 'icofont-calendar',
+								
+								'fields' => array(
+									array(
+										'id'      => 'postify_select_start_end_date_type',
+										'type'    => 'radio',
+										'class'   => 'postify_column_2',
+										'options' => array(
+											'specific_date' => esc_html__('Specific Date', 'postify'),
+											'specific_year' => esc_html__('Specific Year', 'postify'),
+											'specific_period' => esc_html__('Specific Period ( From & To )', 'postify'),
+											'last_days'       => esc_html__('Last … Days', 'postify'),
+										),
+										'default' => 'last_days',
+									),
+									array(
+										'id'         => 'postify_select_start_end_last_days',
+										'type'       => 'spinner',
+										'title'      => esc_html__('Days', 'postify'),
+										'subtitle'   => esc_html__('Posts published in this many days, today included.', 'postify'),
+										'unit'       => esc_html__('days', 'postify'),
+										'min'        => 1,
+										'default'    => 30,
+										'dependency' => array('postify_select_start_end_date_type', '==', 'last_days'),
+									),
+									array(
+										'id'          => 'postify_select_start_end_date_from_to',
+										'type'        => 'date',
+										'title'       => esc_html__('Set Period', 'postify'),
+										'from_to'     => true,
+										'text_from'   => esc_html__('From:', 'postify'),
+										'text_to'     => esc_html__('To:', 'postify'),
+										'settings'    => array(
+											'dateFormat'  => 'yy-mm-dd',
+											'changeMonth' => true,
+											'changeYear'  => true,
+										),
+										'placeholder' => esc_html__('yy-mm-dd', 'postify'),
+										'dependency'  => array('postify_select_start_end_date_type', '==', 'specific_period'),
+									),
+									array(
+										'id'          => 'postify_select_start_end_specific_date',
+										'type'        => 'date',
+										'title'       => esc_html__('Select Date', 'postify'),
+										'settings'    => array(
+											'dateFormat'  => 'yy-mm-dd',
+											'changeMonth' => true,
+											'changeYear'  => true,
+										),
+										'placeholder' => esc_html__('yy-mm-dd', 'postify'),
+										'dependency'  => array('postify_select_start_end_date_type', '==', 'specific_date'),
+									),
+									
+									array(
+										'id'              => 'postify_select_start_end_specific_year',
+										'type'            => 'spacing',
+										'title'           => esc_html__('Set Year', 'postify'),
+										'sanitize'        => 'postify_sanitize_number_array_field',
+										'all'             => true,
+										'all_icon'        => false,
+										'all_placeholder' => gmdate('Y'),
+										'show_units'      => false,
+										'default'         => array(
+											'all' => '2025',
+										),
+										'min'             => '1990',
+										'dependency'      => array('postify_select_start_end_date_type', '==', 'specific_year'),
+									),
+								), // Fields.
+							),
+						), // Accordions.
+						'dependency' => array('postify_limit_by_date', '==', 'true'),
+					),
+					array(
+						'type'    => 'subheading',
+						'content' => esc_html__('Sort & Limit', 'postify'),
 					),
 					array(
 						'id'    => 'filter_order_by',
 						'type'  => 'select',
 						'title' => esc_html__('Order By', 'postify'),
-						'subtitle' => esc_html__('Set a order by option.', 'postify'),
+						'subtitle' => esc_html__('What the posts are sorted by.', 'postify'),
 						'options' => array(
-							'id'            => esc_html__('ID', 'postify'),
-							'title'         => esc_html__('Title', 'postify'),
-							'date'          => esc_html__('Published Date', 'postify'),
-							'modified'      => esc_html__('Modified Date', 'postify'),
-							'post_slug'     => esc_html__('Post Slug', 'postify'),
-							'comment_count' => esc_html__('Comment Count', 'postify'),
-							'menu_order'    => esc_html__('Menu Order', 'postify'),
-							'rand'          => esc_html__('Random', 'postify'),
+							'date'           => esc_html__('Published Date', 'postify'),
+							'modified'       => esc_html__('Modified Date', 'postify'),
+							'title'          => esc_html__('Title', 'postify'),
+							'comment_count'  => esc_html__('Comment Count', 'postify'),
+							'menu_order'     => esc_html__('Menu Order', 'postify'),
+							'rand'           => esc_html__('Random', 'postify'),
+							'id'             => esc_html__('ID', 'postify'),
+							'post_slug'      => esc_html__('Post Slug', 'postify'),
+							'price'          => esc_html__('Price', 'postify'),
+							'popularity'     => esc_html__('Sales (best selling)', 'postify'),
+							'rating'         => esc_html__('Average Rating', 'postify'),
+							'event_date'     => esc_html__('Event Date', 'postify'),
+							'meta_value'     => esc_html__('Custom Field (text)', 'postify'), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- A choice's key, not a query argument.
+							'meta_value_num' => esc_html__('Custom Field (number)', 'postify'),
 						),
+						// Shown only for the post type they belong to.
+						'option_post_types' => \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::orderby_post_types(),
 						'default' => 'date',
 						'dependency' => array('postify_layout_preset', '!=', 'timeline', true),
 					),
 					array(
+						'id'          => 'filter_order_meta_key',
+						'type'        => 'text',
+						'title'       => esc_html__('Custom Field Name', 'postify'),
+						'subtitle'    => esc_html__('The meta key to sort by, such as "price" or "_event_date". Posts without it are left out.', 'postify'),
+						'placeholder' => esc_html__('meta_key', 'postify'),
+						'dependency'  => array('filter_order_by', 'any', 'meta_value,meta_value_num'),
+					),
+					array(
 						'id'    => 'filter_order',
-						'type'  => 'select',
+						'type'  => 'button_set',
 						'title' => esc_html__('Order', 'postify'),
-						'subtitle' => esc_html__('Choose ascending or descending order for posts.', 'postify'),
+						'subtitle' => esc_html__('Descending puts the newest, highest or Z first.', 'postify'),
 						'options' => array(
-							'ASC'  => esc_html__('Ascending', 'postify'),
 							'DESC' => esc_html__('Descending', 'postify'),
+							'ASC'  => esc_html__('Ascending', 'postify'),
 						),
 						'default' => 'DESC',
 					),
@@ -170,53 +444,123 @@ class PostifyFilterPost
 						'id'    => 'postify_event_limit',
 						'type'  => 'spinner',
 						'title' => esc_html__('Limit', 'postify'),
-						'title_help' => '<div class="postify-info-content">' . esc_html__('Set the maximum number of posts to display. Leave empty to show all posts.', 'postify') . '</div>',
-						'subtitle' => esc_html__('Set the total number of posts to display.', 'postify'),
+						'title_help' => '<div class="postify-info-content">' . esc_html__('Set the maximum number of posts to display. Leave empty to show all posts — except Carousel, Slider and horizontal Timeline, which show up to 100 because they load every post into the page at once.', 'postify') . '</div>',
+						'subtitle' => esc_html__('The most posts this layout shows in total, across all pages. Leave empty for no limit (carousels, sliders and the horizontal timeline stop at 100).', 'postify'),
 						'sanitize' => 'postify_sanitize_number_field',
 						'default'  => 15,
 						'min'      => 1,
 					),
 					array(
-						'id'         => 'seo_schema',
-						'type'       => 'switcher',
-						'title'      => esc_html__('SEO Schema Markup', 'postify'),
-						'subtitle' 	=> esc_html__('Enable/Disable schema markup.', 'postify'),
-						'title_help' => '<div class="postify-info-label">' . esc_html__('Schema Markup', 'postify') . '</div><div class="postify-info-content">'.__('<b>Schema Markup</b> adds structured data (an ItemList of BlogPosting) to your post showcase, helping search engines understand and display it.','postify').'</div>',
-						'text_on'    => esc_html__('Enabled', 'postify'),
-						'text_off'   => esc_html__('Disabled', 'postify'),
-						'text_width' => 100,
-						'default'    => true,
+						'type'       => 'notice',
+						'style'      => 'info',
+						'content'    => esc_html__('With Limit empty, this layout shows up to 100 posts: it loads every post into the page at once, so a site-wide "all" would slow the page down. Set a Limit to choose another number.', 'postify'),
+						'class'      => 'postify-info-box',
+						'dependency' => array('postify_layout_preset', 'any', 'carousel_layout,slider', true),
+					),
+					array(
+						'id'       => 'postify_offset',
+						'type'     => 'spinner',
+						'title'    => esc_html__('Skip First', 'postify'),
+						'subtitle' => esc_html__('Leave out the first few posts, for example when another layout above already shows them.', 'postify'),
+						'unit'     => esc_html__('posts', 'postify'),
+						'sanitize' => 'postify_sanitize_number_field',
+						'min'      => 0,
+						'default'  => 0,
 					),
 					array(
 						'type'    => 'subheading',
-						'content' => esc_html__('Filtering', 'postify'),
+						'content' => esc_html__('Advanced', 'postify'),
 					),
+					array(
+						'id'       => 'postify_meta_filter',
+						'type'     => 'switcher',
+						'title'    => esc_html__('Custom Field Condition', 'postify'),
+						'subtitle' => esc_html__('Only posts whose custom field matches a value, such as "featured is yes" or "price below 50".', 'postify'),
+						'default'  => false,
+					),
+					array(
+						'id'          => 'postify_meta_key',
+						'type'        => 'text',
+						'title'       => esc_html__('Field Name', 'postify'),
+						'placeholder' => esc_html__('meta_key', 'postify'),
+						'dependency'  => array('postify_meta_filter', '==', 'true'),
+					),
+					array(
+						'id'      => 'postify_meta_compare',
+						'type'    => 'select',
+						'title'   => esc_html__('Condition', 'postify'),
+						'options' => array(
+							'='          => esc_html__('is', 'postify'),
+							'!='         => esc_html__('is not', 'postify'),
+							'>'          => esc_html__('is greater than', 'postify'),
+							'>='         => esc_html__('is at least', 'postify'),
+							'<'          => esc_html__('is less than', 'postify'),
+							'<='         => esc_html__('is at most', 'postify'),
+							'LIKE'       => esc_html__('contains', 'postify'),
+							'NOT LIKE'   => esc_html__('does not contain', 'postify'),
+							'EXISTS'     => esc_html__('has any value', 'postify'),
+							'NOT EXISTS' => esc_html__('is not set', 'postify'),
+						),
+						'default'    => '=',
+						'attributes' => array(
+							'style' => 'width: 200px;',
+						),
+						'dependency' => array('postify_meta_filter', '==', 'true'),
+					),
+					array(
+						'id'         => 'postify_meta_value',
+						'type'       => 'text',
+						'title'      => esc_html__('Value', 'postify'),
+						'dependency' => array(
+							array('postify_meta_filter', '==', 'true'),
+							array('postify_meta_compare', 'not-any', 'EXISTS,NOT EXISTS'),
+						),
+					),
+		);
+	}
+
+	/**
+	 * The Visitor Filters tab: the search box and filters shown on the page.
+	 *
+	 * @return array
+	 */
+	private static function visitor_fields()
+	{
+		return array(
 					array(
 						'id'       => 'postify_advanced_filter',
 						'type'     => 'checkbox',
 						'class'    => 'postify_column_2 postify_advanced_filter',
-						'title'    => esc_html__('Filter Type', 'postify'),
-						'title_help' => '<div class="postify-info-label">' . esc_html__('Filter Type', 'postify') . '</div> <div>'.__('Enable <b>Keyword Search</b> to let visitors filter posts by search terms with a search bar. Enable <b>Advanced Filtering</b> to add filters such as categories, tags, timeframe, month and year.', 'postify').'</div>',
-						'subtitle' => esc_html__('Turn on the ways visitors can narrow this listing. Each one you enable adds its own settings below. They work together — enabling two gives visitors both.', 'postify'),
+						'title'    => esc_html__('Show Visitors', 'postify'),
+						'subtitle' => esc_html__('Controls on the page that let visitors find what they want. Turn on either or both.', 'postify'),
 						// Each option describes what it does, so the control renders as
-						// rows rather than three bare tickboxes whose labels are the only
-						// clue. See the `checkbox` case in FieldRenderer: an option that
-						// carries `text`/`desc` gets the row treatment, a plain string
-						// stays an ordinary checkbox.
+						// rows rather than bare tickboxes. See the `checkbox` case in
+						// FieldRenderer. "Specific Date, Year or Period" used to be a
+						// third option here; it is a restriction on the listing, not
+						// something visitors use, and is now "Limit by Date" on the
+						// Posts tab (LayoutsRest::normalize_legacy_options moves it).
 						'options'  => array(
-							'keyword'         => array(
-								'text' => esc_html__('Keyword Search', 'postify'),
-								'desc' => esc_html__('A search box visitors type into, and a fixed keyword to narrow the listing before they do.', 'postify'),
+							'keyword'       => array(
+								'text' => esc_html__('Search box', 'postify'),
+								'desc' => esc_html__('Visitors type to search the listing.', 'postify'),
 							),
-							'filter_option'   => array(
-								'text' => esc_html__('Advanced Filtering', 'postify'),
-								'desc' => esc_html__('Filter controls built from your post data — categories, tags, timeframe, month or year.', 'postify'),
-							),
-							'event_start_end' => array(
-								'text' => esc_html__('Specific Date, Year or Period', 'postify'),
-								'desc' => esc_html__('Restrict the listing to one date, one year, or a period you choose.', 'postify'),
+							'filter_option' => array(
+								'text' => esc_html__('Filters', 'postify'),
+								'desc' => esc_html__('Buttons or dropdowns for categories, tags, author, date, sort order and more.', 'postify'),
 							),
 						),
+					),
+					array(
+						'id'       => 'filter_bar_layout',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Filter Bar Layout', 'postify'),
+						'subtitle' => esc_html__('Inline puts the search box and dropdowns on one row, with button groups beneath. Stacked gives every filter its own row.', 'postify'),
+						'options'  => array(
+							'inline'  => esc_html__('Inline', 'postify'),
+							'stacked' => esc_html__('Stacked', 'postify'),
+						),
+						'default'    => 'inline',
+						'dependency' => array('postify_advanced_filter', 'any', 'keyword,filter_option'),
 					),
 					array(
 						'id'         => 'postify_filter_by_keyword',
@@ -224,21 +568,20 @@ class PostifyFilterPost
 						'class'      => 'padding-t-0 postify-opened-accordion',
 						'accordions' => array(
 							array(
-								'title' => esc_html__('Keyword Search or Filter', 'postify'),
+								'title' => esc_html__('Search Box', 'postify'),
 								'icon'  => 'icofont-key',
 								'fields' => array(
 									array(
 										'id'         => 'postify_set_event_keyword',
 										'type'       => 'text',
-										'title'      => esc_html__('Type Keyword', 'postify'),
-										'desc'   => esc_html__('Enter a keyword to display posts that match this keyword.', 'postify'),
-										'title_help' => '<div class="postify-info-content">' . esc_html__('Enter a keyword to search post titles and content.', 'postify') . '</div>',
+										'title'      => esc_html__('Fixed Keyword', 'postify'),
+										'desc'   => esc_html__('Optional. Only posts matching this keyword are listed, before visitors search.', 'postify'),
 									),
 									array(
 										'id'         => 'add_search_filter_post',
 										'type'       => 'checkbox',
 										'title'      => esc_html__('Show Search Bar', 'postify'),
-										'desc' => esc_html__('Check this option to display a keyword search input for filtering posts.', 'postify'),
+										'desc' => esc_html__('Show the search box above the posts. Untick to keep only the fixed keyword.', 'postify'),
 										'default'    => true,
 									),
 									array(
@@ -299,7 +642,7 @@ class PostifyFilterPost
 						'class'      => 'padding-t-0 postify-opened-accordion',
 						'accordions' => array(
 							array(
-								'title'  => esc_html__('Advanced Filtering', 'postify'),
+								'title'  => esc_html__('Filters', 'postify'),
 								'icon'   => "icofont-filter",
 								'fields' => array(
 									// The Group Fields.
@@ -311,15 +654,11 @@ class PostifyFilterPost
 											array(
 												'id'      => 'filter_option',
 												'type'    => 'select',
-												'title'   => esc_html__('Select Option', 'postify'),
-												'desc' 	  => esc_html__('Select which post data you want to filter by.', 'postify'),
-												'options' => array(
-													'category'        => esc_html__('Categories', 'postify'),
-													'event_tag'       => esc_html__('Tags', 'postify'),
-													'event_timeframe' => esc_html__('Post Timeframe', 'postify'),
-													'event_month'     => esc_html__('Post Month', 'postify'),
-													'event_year'      => esc_html__('Post Year', 'postify'),
-												),
+												'title'   => esc_html__('Filter By', 'postify'),
+												'desc' 	  => esc_html__('What visitors filter the listing by. Only what the chosen post type has is offered.', 'postify'),
+												// Categories, Tags, the dates, then every custom
+												// taxonomy ("Genres (Books)"), resolved per request.
+												'options' => 'filter_options',
 												'attributes' => array(
 													'style' => 'width: 200px;',
 												),
@@ -327,8 +666,8 @@ class PostifyFilterPost
 											array(
 												'id'       => 'postify_select_categories',
 												'type'     => 'select',
-												'title'    => esc_html__('Choose Category(s)', 'postify'),
-												'desc' => esc_html__('Choose the category(s) to show posts from. Leave empty to display posts from all categories.', 'postify'),
+												'title'    => esc_html__('Only These Categories', 'postify'),
+												'desc' => esc_html__('Offer just these categories. Leave empty to offer them all.', 'postify'),
 												'empty_message' => esc_html__('No categories found.', 'postify'),
 												'placeholder'   => esc_html__('Select Category(s)', 'postify'),
 												'options'  => 'categories',
@@ -346,8 +685,8 @@ class PostifyFilterPost
 											array(
 												'id'       => 'postify_select_tags',
 												'type'     => 'select',
-												'title'    => esc_html__('Choose Tag(s)', 'postify'),
-												'desc' => esc_html__('Choose the tags to show posts from. Leave empty to include posts from all tags.', 'postify'),
+												'title'    => esc_html__('Only These Tags', 'postify'),
+												'desc' => esc_html__('Offer just these tags. Leave empty to offer them all.', 'postify'),
 												'empty_message' => esc_html__('No tags found.', 'postify'),
 												'placeholder'   => esc_html__('Select Tag(s)', 'postify'),
 												'options'  => 'tags',
@@ -361,6 +700,47 @@ class PostifyFilterPost
 												'sortable' => true,
 												'chosen'   => true,
 												'dependency'    => array('filter_option', '==', 'event_tag'),
+											),
+											array(
+												'id'       => 'postify_select_terms',
+												'type'     => 'select',
+												'title'    => esc_html__('Only These Terms', 'postify'),
+												'desc'     => esc_html__('Offer just these terms. Leave empty to offer them all. Only terms of the taxonomy chosen above apply.', 'postify'),
+												'empty_message' => esc_html__('No terms found.', 'postify'),
+												'placeholder'   => esc_html__('Select Term(s)', 'postify'),
+												// "Genres › Fiction" for every custom taxonomy.
+												'options'  => 'custom_terms',
+												'width'    => '300px',
+												'multiple' => true,
+												'sortable' => true,
+												'chosen'   => true,
+												'dependency'    => array('filter_option', 'not-any', 'category,event_tag,event_timeframe,event_month,event_year,postify_author,postify_sort'),
+											),
+											array(
+												'id'       => 'postify_select_authors',
+												'type'     => 'select',
+												'title'    => esc_html__('Only These Authors', 'postify'),
+												'desc'     => esc_html__('Offer just these authors. Leave empty to offer everyone who has published one.', 'postify'),
+												'empty_message' => esc_html__('No authors found.', 'postify'),
+												'placeholder'   => esc_html__('All authors', 'postify'),
+												'options'  => 'authors',
+												'width'    => '300px',
+												'multiple' => true,
+												'sortable' => true,
+												'chosen'   => true,
+												'dependency' => array('filter_option', '==', 'postify_author'),
+											),
+											array(
+												'id'       => 'postify_sort_choices',
+												'type'     => 'select',
+												'title'    => esc_html__('Sort Choices', 'postify'),
+												'desc'     => esc_html__('The orders visitors can pick from. Leave empty for newest, oldest and title.', 'postify'),
+												'placeholder' => esc_html__('Newest, oldest, title', 'postify'),
+												'options'  => 'sort_choices',
+												'multiple' => true,
+												'sortable' => true,
+												'chosen'   => true,
+												'dependency' => array('filter_option', '==', 'postify_sort'),
 											),
 											array(
 												'id'       => 'select_start_end_date_type',
@@ -415,7 +795,8 @@ class PostifyFilterPost
 												'subtitle' => esc_html__('Choose publish years to filter posts by. Leave empty to include posts from every year.', 'postify'),
 												'placeholder' => esc_html__('Select Year', 'postify'),
 												'empty_message' => esc_html__('No post years found.', 'postify'),
-												'options'  => $postify_year_options,
+												// Years with published items of any post type a layout can show.
+												'options'  => 'post_years',
 												'multiple' => true,
 												'sortable' => true,
 												'chosen'   => true,
@@ -433,27 +814,27 @@ class PostifyFilterPost
 													'NOT IN' => esc_html__('NOT IN', 'postify'),
 												),
 												'default' => 'IN',
-												'dependency' => array('filter_option', 'not-any', 'event_timeframe,event_month,event_year'),
+												'dependency' => array('filter_option', 'not-any', 'event_timeframe,event_month,event_year,postify_author,postify_sort'),
 											),
 											array(
 												'id'    => 'add_filter_option_event',
 												'type'  => 'checkbox',
-												'title' => esc_html__('Show Ajax Live Filter', 'postify'),
-												'desc' => esc_html__('Check this option to show this filter to visitors as an Ajax live filter.', 'postify'),
+												'title' => esc_html__('Show to Visitors', 'postify'),
+												'desc' => esc_html__('Untick to only narrow the listing to the choices above, without showing a filter.', 'postify'),
 												'dependency' => array('filter_option', '!=', ''),
 											),
 											array(
 												'id'     => 'ajax_filter_options',
 												'type'   => 'fieldset',
-												'title'  => esc_html__('Ajax Live Filter Options', 'postify'),
+												'title'  => esc_html__('Appearance', 'postify'),
 												'class'  => 'ajax_live_filter_fieldset',
 												'dependency' => array('add_filter_option_event', '==', 'true'),
 												'fields' => array(
 													array(
 														'id'       => 'ajax_filter_style',
 														'type'     => 'layout_preset',
-														'title'    => esc_html__('Filter Type', 'postify'),
-														'subtitle' => esc_html__('Select a type for live filter.', 'postify'),
+														'title'    => esc_html__('Style', 'postify'),
+														'subtitle' => esc_html__('Buttons suit a handful of choices; a dropdown suits a long list.', 'postify'),
 														'class'    => 'filter_type',
 														'options' => array(
 															'fl_btn'  => array(
@@ -511,22 +892,22 @@ class PostifyFilterPost
 													array(
 														'id'       => 'ajax_rename_all_text',
 														'type'     => 'text',
-														'title'    => esc_html__('Rename "All" Text', 'postify'),
-														'subtitle' => esc_html__('Rename the "All" text shown in the filter. Leave empty to hide.', 'postify'),
+														'title'    => esc_html__('"All" Option', 'postify'),
+														'subtitle' => esc_html__('The choice that clears this filter. Leave empty to hide it.', 'postify'),
 														'default'  => esc_html__('All', 'postify'),
 														'dependency' => array('ajax_filter_style', '!=', 'fl_checkbox'),
 													),
 													array(
 														'id'       => 'ajax_hide_empty',
 														'type'     => 'checkbox',
-														'title'    => esc_html__('Hide Empty Option(s)', 'postify'),
-														'subtitle' => esc_html__('Check to hide filter options with no posts.', 'postify'),
+														'title'    => esc_html__('Hide Empty Choices', 'postify'),
+														'subtitle' => esc_html__('Leave out choices with no posts, such as an unused "Uncategorized".', 'postify'),
 													),
 													array(
 														'id'       => 'ajax_show_count',
 														'type'     => 'checkbox',
 														'title'    => esc_html__('Show Post Count', 'postify'),
-														'subtitle' => esc_html__('Check to show the number of posts for each filter option.', 'postify'),
+														'subtitle' => esc_html__('Show how many posts each choice has. Not shown for Sort.', 'postify'),
 														'default'  => true,
 													),
 													array(
@@ -545,6 +926,9 @@ class PostifyFilterPost
 												),
 											),
 										),
+										// A new layout: categories as buttons, and the
+										// tags (of which a blog soon has dozens) in a
+										// dropdown, so the bar never becomes a wall of buttons.
 										'default'   => array(
 											array(
 												'filter_option' => 'category',
@@ -553,9 +937,11 @@ class PostifyFilterPost
 												'add_filter_option_event' => true,
 												'ajax_filter_options' => array(
 													'ajax_filter_style' => 'fl_btn',
-													'ajax_filter_icon' => 'icofont-ui-folder',
-													'ajax_rename_all_text' => esc_html__('All Category', 'postify'),
-													'ajax_show_count' => true,
+													'ajax_filter_icon' => '',
+													'ajax_rename_all_text' => esc_html__('All', 'postify'),
+													'ajax_hide_empty' => true,
+													'ajax_show_count' => false,
+													'postify_live_filter_align' => 'left',
 												)
 											),
 											array(
@@ -564,9 +950,10 @@ class PostifyFilterPost
 												'add_orderby_filter_post' => true,
 												'add_filter_option_event' => true,
 												'ajax_filter_options' => array(
-													'ajax_filter_style' => 'fl_btn',
+													'ajax_filter_style' => 'fl_dropdown',
 													'ajax_filter_icon' => 'icofont-tags',
-													'ajax_rename_all_text' => esc_html__('All Tags', 'postify'),
+													'ajax_rename_all_text' => esc_html__('All tags', 'postify'),
+													'ajax_hide_empty' => true,
 													'ajax_show_count' => true,
 												)
 											),
@@ -576,7 +963,7 @@ class PostifyFilterPost
 									array(
 										'id'       => 'filter_option_columns',
 										'type'     => 'column',
-										'title'    => esc_html__('Filter Option Column(s)', 'postify'),
+										'title'    => esc_html__('Filters Per Row', 'postify'),
 										'desc' => esc_html__('Set the number of column(s) in different devices for a responsive view.', 'postify'),
 										'title_help' => '<i class="icofont-imac"></i> <b>' . esc_html__('Large Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 1200px<br>' . '<i class="icofont-monitor"></i> <b>' . esc_html__('Desktop', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 992px<br>' . '<i class="icofont-laptop-alt"></i> <b>' . esc_html__('Tablet', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 768px<br>' .
 											'<i class="icofont-ipad"></i> <b>' . esc_html__('Mobile Landscape', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &gt; 576px<br>' . '<i class="icofont-android-tablet"></i> <b>' . esc_html__('Mobile', 'postify') . '</b> - ' . esc_html__('width', 'postify') . ' &lt;= 576px',
@@ -588,11 +975,12 @@ class PostifyFilterPost
 											'mobile'           => '1',
 										),
 										'min'      => '1',
+										'dependency' => array('filter_bar_layout', '==', 'stacked'),
 									),
 									array(
 										'id'              => 'margin_between_filter',
 										'type'            => 'spacing',
-										'title'           => esc_html__('Margin Between Columns', 'postify'),
+										'title'           => esc_html__('Space Between Filters', 'postify'),
 										'desc' => esc_html__('Adjust the spacing between each filter column. Use px values only.', 'postify'),
 										'all_placeholder' => esc_html__('Margin', 'postify'),
 										'all'             => true,
@@ -609,79 +997,10 @@ class PostifyFilterPost
 						'dependency' => array('postify_advanced_filter', 'any', 'filter_option'),
 					),
 					array(
-						'id'         => 'postify_filter_by_event_start_end_date',
-						'type'       => 'accordion',
-						'class'      => 'padding-t-0 postify-opened-accordion',
-						'accordions' => array(
-							array(
-								'title'  => esc_html__('Specific Date, Year or Period', 'postify'),
-								'icon'   => 'icofont-calendar',
-								
-								'fields' => array(
-									array(
-										'id'      => 'postify_select_start_end_date_type',
-										'type'    => 'radio',
-										'class'   => 'postify_column_2',
-										'options' => array(
-											'specific_date' => esc_html__('Specific Date', 'postify'),
-											'specific_year' => esc_html__('Specific Year', 'postify'),
-											'specific_period' => esc_html__('Specific Period ( From & To )', 'postify'),
-										),
-										'default' => 'this_year',
-									),
-									array(
-										'id'          => 'postify_select_start_end_date_from_to',
-										'type'        => 'date',
-										'title'       => esc_html__('Set Period', 'postify'),
-										'from_to'     => true,
-										'text_from'   => esc_html__('From:', 'postify'),
-										'text_to'     => esc_html__('To:', 'postify'),
-										'settings'    => array(
-											'dateFormat'  => 'yy-mm-dd',
-											'changeMonth' => true,
-											'changeYear'  => true,
-										),
-										'placeholder' => esc_html__('yy-mm-dd', 'postify'),
-										'dependency'  => array('postify_select_start_end_date_type', '==', 'specific_period'),
-									),
-									array(
-										'id'          => 'postify_select_start_end_specific_date',
-										'type'        => 'date',
-										'title'       => esc_html__('Select Date', 'postify'),
-										'settings'    => array(
-											'dateFormat'  => 'yy-mm-dd',
-											'changeMonth' => true,
-											'changeYear'  => true,
-										),
-										'placeholder' => esc_html__('yy-mm-dd', 'postify'),
-										'dependency'  => array('postify_select_start_end_date_type', '==', 'specific_date'),
-									),
-									
-									array(
-										'id'              => 'postify_select_start_end_specific_year',
-										'type'            => 'spacing',
-										'title'           => esc_html__('Set Year', 'postify'),
-										'sanitize'        => 'postify_sanitize_number_array_field',
-										'all'             => true,
-										'all_icon'        => false,
-										'all_placeholder' => gmdate('Y'),
-										'show_units'      => false,
-										'default'         => array(
-											'all' => '2025',
-										),
-										'min'             => '1990',
-										'dependency'      => array('postify_select_start_end_date_type', '==', 'specific_year'),
-									),
-								), // Fields.
-							),
-						), // Accordions.
-						'dependency' => array('postify_advanced_filter', 'any', 'event_start_end'),
-					),
-					array(
 						'id'       => 'advance_filter_reset_button',
 						'type'     => 'switcher',
-						'title'    => esc_html__('Reset Filters Button', 'postify'),
-						'subtitle' => esc_html__('Enable to show a reset button for advanced filters.', 'postify'),
+						'title'    => esc_html__('Reset Link', 'postify'),
+						'subtitle' => esc_html__('A link that clears the search and every filter. It appears once something is chosen.', 'postify'),
 						'text_on'  => esc_html__('Enabled', 'postify'),
 						'text_off' => esc_html__('Disabled', 'postify'),
 						'text_width' => 100,
@@ -692,8 +1011,8 @@ class PostifyFilterPost
 					array(
 						'id'       => 'advance_filter_wrapper_margin',
 						'type'     => 'spacing',
-						'title'    => esc_html__('Filter Wrapper Margin Bottom', 'postify'),
-						'subtitle' => esc_html__('Set the bottom margin for the advanced filter wrapper.', 'postify'),
+						'title'    => esc_html__('Space Below Filters', 'postify'),
+						'subtitle' => esc_html__('The gap between the filter bar and the posts.', 'postify'),
 						'left'     => false,
 						'top'      => false,
 						'right'    => false,
@@ -710,8 +1029,8 @@ class PostifyFilterPost
 					array(
 						'id'       => 'show_hide_filter_button',
 						'type'     => 'switcher',
-						'title'    => esc_html__('Show/Hide Filters Toggle', 'postify'),
-						'subtitle' => esc_html__('Display a button to toggle the advanced filter panel.', 'postify'),
+						'title'    => esc_html__('Collapse Filters', 'postify'),
+						'subtitle' => esc_html__('Hide the filters behind a button beside the search box. Handy on long filter bars.', 'postify'),
 						'text_on'  => esc_html__('Show', 'postify'),
 						'text_off' => esc_html__('Hide', 'postify'),
 						'text_width' => 75,
@@ -761,8 +1080,6 @@ class PostifyFilterPost
 							array('show_hide_filter_button', '==', true),
 						),
 					),
-				),
-			)
-		); // Filter settings section end.
+		);
 	}
 }

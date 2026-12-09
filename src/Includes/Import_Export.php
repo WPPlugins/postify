@@ -74,10 +74,9 @@ class Import_Export
 	 */
 	public function export_shortcodes()
 	{
-		$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-		if (! wp_verify_nonce($nonce, 'postify_options_nonce')) {
-			die();
-		}
+		// The nonce alone let any logged-in user who held one export every layout.
+		$this->verify_settings_request();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce is checked on the line above.
 		$shortcode_ids = '';
 		if (isset($_POST['postify_ids'])) {
 			$shortcode_ids = is_array($_POST['postify_ids']) ? wp_unslash(array_map('absint', $_POST['postify_ids'])) : sanitize_text_field(wp_unslash($_POST['postify_ids']));
@@ -101,6 +100,7 @@ class Import_Export
 		}
 
 		wp_send_json($export, 200);
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -249,11 +249,9 @@ class Import_Export
 	 */
 	public function import_shortcodes()
 	{
-		$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-
-		if (! wp_verify_nonce($nonce, 'postify_options_nonce')) {
-			wp_send_json_error(array('message' => esc_html__('Error: Invalid nonce verification.', 'postify')), 401);
-		}
+		// The nonce alone let any logged-in user who held one create layouts.
+		$this->verify_settings_request();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce is checked on the line above.
 		// Don't worry sanitize after JSON decode below.
 		// phpcs:ignore
 		$data         = isset($_POST['shortcode']) ? $_POST['shortcode'] : '';
@@ -281,6 +279,7 @@ class Import_Export
 		}
 
 		wp_send_json_success($status, 200);
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -294,7 +293,8 @@ class Import_Export
 	}
 
 	/**
-	 * Verify the tools page request (nonce + capability).
+	 * Verify a tools request (nonce + capability): layout and settings
+	 * import/export alike.
 	 *
 	 * Sends a JSON error and dies when the request is not allowed.
 	 *
@@ -340,6 +340,7 @@ class Import_Export
 	public function export_settings()
 	{
 		$this->verify_settings_request();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce is checked on the line above.
 
 		$export = array(
 			'options'  => array(),
@@ -356,6 +357,7 @@ class Import_Export
 		}
 
 		wp_send_json($export, 200);
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -366,6 +368,7 @@ class Import_Export
 	public function import_settings()
 	{
 		$this->verify_settings_request();
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- The nonce is checked on the line above.
 
 		// Sanitized after the JSON decode below; the nonce and capability are
 		// checked by verify_settings_request() at the top of this method.
@@ -423,5 +426,6 @@ class Import_Export
 			),
 			200
 		);
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 }

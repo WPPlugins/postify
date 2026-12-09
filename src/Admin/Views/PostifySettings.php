@@ -11,6 +11,7 @@ namespace ThemeAtelier\Postify\Admin\Views;
 
 use ThemeAtelier\Postify\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Postify\Admin\Views\Settings\PostifyAdvanced;
+use ThemeAtelier\Postify\Admin\Views\Settings\PostifyArchivePages;
 use ThemeAtelier\Postify\Admin\Views\Settings\PostifyAccessibility;
 use ThemeAtelier\Postify\Admin\Views\Settings\PostifyColorScheme;
 use ThemeAtelier\Postify\Admin\Views\Settings\PostifyCustomCSS;
@@ -35,7 +36,7 @@ class PostifySettings
 	public static function settings($prefix)
 	{
 
-		$capability = PostifyFunctions::postify_dashboard_capability(); // TODO: filter is not working.
+		$capability = PostifyFunctions::postify_dashboard_capability();
 
 		SchemaRegistry::createOptions(
 			$prefix,
@@ -60,5 +61,7 @@ class PostifySettings
 		// These calls are the tab order: each one appends a section, and the
 		// rail lists them in the order they arrive.
 		PostifyAdvanced::section($prefix);
+		// Added once post types are registered, before Advanced.
+		PostifyArchivePages::section($prefix);
 	}
 }

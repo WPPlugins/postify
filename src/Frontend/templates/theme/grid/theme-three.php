@@ -185,6 +185,7 @@ echo '<div class="event__wrapper">';
 if ($event_title_display) {
     echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';
 }
+echo wp_kses(\ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::card_details($event, $options), \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport::allowed_html());
 if ($event_content_display) {
     echo '<div class="event__content">' . wp_kses($postify_post_content, PostifyFunctions::allowed_tags()) . '</div>';
 }

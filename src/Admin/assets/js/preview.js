@@ -914,7 +914,7 @@ jQuery(document).ready(function ($) {
                   .removeClass("finished")
                   .removeClass("postify-hide")
                   .html(
-                    '<button postifycessing="0">' +
+                    '<button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button>",
                   );
@@ -967,7 +967,7 @@ jQuery(document).ready(function ($) {
                   .removeClass("finished")
                   .removeClass("postify-hide")
                   .html(
-                    '<button postifycessing="0">' +
+                    '<button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button>",
                   );
@@ -1622,7 +1622,7 @@ jQuery(document).ready(function ($) {
                 $(".postify__event_pagination", postify_Wrapper_ID)
                   .eq(0)
                   .before(
-                    '<div class="postify-load-more"><button postifycessing="0">' +
+                    '<div class="postify-load-more"><button data-postify-processing="0">' +
                       LoadMoreText +
                       "</button></div>",
                   );
@@ -1651,7 +1651,7 @@ jQuery(document).ready(function ($) {
                     ).length
                   ) {
                     $(".postify-load-more button").attr(
-                      "postifycessing",
+                      "data-postify-processing",
                       1,
                     );
                     var current_page = parseInt(
@@ -1750,7 +1750,7 @@ jQuery(document).ready(function ($) {
                           $(".postify-load-more").show();
                         }
                         $(".postify-load-more button").attr(
-                          "postifycessing",
+                          "data-postify-processing",
                           0,
                         );
                         if (totalPage == current_page) {
@@ -1800,7 +1800,7 @@ jQuery(document).ready(function ($) {
                       $(
                         ".postify-load-more button",
                         postify_Wrapper_ID,
-                      ).attr("postifycessing") == 0
+                      ).attr("data-postify-processing") == 0
                     ) {
                       $(
                         ".postify-load-more button",

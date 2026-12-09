@@ -62,6 +62,9 @@ class Postify_Element_Shortcode_Block
     public function __construct()
     {
         $this->on_plugins_loaded();
+        // Load More, filters, pagination and popups of a widget set up in
+        // Elementor find its settings again through its view ID.
+        add_filter('postify_resolve_virtual_view', array(ElementBlock\PostifyElementorViews::class, 'resolve'), 10, 2);
         add_action('elementor/preview/enqueue_scripts', array($this, 'postify_block_enqueue_scripts'));
         add_action('elementor/preview/enqueue_styles', array($this, 'postify_block_enqueue_style'));
     }
@@ -152,5 +155,3 @@ class Postify_Element_Shortcode_Block
         \Elementor\Plugin::instance()->widgets_manager->register(new ElementBlock\Postify_Shortcode_Widget());
     }
 }
-
-Postify_Element_Shortcode_Block::instance();
