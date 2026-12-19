@@ -3631,6 +3631,7 @@ h2.postify__section_title {
   align-items: center;
   gap: 18px;
   padding-bottom: 16px;
+  border-width: 0;
   border-bottom: 1px solid var(--postify-line, #e8eaef);
   border-radius: 0;
 }
@@ -3682,6 +3683,7 @@ h2.postify__section_title {
 .postify .minimal_list .postify__item.theme-three {
   align-items: flex-start;
   padding: 18px 0;
+  border-width: 0;
   border-bottom: 1px solid var(--postify-line, #e8eaef);
 }
 .postify .minimal_list .postify__item.theme-three .theme_three_meta_wrapper {
@@ -3873,4 +3875,765 @@ h2.postify__section_title {
     flex: 0 0 auto;
     margin-inline-start: auto;
   }
+}
+.postify-job,
+.postify-person,
+.postify-testimonial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 6px 0 10px;
+  color: var(--postify-muted, #5b6270);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.postify-job span,
+.postify-person span,
+.postify-testimonial span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.postify__item > .postify-job,
+.postify__item > .postify-person,
+.postify__item > .postify-testimonial {
+  margin: 0 15px 10px;
+}
+
+.postify-job__type {
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--postify-surface-soft, #f4f5f7);
+  color: var(--postify-ink, #1d2127);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.postify-card__rating .star-rating {
+  position: relative;
+  display: inline-block;
+  float: none;
+  width: 5.5em;
+  height: 1em;
+  margin: 0;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+}
+.postify-card__rating .star-rating::before,
+.postify-card__rating .star-rating span::before {
+  content: "★★★★★";
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.postify-card__rating .star-rating::before {
+  color: #d6d6d6;
+}
+.postify-card__rating .star-rating span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1em;
+  padding-top: 1.5em;
+  overflow: hidden;
+}
+.postify-card__rating .star-rating span::before {
+  color: #f5a623;
+}
+
+.ta-postify-section .postify__item.postify-card {
+  --postify-card-accent: var(--non_featured, #222222);
+  position: relative;
+  color: var(--postify-ink, #1d2127);
+  text-align: var(--content_alignment, left);
+}
+.ta-postify-section .postify__item.postify-card.postify_featured {
+  --postify-card-accent: var(--featured, #222222);
+}
+.ta-postify-section .postify__item.postify-card a {
+  text-decoration: none;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--postify-surface-soft, #f4f5f7);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__media > a {
+  display: block;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.ta-postify-section .postify__item.postify-card:hover .postify-card__media img {
+  transform: scale(1.04);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__title {
+  margin: 0;
+  color: var(--postify-ink, #1d2127);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__title a {
+  color: inherit;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__title a:hover {
+  color: var(--postify-card-accent);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__eyebrow {
+  color: var(--postify-card-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__eyebrow a {
+  color: inherit;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__text {
+  color: var(--postify-muted, #5b6270);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__text p {
+  margin: 0;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__price {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--postify-ink, #1d2127);
+  font-size: 17px;
+  font-weight: 700;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__price del {
+  color: var(--postify-muted, #5b6270);
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__price ins {
+  text-decoration: none;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--postify-card-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__flag--muted {
+  background: rgba(29, 33, 39, 0.72);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__note {
+  color: var(--postify-muted, #5b6270);
+  font-size: 13px;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  color: var(--postify-muted, #5b6270);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__tag {
+  color: var(--postify-muted, #5b6270);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__tag a {
+  color: inherit;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: var(--postify-muted, #5b6270);
+  font-size: 14px;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__btn,
+.ta-postify-section .postify__item.postify-card .postify-product__cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 16px;
+  border: 1px solid var(--postify-card-accent);
+  border-radius: 999px;
+  background: var(--postify-card-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__btn:hover,
+.ta-postify-section .postify__item.postify-card .postify-product__cart:hover {
+  opacity: 0.88;
+  color: #ffffff;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__btn--ghost {
+  background: transparent;
+  color: var(--postify-card-accent);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__btn--ghost:hover {
+  background: var(--postify-card-accent);
+  color: #ffffff;
+  opacity: 1;
+}
+.ta-postify-section .postify__item.postify-card .added_to_cart {
+  font-size: 13px;
+  color: var(--postify-card-accent);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--postify-card-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__link i {
+  transition: transform 0.25s ease;
+}
+.ta-postify-section .postify__item.postify-card .postify-card__link:hover i {
+  transform: translateX(4px);
+}
+.ta-postify-section .postify__item.postify-card .postify-card__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.ta-postify-section .postify__item.postify-card.content_center .postify-card__foot,
+.ta-postify-section .postify__item.postify-card.content_center .postify-card__place,
+.ta-postify-section .postify__item.postify-card.content_center .postify-card__line,
+.ta-postify-section .postify__item.postify-card.content_center .postify-card__when {
+  justify-content: center;
+}
+
+.ta-postify-section .postify__item.postify-card[class*=postify-card--grid-] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  border-radius: var(--postify_event_border_radius, 12px);
+}
+
+.ta-postify-section .postify__item.postify-card--grid-product-one .postify-card__media img {
+  aspect-ratio: var(--postify-thumb-ratio, 1/1);
+}
+.ta-postify-section .postify__item.postify-card--grid-product-one .postify-card__body {
+  gap: 6px;
+}
+.ta-postify-section .postify__item.postify-card--grid-product-one .postify-card__foot {
+  padding-top: 10px;
+}
+
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__media {
+  border-radius: 14px;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__media img {
+  aspect-ratio: var(--postify-thumb-ratio, 4/5);
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__overlay-action {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__overlay-action .postify-product__cart {
+  width: 100%;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--postify-ink, #1d2127);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__overlay-action .postify-product__cart:hover {
+  background: var(--postify-card-accent);
+  border-color: var(--postify-card-accent);
+  color: #ffffff;
+  opacity: 1;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__overlay-action .added_to_cart {
+  display: none;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two:hover .postify-card__overlay-action, .ta-postify-section .postify .postify__item.postify-card--grid-product-two:focus-within .postify-card__overlay-action {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__overlay-action {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__body {
+  align-items: center;
+  gap: 4px;
+  padding: 14px 6px 6px;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ta-postify-section .postify .postify__item.postify-card--grid-product-two .postify-card__price {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__media img {
+  aspect-ratio: var(--postify-thumb-ratio, 16/10);
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__when {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -42px;
+  position: relative;
+  z-index: 2;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__leaf {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 64px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__day {
+  color: var(--postify-ink, #1d2127);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  order: 2;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__month {
+  order: 1;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 3px 0;
+  background: var(--postify-card-accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__time {
+  display: flex;
+  flex-direction: column;
+  padding-top: 26px;
+  color: var(--postify-muted, #5b6270);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__time strong {
+  color: var(--postify-ink, #1d2127);
+  font-size: 14px;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__foot--stub {
+  flex-wrap: nowrap;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed var(--postify-line, #e8eaef);
+}
+.ta-postify-section .postify__item.postify-card--grid-event-one .postify-card__foot--stub .postify-card__tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ta-postify-section .postify__item.postify-card--grid-event-two {
+  overflow: hidden;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__media {
+  flex: 1 1 auto;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__media img {
+  aspect-ratio: 3/4;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.86) 0%, rgba(8, 10, 14, 0.35) 45%, rgba(8, 10, 14, 0) 70%);
+  pointer-events: none;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__date {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__month {
+  color: var(--postify-card-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__day {
+  color: var(--postify-ink, #1d2127);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__body {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  gap: 6px;
+  padding: 20px;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__title {
+  color: #ffffff;
+  font-size: 21px;
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__place {
+  color: rgba(255, 255, 255, 0.85);
+}
+.ta-postify-section .postify__item.postify-card--grid-event-two .postify-card__sep {
+  width: 4px;
+  height: 4px;
+  margin: 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.ta-postify-section .postify__item.postify-card--grid-tile-one {
+  overflow: hidden;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__media {
+  flex: 1 1 auto;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__media img {
+  aspect-ratio: 4/3;
+  min-height: 220px;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.8) 0%, rgba(8, 10, 14, 0) 55%);
+  pointer-events: none;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__body {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  gap: 4px;
+  padding: 18px 20px;
+  transform: translateY(4px);
+  transition: transform 0.3s ease;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one:hover .postify-card__body {
+  transform: none;
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+.ta-postify-section .postify__item.postify-card--grid-tile-one .postify-card__title {
+  color: #ffffff;
+}
+
+.ta-postify-section.postify-layout-masonry_layout .postify__item.postify-card:not(.postify-card--grid-event-two) .postify-card__media img {
+  aspect-ratio: auto;
+}
+
+.ta-postify-section .postify__item.postify-card--grid-profile-one {
+  align-items: center;
+  padding-top: 28px;
+  text-align: center;
+}
+.ta-postify-section .postify__item.postify-card--grid-profile-one .postify-card__media {
+  width: 120px;
+  height: 120px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ffffff, 0 0 0 5px var(--postify-line, #e8eaef);
+}
+.ta-postify-section .postify__item.postify-card--grid-profile-one .postify-card__media img {
+  aspect-ratio: 1/1;
+}
+.ta-postify-section .postify__item.postify-card--grid-profile-one .postify-card__body {
+  align-items: center;
+  gap: 6px;
+  padding-top: 18px;
+}
+.ta-postify-section .postify__item.postify-card--grid-profile-one .postify-card__role {
+  color: var(--postify-card-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify__item.postify-card--grid-profile-one .postify-card__link {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__body {
+  position: relative;
+  margin: 0;
+  padding: 26px 24px 22px;
+  gap: 14px;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__body::before {
+  content: "“";
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  color: var(--postify-card-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 72px;
+  line-height: 1;
+  opacity: 0.18;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__stars {
+  color: #f5a623;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--postify-ink, #1d2127);
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1.65;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__quote p {
+  margin: 0;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--postify-line, #e8eaef);
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__who > span {
+  display: flex;
+  flex-direction: column;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__title {
+  font-size: 15px;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one .postify-card__role {
+  color: var(--postify-muted, #5b6270);
+  font-size: 13px;
+}
+.ta-postify-section .postify__item.postify-card--grid-quote-one.content_center .postify-card__who {
+  justify-content: center;
+}
+
+.ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 16px 20px;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-].right_thumb {
+  flex-direction: row-reverse;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-] .postify-card__body {
+  flex: 1 1 140px;
+  min-width: 0;
+  gap: 6px;
+  padding: 0;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-] .postify-card__aside {
+  display: flex;
+  flex: 0 1 auto;
+  margin-left: auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 16px;
+}
+@media screen and (max-width: 576px) {
+  .ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-] {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .ta-postify-section .postify .minimal_list .postify__item.postify-card[class*=postify-card--list-] .postify-card__aside {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-product-one .postify-card__thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--postify-surface-soft, #f4f5f7);
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-product-one .postify-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-product-one .postify-card__title {
+  font-size: 16px;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-product-one .postify-card__flag {
+  position: static;
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 8px;
+  font-size: 10px;
+  vertical-align: middle;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-product-one .postify-card__eyebrow {
+  font-size: 11px;
+}
+
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-event-one .postify-card__leaf {
+  display: flex;
+  flex: 0 0 64px;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0;
+  border-inline-end: 1px solid var(--postify-line, #e8eaef);
+  padding-inline-end: 18px;
+  line-height: 1.1;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-event-one .postify-card__month,
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-event-one .postify-card__weekday {
+  color: var(--postify-card-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-event-one .postify-card__weekday {
+  color: var(--postify-muted, #5b6270);
+  font-weight: 500;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-event-one .postify-card__day {
+  margin: 2px 0;
+  color: var(--postify-ink, #1d2127);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-job-one .postify-card__logo {
+  display: flex;
+  flex: 0 0 52px;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--postify-line, #e8eaef);
+  border-radius: 12px;
+  background: var(--postify-surface-soft, #f4f5f7);
+  color: var(--postify-card-accent);
+  font-size: 22px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-job-one .postify-card__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-job-one .postify-card__title {
+  font-size: 17px;
+}
+.ta-postify-section .postify .minimal_list .postify__item.postify-card--list-job-one .postify-card__tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--postify-surface-soft, #f4f5f7);
+  color: var(--postify-ink, #1d2127);
+  font-size: 12px;
 }

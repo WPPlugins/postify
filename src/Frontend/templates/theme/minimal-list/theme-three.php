@@ -66,10 +66,11 @@ $link_attr = PostifyFunctions::postify_premade_link_attr($event, $options);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
 
-$day = get_the_date('d', $event);
-$month = get_the_date('M', $event);
-$weekday = get_the_date('l', $event);
-$year = get_the_date('Y', $event);
+// An event is listed under the day it happens.
+$day = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'd');
+$month = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'M');
+$weekday = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'l');
+$year = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'Y');
 echo '<div class="theme_three_meta_wrapper"><span class="meta_wrapper">
         <span class="day">' . esc_html($day) . '</span>
         <span class="weekday_wrap">

@@ -21,6 +21,7 @@
 namespace ThemeAtelier\Postify\Admin\ElementBlock;
 
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyPostTypeSupport;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyVirtualViews;
 
@@ -214,8 +215,8 @@ class PostifyElementorViews
 		$layouts['timeline_style']        = $pick('timeline_style', array('vertical', 'horizontal'), 'vertical');
 
 		$o['template_style']           = $pick('template_style', array('custom', 'pre-made'), 'custom');
-		$o['theme_style']              = $pick('theme_style', array('theme-one', 'theme-two', 'theme-three'), 'theme-one');
-		$o['theme_style_minimal_list'] = $pick('theme_style_minimal_list', array('theme-one', 'theme-two', 'theme-three', 'theme-four'), 'theme-one');
+		$o['theme_style']              = $pick('theme_style', array_keys(PostifyPostKinds::templates('grid')), 'theme-one');
+		$o['theme_style_minimal_list'] = $pick('theme_style_minimal_list', array_keys(PostifyPostKinds::templates('minimal_list')), 'theme-one');
 		$o['content_template_style']   = $pick('content_position', array('default', 'on_right', 'on_left', 'overlay'), 'default');
 
 		$desktop = $int('columns', 3, 1, 6);

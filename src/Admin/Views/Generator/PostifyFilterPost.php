@@ -76,10 +76,12 @@ class PostifyFilterPost
 						'id'       => 'postify_post_type',
 						'type'     => 'select',
 						'title'    => esc_html__('Post Type', 'postify'),
-						'subtitle' => esc_html__('What this layout lists: posts, pages, products, events or any other public post type.', 'postify'),
-						'title_help' => '<div class="postify-info-content">' . esc_html__('Every public post type is listed, including ones added by other plugins. Options that only apply to one type (price for products, upcoming events for events) appear when you choose it.', 'postify') . '</div>',
+						'subtitle' => esc_html__('What this layout lists: posts, products, events, or any other post type on the site.', 'postify'),
+						'title_help' => '<div class="postify-info-content">' . esc_html__('Every content type is listed, including the ones you or other plugins add. Options and templates that suit only one kind (prices for products, dates for events) appear when you choose it, and the card fields change to fit. Types with no page of their own, such as testimonials, are shown without a link. Hide types you never list, such as Pages, under Settings › Advanced.', 'postify') . '</div>',
 						// Resolved per request: plugins register their post types on `init`.
 						'options'  => 'post_types',
+						// Left out of the list unless the layout already shows one.
+						'hidden_options' => 'hidden_post_types',
 						'default'  => 'post',
 						'attributes' => array(
 							'style' => 'width: 200px;',

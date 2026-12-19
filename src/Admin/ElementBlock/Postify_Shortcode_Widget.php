@@ -22,6 +22,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Repeater;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyLoopHtml;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyVirtualViews;
 
 if (!defined('ABSPATH')) {
@@ -246,11 +247,8 @@ class Postify_Shortcode_Widget extends \Elementor\Widget_Base
 			'label'     => __('Template Style', 'postify'),
 			'type'      => Controls_Manager::SELECT,
 			'default'   => 'theme-one',
-			'options'   => array(
-				'theme-one'   => __('Template One', 'postify'),
-				'theme-two'   => __('Template Two', 'postify'),
-				'theme-three' => __('Template Three', 'postify'),
-			),
+			'options'   => PostifyPostKinds::template_choices('grid'),
+			'description' => __('Templates made for one kind of post type (products, events, people) show other types in the Classic card.', 'postify'),
 			'condition' => $custom + array('template_style' => 'pre-made', 'layout_preset!' => 'minimal_list'),
 		));
 
@@ -258,12 +256,7 @@ class Postify_Shortcode_Widget extends \Elementor\Widget_Base
 			'label'     => __('Template Style', 'postify'),
 			'type'      => Controls_Manager::SELECT,
 			'default'   => 'theme-one',
-			'options'   => array(
-				'theme-one'   => __('Template One', 'postify'),
-				'theme-two'   => __('Template Two', 'postify'),
-				'theme-three' => __('Template Three', 'postify'),
-				'theme-four'  => __('Template Four', 'postify'),
-			),
+			'options'   => PostifyPostKinds::template_choices('minimal_list'),
 			'condition' => $custom + array('template_style' => 'pre-made', 'layout_preset' => 'minimal_list'),
 		));
 
@@ -354,7 +347,7 @@ class Postify_Shortcode_Widget extends \Elementor\Widget_Base
 			'label'   => __('Post Type', 'postify'),
 			'type'    => Controls_Manager::SELECT,
 			'default' => 'post',
-			'options' => PostifyFunctions::postify_post_types(),
+			'options' => PostifyFunctions::postify_picker_post_types(),
 		));
 
 		$this->add_control('event_filter', array(

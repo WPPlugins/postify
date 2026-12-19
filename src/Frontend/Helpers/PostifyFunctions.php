@@ -389,8 +389,53 @@ class PostifyFunctions
 	}
 
 	/**
-	 * Post types a layout can show: the public ones, without media
-	 * attachments and Postify's own layouts.
+	 * Post types that are never content to list: WordPress internals, shop
+	 * records, forms, page builders' templates and Postify's own layouts.
+	 *
+	 * @var string[]
+	 */
+	const POSTIFY_INTERNAL_POST_TYPES = array(
+		'attachment', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request',
+		'postify_view', 'product_variation', 'shop_order', 'shop_order_refund', 'shop_coupon', 'shop_order_placehold', 'shop_subscription',
+		'scheduled-action', 'wpcf7_contact_form', 'wpforms', 'frm_form', 'nf_sub', 'feedback', 'mc4wp-form',
+		'elementor_library', 'e-landing-page', 'e-floating-buttons', 'elementor_font', 'elementor_icons', 'elementor_snippet',
+		'et_pb_layout', 'et_template', 'et_header_layout', 'et_body_layout', 'et_footer_layout', 'fl-builder-template', 'fl-theme-layout',
+		'ct_template', 'oxy_user_library', 'bricks_template', 'brizy_template', 'brizy-global-block', 'kadence_element', 'kadence_conversions',
+		'gp_elements', 'astra-advanced-hook', 'us_page_block', 'vc_grid_item', 'templately_library', 'jet-theme-core', 'jet-engine', 'jet-popup',
+		'tribe-ea-record', 'deleted_event', 'tec_calendar_embed', 'edd_payment', 'edd_log', 'edd_discount', 'give_payment',
+		'acf-field-group', 'acf-field', 'acf-post-type', 'acf-taxonomy', 'acf-ui-options-page', 'jp_pay_order', 'jp_pay_product',
+	);
+
+	/**
+	 * Whether a post type holds content a layout could list.
+	 *
+	 * Public types count, and so do the ones that are managed in the dashboard
+	 * without a page of their own (testimonials, team members): their cards
+	 * just have no link. Internal records, forms and page builders' templates
+	 * do not.
+	 *
+	 * @param \WP_Post_Type $object The post type.
+	 * @return bool
+	 */
+	public static function postify_listable_post_type($object)
+	{
+		$slug = $object->name;
+		if (in_array($slug, self::POSTIFY_INTERNAL_POST_TYPES, true) || 0 === strpos($slug, 'wp_')) {
+			return false;
+		}
+		// Builders and form plugins name their record types after what they are.
+		if (preg_match('/(^|[-_])(templates?|library|layouts?|blocks?|snippets?|popups?|forms?|logs?|payments?|orders?|coupons?|elements?|hooks?|fonts?|icons?|entries|submissions?)([-_]|$)/', $slug)) {
+			return false;
+		}
+		if ($object->public) {
+			return true;
+		}
+		return $object->show_ui && !empty($object->show_in_menu) && post_type_supports($slug, 'title');
+	}
+
+	/**
+	 * Post types a layout can show: public content types, and the ones managed
+	 * in the dashboard without a page of their own.
 	 *
 	 * Read on demand rather than cached: plugins register their post types on
 	 * `init`, after Postify loads.
@@ -400,17 +445,10 @@ class PostifyFunctions
 	public static function postify_post_types()
 	{
 		$types = array();
-		foreach (get_post_types(array('public' => true), 'objects') as $slug => $object) {
-			if (in_array($slug, array('attachment', 'postify_view'), true)) {
-				continue;
+		foreach (get_post_types(array(), 'objects') as $slug => $object) {
+			if (self::postify_listable_post_type($object)) {
+				$types[$slug] = $object->labels->name;
 			}
-			// Page builders register their templates and parts as public types
-			// (Elementor's "My Templates", Divi's layouts, …) and keep them out of
-			// nav menus. Content types — products, events — appear in menus.
-			if (!$object->_builtin && !$object->show_in_nav_menus) {
-				continue;
-			}
-			$types[$slug] = $object->labels->name;
 		}
 
 		/**
@@ -420,13 +458,45 @@ class PostifyFunctions
 		 */
 		$types = (array) apply_filters('postify_post_types', $types);
 
-		// Whatever a filter adds, never offer non-public types.
+		// A filter can add back a public type the rules leave out (a builder's
+		// templates, say), but never internal records or private types.
 		foreach (array_keys($types) as $slug) {
-			if (!is_string($slug) || !post_type_exists($slug) || !is_post_type_viewable($slug)) {
+			$object = is_string($slug) ? get_post_type_object($slug) : null;
+			if (!$object || in_array($slug, self::POSTIFY_INTERNAL_POST_TYPES, true) || (!is_post_type_viewable($object) && !self::postify_listable_post_type($object))) {
 				unset($types[$slug]);
 			}
 		}
 
+		return $types;
+	}
+
+	/**
+	 * Post types left out of the Post Type list (Settings › Advanced). A
+	 * layout that already shows one keeps it.
+	 *
+	 * @return string[]
+	 */
+	public static function postify_hidden_post_types()
+	{
+		$settings = get_option('ta_postify_options');
+		$hidden   = is_array($settings) && isset($settings['hidden_post_types']) ? $settings['hidden_post_types'] : array('page');
+		return array_values(array_filter(array_map('strval', (array) $hidden)));
+	}
+
+	/**
+	 * The Post Type list: every type a layout can show, less the hidden ones.
+	 *
+	 * @param string $keep A type to keep even if hidden (the layout's own).
+	 * @return array<string,string>
+	 */
+	public static function postify_picker_post_types($keep = '')
+	{
+		$types = self::postify_post_types();
+		foreach (self::postify_hidden_post_types() as $hidden) {
+			if ($hidden !== $keep && count($types) > 1) {
+				unset($types[$hidden]);
+			}
+		}
 		return $types;
 	}
 
@@ -2241,7 +2311,9 @@ class PostifyFunctions
 				continue;
 			}
 			$thumb_src = wp_get_attachment_image_src(get_post_thumbnail_id($event->ID), 'full');
-			$url       = get_permalink($event);
+			// A type with no page of its own (testimonials, team) has no URL to give.
+			$url       = is_post_type_viewable($event->post_type) ? get_permalink($event) : null;
+			$author    = get_the_author_meta('display_name', (int) $event->post_author);
 
 			$type = self::postify_schema_type($event);
 			if ('Product' === $type || 'Event' === $type) {
@@ -2262,11 +2334,11 @@ class PostifyFunctions
 				'datePublished'    => get_the_date('c', $event),
 				'dateModified'     => get_the_modified_date('c', $event),
 				'image'            => !empty($thumb_src[0]) ? array($thumb_src[0]) : null,
-				'author'           => array(
+				'author'           => '' !== (string) $author ? array(
 					'@type' => 'Person',
-					'name'  => get_the_author_meta('display_name', (int) $event->post_author),
+					'name'  => $author,
 					'url'   => get_author_posts_url((int) $event->post_author),
-				),
+				) : null,
 				'publisher'        => $publisher,
 			));
 
@@ -2321,6 +2393,10 @@ class PostifyFunctions
 		if (in_array($type, array('venue', 'organizer', 'author'), true)) {
 			return;
 		}
+		// No date badge on a product or a portfolio item (see PostifyPostKinds::rules()).
+		if ('date' === $type && '' === PostifyPostKinds::card_rules($event)['date']) {
+			return;
+		}
 		if ('taxonomy' === $type) {
 			$taxonomy = self::postify_display_taxonomy($event, in_array($taxonomy, array('category', 'post_tag'), true) ? $taxonomy : 'category');
 			if ('' === $taxonomy) {
@@ -2362,19 +2438,21 @@ class PostifyFunctions
 				}
 			}
 		} elseif ($type === 'date') {
+			// An event's badge shows when it happens, not when it was published.
+			$start = 'event' === PostifyPostKinds::kind($event->post_type) ? PostifyPostKinds::event_start($event) : null;
 			if ($theme_style === 'theme-two') {
 				$meta_date_format   = PostifyFunctions::postify_metabox_value('event_thumb_meta_date_format', $options);
 				$custom_date_format = PostifyFunctions::postify_metabox_value('event_thumb_meta_custom_date_format', $options);
 				$format             = 'custom' === $meta_date_format ? $custom_date_format : $meta_date_format;
-				$event_date         = get_the_date(self::postify_date_format($format), $event);
+				$event_date         = $start ? date_i18n(self::postify_date_format($format), $start['time']) : get_the_date(self::postify_date_format($format), $event);
 
 				$content = '<span class="meta_wrapper">' . $icon . '
 	            <span class="date">' . esc_html($event_date) . '</span></span>
 	        ';
 			} else {
 				$content = '<span class="meta_wrapper">
-				<span class="day">' . esc_html(get_the_date('d', $event)) . '</span><br>
-				<span class="month">' . esc_html(get_the_date('M', $event)) . '</span>
+				<span class="day">' . esc_html($start ? date_i18n('d', $start['time']) : get_the_date('d', $event)) . '</span><br>
+				<span class="month">' . esc_html($start ? date_i18n('M', $start['time']) : get_the_date('M', $event)) . '</span>
 				</span>';
 			}
 		} elseif ($type === 'author') {
@@ -2487,6 +2565,10 @@ class PostifyFunctions
 	 */
 	public static function author($event)
 	{
+		// Not on a product, an event or a portfolio item (see PostifyPostKinds::rules()).
+		if (!PostifyPostKinds::card_rules($event)['author']) {
+			return;
+		}
 		$name = get_the_author_meta('display_name', $event->post_author);
 		if ('' === (string) $name) {
 			return;
@@ -2502,6 +2584,9 @@ class PostifyFunctions
 	 */
 	public static function reading_time($event)
 	{
+		if (!PostifyPostKinds::card_rules($event)['reading_time']) {
+			return;
+		}
 		$minutes = self::postify_reading_time($event);
 		echo '<span class="event_reading_time"><i class="icofont-book-mark"></i>' . esc_html(
 			sprintf(
@@ -2617,7 +2702,8 @@ class PostifyFunctions
 	 */
 	public static function event_price_content($event_price, $event_id)
 	{
-		if ('' === (string) $event_price) {
+		$post = get_post($event_id);
+		if ('' === (string) $event_price || !$post || !PostifyPostKinds::card_rules($post)['comments']) {
 			return '';
 		}
 

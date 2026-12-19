@@ -51,7 +51,7 @@ if ($layout_preset === 'slider') {
 $thumbnail_load_2x = isset($options['thumbnail_load_2x']) ? $options['thumbnail_load_2x'] : '';
 $image_resize_2x_url       = '';
 $thumb_border = isset($options['thumb_border']) ? $options['thumb_border'] : array();
-$thumb_border_width = isset($thumb_border['all']) ? $thumb_border['all'] : '2';
+$thumb_border_width = isset($thumb_border['all']) && '' !== $thumb_border['all'] ? $thumb_border['all'] : '0';
 $thumb_border_style = isset($thumb_border['style']) ? $thumb_border['style'] : 'solid';
 $thumb_border_color = isset($thumb_border['color']) ? $thumb_border['color'] : '';
 $thumb_border_radius = isset($thumb_border['border_radius']) ? $thumb_border['border_radius'] : '';

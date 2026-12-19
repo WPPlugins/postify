@@ -120,6 +120,8 @@ $template_content_length_unit      = isset($template_content_length_type['unit']
 $template_content_type = isset($options['template_content_type']) ? $options['template_content_type'] : '';
 
 $event_read_more_button_display = isset($options['event_read_more_button_display']) ? $options['event_read_more_button_display'] : true;
+// A product's own Add to Cart button stands in for this one; a testimonial has no page to open.
+$event_read_more_button_display = $event_read_more_button_display && \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_rules($event, $options)['button'];
 $event_read_more_button_label = isset($options['event_read_more_button_label']) ? $options['event_read_more_button_label'] : '';
 $event_price_display = isset($options['event_price_display']) ? $options['event_price_display'] : true;
 
@@ -207,7 +209,7 @@ if ($event_read_more_button_display || $event_price_display) {
         echo PostifyFunctions::event_price_content($event_price, $event->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin-built markup; escaped in event_price_content().
     }
     if ($event_read_more_button_display) {
-        $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'postify');
+        $read_more_label = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::button_label($event_read_more_button_label, \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::kind($event->post_type));
         echo '<a ' . wp_kses_post(PostifyFunctions::postify_premade_link_attr($event, $options, 'event__btn')) . '>' . esc_html($read_more_label) . '<i class="icofont-long-arrow-right" aria-hidden="true"></i></a>';
     }
     if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {

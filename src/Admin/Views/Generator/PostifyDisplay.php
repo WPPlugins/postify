@@ -3,6 +3,7 @@
 namespace ThemeAtelier\Postify\Admin\Views\Generator;
 
 use ThemeAtelier\Postify\Admin\Schema\SchemaRegistry;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -353,13 +354,11 @@ class PostifyDisplay
 										'type'       => 'select',
 										'title'      => esc_html__('Template Style', 'postify'),
 										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div>',
-										'subtitle' => esc_html__('Select which template style you want to display.', 'postify'),
-										'options'    => array(
-											'theme-one'   => esc_html__('Template One — Date strip', 'postify'),
-											'theme-two'   => esc_html__('Template Two — Compact thumbnail', 'postify'),
-											'theme-three'   => esc_html__('Template Three — Agenda', 'postify'),
-											'theme-four'    => esc_html__('Template Four — Index table', 'postify'),
-										),
+										'subtitle' => esc_html__('Designs made for this layout\'s post type are listed with the ones that suit any content.', 'postify'),
+										// Designs for one kind of post type (products, events,
+										// jobs) are offered only for layouts of that kind.
+										'options'      => PostifyPostKinds::template_choices('minimal_list'),
+										'option_kinds' => 'minimal_list',
 										'default'    => 'theme-one',
 										'dependency' => array('postify_layout_preset|template_style', '==|==', 'minimal_list|pre-made', 'any'),
 									),
@@ -370,12 +369,9 @@ class PostifyDisplay
 										'type'       => 'select',
 										'title'      => esc_html__('Template Style', 'postify'),
 										'title_help' => '<div class="postify-info-label">' . esc_html__('Choose from available ready-made templates to control how posts are displayed.', 'postify') . '</div>',
-										'subtitle' => esc_html__('Classic card: date and category on the image. Editorial: date band and arrow link. Date badge: badge overlapping the image and a solid button.', 'postify'),
-										'options'    => array(
-											'theme-one'   => esc_html__('Template One — Classic card', 'postify'),
-											'theme-two'   => esc_html__('Template Two — Editorial', 'postify'),
-											'theme-three' => esc_html__('Template Three — Date badge', 'postify'),
-										),
+										'subtitle' => esc_html__('Designs made for this layout\'s post type are listed with the ones that suit any content. Each card shows what fits its post type: a price for products, the event date for events.', 'postify'),
+										'options'      => PostifyPostKinds::template_choices('grid'),
+										'option_kinds' => 'grid',
 										'default'    => 'theme-one',
 										'dependency' => array('postify_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list,table_layout,accordion,calendar|pre-made', 'any'),
 									),
@@ -1474,8 +1470,9 @@ class PostifyDisplay
 										'border_radius' => true,
 										'show_units'    => true,
 										'units'         => 'px',
+										// No frame by default; set a width to add one.
 										'default'       => array(
-											'all'   => '2',
+											'all'   => '0',
 											'style' => 'solid',
 											'color' => 'gray',
 											'border_radius' => '5',

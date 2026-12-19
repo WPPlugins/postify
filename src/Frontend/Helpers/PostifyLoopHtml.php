@@ -608,11 +608,18 @@ class PostifyLoopHtml
 			)
 		);
 		$number_of_columns = PostifyFunctions::postify_metabox_value('postify_number_of_columns', $options);
+		// A post type with no page of its own (testimonials, team members) has
+		// nothing to link to.
+		if (!is_post_type_viewable($event->post_type) && (empty($options['postify_page_link_type']) || 'single_page' === $options['postify_page_link_type'])) {
+			$options['postify_page_link_type'] = 'none';
+		}
 		$template_style         = isset($options['template_style']) ? $options['template_style'] : 'custom';
 		$content_template_style         = isset($options['content_template_style']) ? $options['content_template_style'] : 'default';
-		$theme_style         = isset($options['theme_style']) ? $options['theme_style'] : 'theme_one';
+		// The chosen pre-made template, or one that suits this post's type
+		// when the chosen one was made for another (a Shop card on posts).
+		$theme_style         = PostifyPostKinds::template_for('grid', isset($options['theme_style']) ? (string) $options['theme_style'] : 'theme-one', $event->post_type);
 		$theme_style_list         = isset($options['theme_style_list']) ? $options['theme_style_list'] : 'theme-one';
-		$theme_style_minimal_list         = isset($options['theme_style_minimal_list']) ? $options['theme_style_minimal_list'] : 'theme-one';
+		$theme_style_minimal_list         = PostifyPostKinds::template_for('minimal_list', isset($options['theme_style_minimal_list']) ? (string) $options['theme_style_minimal_list'] : 'theme-one', $event->post_type);
 		$list_template         = isset($options['list_template']) ? $options['list_template'] : 'left_thumb';
 		$_event_thumb_setting = PostifyFunctions::postify_metabox_value('postify_event_thumb', $sorter);
 		$event_thumb_zoom        = isset($_event_thumb_setting['event_thumb_zoom']) ? $_event_thumb_setting['event_thumb_zoom'] : 'none';

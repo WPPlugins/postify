@@ -245,23 +245,8 @@ class PostifyPostTypeSupport
 			if ($parts) {
 				$html = '<div class="postify-product">' . implode('', $parts) . '</div>';
 			}
-		} elseif (self::is_event($post->post_type)) {
-			$parts = array();
-			if (self::enabled($options, 'tec_show_date')) {
-				$date = self::event_date($post);
-				if ('' !== $date) {
-					$parts[] = '<span class="postify-event__date"><i class="icofont-calendar"></i>' . esc_html($date) . '</span>';
-				}
-			}
-			if (self::enabled($options, 'tec_show_venue') && function_exists('tribe_get_venue')) {
-				$venue = wp_strip_all_tags((string) tribe_get_venue($post->ID));
-				if ('' !== $venue) {
-					$parts[] = '<span class="postify-event__venue"><i class="icofont-location-pin"></i>' . esc_html($venue) . '</span>';
-				}
-			}
-			if ($parts) {
-				$html = '<div class="postify-event">' . implode('', $parts) . '</div>';
-			}
+		} else {
+			$html = self::kind_details($post, $options);
 		}
 
 		/**
@@ -272,6 +257,63 @@ class PostifyPostTypeSupport
 		 * @param array    $options The layout's view options.
 		 */
 		return (string) apply_filters('postify_card_details', $html, $post, $options);
+	}
+
+	/**
+	 * The details of a card that is not a WooCommerce product: an event's
+	 * date and venue (from any events plugin), an Easy Digital Downloads
+	 * price, a job's company, location and type, a person's role.
+	 *
+	 * @param \WP_Post $post    The post.
+	 * @param array    $options The layout's view options.
+	 * @return string
+	 */
+	private static function kind_details($post, $options)
+	{
+		$kind  = PostifyPostKinds::kind($post->post_type);
+		$parts = array();
+		$wrap  = 'postify-' . $kind;
+
+		if ('event' === $kind) {
+			$wrap = 'postify-event';
+			if (self::enabled($options, 'tec_show_date')) {
+				$date = PostifyPostKinds::event_date($post);
+				if ('' !== $date) {
+					$parts[] = '<span class="postify-event__date"><i class="icofont-calendar"></i>' . esc_html($date) . '</span>';
+				}
+			}
+			if (self::enabled($options, 'tec_show_venue')) {
+				$venue = PostifyPostKinds::event_venue($post);
+				if ('' !== $venue) {
+					$parts[] = '<span class="postify-event__venue"><i class="icofont-location-pin"></i>' . esc_html($venue) . '</span>';
+				}
+			}
+		} elseif ('product' === $kind && 'download' === $post->post_type && function_exists('edd_price')) {
+			$wrap = 'postify-product';
+			if (self::enabled($options, 'product_show_price')) {
+				ob_start();
+				edd_price($post->ID);
+				$parts[] = '<span class="postify-product__price">' . wp_kses_post(ob_get_clean()) . '</span>';
+			}
+		} elseif ('job' === $kind) {
+			$job = PostifyPostKinds::job_details($post);
+			if ('' !== $job['company']) {
+				$parts[] = '<span class="postify-job__company">' . esc_html($job['company']) . '</span>';
+			}
+			if ('' !== $job['location'] || $job['remote']) {
+				$parts[] = '<span class="postify-job__location"><i class="icofont-location-pin"></i>' . esc_html('' !== $job['location'] ? $job['location'] : __('Remote', 'postify')) . '</span>';
+			}
+			if ('' !== $job['type']) {
+				$parts[] = '<span class="postify-job__type">' . esc_html($job['type']) . '</span>';
+			}
+		} elseif (in_array($kind, array('person', 'testimonial'), true)) {
+			$role = PostifyPostKinds::person_role($post);
+			if ('' !== $role) {
+				$parts[] = '<span class="postify-' . esc_attr($kind) . '__role">' . esc_html($role) . '</span>';
+			}
+		}
+
+		return $parts ? '<div class="' . esc_attr($wrap) . '">' . implode('', $parts) . '</div>' : '';
 	}
 
 	/**
@@ -314,7 +356,7 @@ class PostifyPostTypeSupport
 	 * @param \WC_Product $product The product.
 	 * @return string
 	 */
-	private static function add_to_cart_button($product)
+	public static function add_to_cart_button($product)
 	{
 		if (!$product->is_purchasable() && !$product->is_type('external')) {
 			return '';
@@ -352,14 +394,7 @@ class PostifyPostTypeSupport
 	 */
 	public static function event_date($post)
 	{
-		$all_day = 'yes' === get_post_meta($post->ID, '_EventAllDay', true);
-		$format  = get_option('date_format') . ($all_day ? '' : ' ' . get_option('time_format'));
-		if (function_exists('tribe_get_start_date')) {
-			return (string) tribe_get_start_date($post->ID, false, $format);
-		}
-		$start = get_post_meta($post->ID, '_EventStartDate', true);
-		$time  = $start ? strtotime($start) : false;
-		return $time ? date_i18n($format, $time) : '';
+		return PostifyPostKinds::event_date($post);
 	}
 
 	/**

@@ -28,6 +28,7 @@ use ThemeAtelier\Postify\Admin\Views\PostifySettings;
 use ThemeAtelier\Postify\Admin\Views\PostifyTools;
 use ThemeAtelier\Postify\Admin\Views\GetHelp;
 use ThemeAtelier\Postify\Frontend\Helpers\PostifyFunctions;
+use ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds;
 
 if (! defined('ABSPATH')) {
     die;
@@ -140,6 +141,9 @@ abstract class AbstractRestController
                 'schema'   => $this->normalize_sections($option_sections),
                 'defaults' => $this->collect_defaults($option_sections),
             ],
+            // Each post type's kind, and the content fields each kind starts
+            // with: the editor applies them when the Post Type changes.
+            'post_kinds' => PostifyPostKinds::editor_data(),
         ];
     }
 
@@ -357,6 +361,9 @@ abstract class AbstractRestController
             // options, applies to. Read by FieldRenderer against the layout's
             // Post Type.
             'option_post_types', 'post_types', 'hide_when_no_options',
+            // Template choices that suit some kinds of post type only, and
+            // options kept out of a list unless they are the saved value.
+            'option_kinds', 'hidden_options',
         ];
     }
 
@@ -393,6 +400,19 @@ abstract class AbstractRestController
                 if ($map) {
                     $clean['option_post_types'] = $map + (isset($clean['option_post_types']) && \is_array($clean['option_post_types']) ? $clean['option_post_types'] : []);
                 }
+            }
+
+            // Template choices for some kinds of post type ("Shop card" for
+            // products): the post types of those kinds, resolved now that
+            // every plugin has registered its types.
+            if (isset($clean['option_kinds']) && \is_string($clean['option_kinds'])) {
+                $clean['option_post_types'] = PostifyPostKinds::template_post_types($clean['option_kinds'])
+                    + (isset($clean['option_post_types']) && \is_array($clean['option_post_types']) ? $clean['option_post_types'] : []);
+                unset($clean['option_kinds']);
+            }
+            // Post types hidden from the Post Type list (Settings › Advanced).
+            if (isset($clean['hidden_options']) && 'hidden_post_types' === $clean['hidden_options']) {
+                $clean['hidden_options'] = PostifyFunctions::postify_hidden_post_types();
             }
 
             // "taxonomy:category": the post types that have that taxonomy.

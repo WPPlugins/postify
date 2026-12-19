@@ -113,6 +113,8 @@ $template_content_length_unit      = isset($template_content_length_type['unit']
 $template_content_type = isset($options['template_content_type']) ? $options['template_content_type'] : '';
 
 $event_read_more_button_display = isset($options['event_read_more_button_display']) ? $options['event_read_more_button_display'] : true;
+// A product's own Add to Cart button stands in for this one; a testimonial has no page to open.
+$event_read_more_button_display = $event_read_more_button_display && \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_rules($event, $options)['button'];
 $event_read_more_button_label = isset($options['event_read_more_button_label']) ? $options['event_read_more_button_label'] : '';
 $event_price_display = isset($options['event_price_display']) ? $options['event_price_display'] : true;
 
@@ -161,13 +163,18 @@ echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . e
 echo '<div class="event__image">
 <a ' . wp_kses_post($link_attr) . '><img src="' . esc_url($postify_image_attr['src']) . '" alt="' . esc_attr(wp_strip_all_tags($event_title)) . '" width="' . esc_attr($postify_image_attr['width']) . '" height="' . esc_attr($postify_image_attr['height']) . '" /></a>';
 
-$day = get_the_date('d', $event);
-$month = get_the_date('M', $event);
+// An event's badge shows when it happens; a product or a portfolio item has none.
+$postify_card_rules = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_rules($event, $options);
+$day = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'd');
+$month = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event, 'M');
 
-echo '<div class="thumb_meta_wrapper"><span class="date_meta">
+echo '<div class="thumb_meta_wrapper">';
+if ('' !== $postify_card_rules['date']) {
+    echo '<span class="date_meta">
 				<span class="day">' . esc_html($day) . '</span><br>
 				<span class="month">' . esc_html($month) . '</span>
 				</span>';
+}
 // The badge shows the date, so the meta beside it names the category (when
 // "Post Category" is on) and the author rather than printing the date again.
 echo '<div class="event__meta">';
@@ -196,7 +203,7 @@ if ($event_read_more_button_display || $event_price_display) {
         echo PostifyFunctions::event_price_content($event_price, $event->ID); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin-built markup; escaped in event_price_content().
     }
     if ($event_read_more_button_display) {
-        $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'postify');
+        $read_more_label = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::button_label($event_read_more_button_label, \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::kind($event->post_type));
         echo '<a ' . wp_kses_post(PostifyFunctions::postify_premade_link_attr($event, $options, 'event__btn')) . '>' . esc_html($read_more_label) . '</a>';
     }
     if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {

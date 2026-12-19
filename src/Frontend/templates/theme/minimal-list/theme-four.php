@@ -93,6 +93,8 @@ if ('excerpt' === $template_content_type) {
 
 $event_link = PostifyFunctions::postify_event_link($event, $options);
 $event_read_more_button_display = isset($options['event_read_more_button_display']) ? $options['event_read_more_button_display'] : true;
+// A product's own Add to Cart button stands in for this one; a testimonial has no page to open.
+$event_read_more_button_display = $event_read_more_button_display && \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_rules($event, $options)['button'];
 $event_read_more_button_label = isset($options['event_read_more_button_label']) ? $options['event_read_more_button_label'] : '';
 
 $postify_page_link_type = !empty($options['postify_page_link_type']) ? $options['postify_page_link_type'] : 'single_page';
@@ -106,12 +108,15 @@ $event_categories     = $event_badge_taxonomy ? get_the_terms($event->ID, $event
 $event_type_label = (!empty($event_categories) && !is_wp_error($event_categories)) ? reset($event_categories)->name : esc_html__('Article', 'postify');
 $event_type_label = apply_filters('postify_minimal_list_theme_four_type_label', $event_type_label, $event);
 
-// Published date and an estimated reading time.
-$event_schedule = get_the_date('', $event) . ' · ' . sprintf(
-    /* translators: %s: number of minutes. */
-    _n('%s min read', '%s min read', PostifyFunctions::postify_reading_time($event), 'postify'),
-    number_format_i18n(PostifyFunctions::postify_reading_time($event))
-);
+// The date (an event's own) and, for reading matter, an estimated reading time.
+$event_schedule = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_date($event);
+if (\ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::card_rules($event, $options)['reading_time']) {
+    $event_schedule .= ' · ' . sprintf(
+        /* translators: %s: number of minutes. */
+        _n('%s min read', '%s min read', PostifyFunctions::postify_reading_time($event), 'postify'),
+        number_format_i18n(PostifyFunctions::postify_reading_time($event))
+    );
+}
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
 $event_category_display = isset($options['event_category_display']) ? $options['event_category_display'] : true;
@@ -137,7 +142,7 @@ foreach ($event_schedule_parts as $event_schedule_part) {
 echo '</div>';
 if ($event_read_more_button_display) {
     echo '<div class="event__buttons">';
-    $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'postify');
+    $read_more_label = \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::button_label($event_read_more_button_label, \ThemeAtelier\Postify\Frontend\Helpers\PostifyPostKinds::kind($event->post_type));
     echo '<a ' . wp_kses_post(PostifyFunctions::postify_premade_link_attr($event, $options, 'event__btn')) . '>' . esc_html($read_more_label) . '<i class="icofont-long-arrow-right"></i></a>';
     echo '</div>';
 }

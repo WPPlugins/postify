@@ -50,6 +50,18 @@ class PostifyAdvanced
 						'desc'  => esc_html__('Turns the layout option of the same name on for every layout, so This Week, This Month and the other timeframes also show posts already running during the period. Layouts that have it on keep it on when this is off.', 'postify'),
 					),
 					array(
+						'id'          => 'hidden_post_types',
+						'type'        => 'select',
+						'title'       => esc_html__('Hide From the Post Type List', 'postify'),
+						'subtitle'    => esc_html__('Post types you never list, left out of each layout\'s Post Type choice. A layout that already shows one keeps working.', 'postify'),
+						// Every type a layout could show, resolved per request.
+						'options'     => 'post_types',
+						'chosen'      => true,
+						'multiple'    => true,
+						'placeholder' => esc_html__('Show every post type', 'postify'),
+						'default'     => array('page'),
+					),
+					array(
 						'id'         => 'schema_markup',
 						'type'       => 'switcher',
 						'title'      => esc_html__('Schema Markup', 'postify'),

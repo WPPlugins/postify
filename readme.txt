@@ -2,9 +2,9 @@
 Contributors: faysal61, shshakib2001
 Tags: post grid, post carousel, post filter, post slider, related posts
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,15 @@ It works with **any post type**: blog posts, pages, WooCommerce products, The Ev
 *   **Masonry** — posts of different heights packed together without cropping
 
 Every layout can use the **Custom** template, built from reorderable content fields, or one of the **pre-made templates**.
+
+= Templates for every post type =
+
+Postify knows what it is showing. Products, events, courses, jobs, portfolios, team members, testimonials and docs — from WooCommerce, Easy Digital Downloads, The Events Calendar, Events Manager, Modern Events Calendar, EventON, WP Event Manager, LearnDash, Tutor LMS, WP Job Manager and more, or any custom post type — each get cards that suit them:
+
+*   **General templates** for any post type: Classic card, Editorial, Date badge and Image tile; Date strip, Compact thumbnail, Agenda and Index table lists
+*   **Made for one kind**: Shop card and Boutique for products, Ticket and Poster for events, Profile card for team members, Quote card for testimonials, and Price list, Event schedule and Job board lists
+*   **Cards that adapt**: no author or comments where a type has none, the event's start date and venue, the product's price and cart button, and buttons such as "View Product" or "View Event"
+*   Switching a layout's post type sets its card fields and template to suit; change anything afterwards
 
 = Ajax post filter and search =
 
@@ -192,6 +201,22 @@ Custom JavaScript runs for every visitor, so it can only be changed by users who
 
 == Changelog ==
 
+= 2.3.0 – 19 December 2026 =
+A release about templates that suit what you show. Products, events, courses, jobs, portfolios, team members and testimonials each get cards that fit them, and new templates made for them. Saved layouts keep their settings and look.
+* New: templates made for one kind of post — Shop card and Boutique for products; Ticket and Poster for events; Profile card for team members; Quote card for testimonials; Price list, Event schedule and Job board lists. The general templates gain Image tile.
+* New: the template picker shows the general templates plus the ones made for the chosen post type.
+* New: Postify recognises popular post types — WooCommerce and Easy Digital Downloads products, events from The Events Calendar, Events Manager, Modern Events Calendar, EventON and WP Event Manager, LearnDash, Tutor LMS, LifterLMS and Sensei courses, WP Job Manager jobs, portfolios, team members, testimonials, docs and FAQs — and custom types by their names.
+* New: switching a layout's Post Type sets the card's meta, text, button and template to suit it; you can change any of them afterwards.
+* New: Hide From the Post Type List under Settings › Advanced. Pages are hidden by default; a layout that already shows pages keeps them.
+* Improved: every template adapts to the post type — no author or comments where a type has none, the event's start date instead of its publish date, the product's price and cart button, and button labels such as "View Product" or "View Event".
+* Improved: every custom post type managed in the dashboard is listed, including ones without public pages (their cards have no link). Builder templates and other internal types are left out.
+* Improved: the Elementor widget offers the same templates.
+* Improved: template previews show a single card or row, smaller and sharper.
+* Fixed: in Price list, Event schedule and Job board rows, the title no longer shrinks to a narrow column; the price, date or button moves below it when the row is too narrow.
+* Improved: Compact thumbnail images no longer have a grey frame by default; set a Thumbnail Border to add one. Layouts that saved a border keep it.
+* Fixed: Compact thumbnail and Agenda lists are divider rows again; the default post border no longer boxed them with the text touching its sides.
+* Tested with WordPress 7.2.
+
 = 2.2.0 – 4 December 2026 =
 A release about choosing and filtering posts. Postify now shows any post type, with options for WooCommerce products and The Events Calendar events, related posts, and a cleaner, easier filter bar. Saved layouts keep their settings and look.
 * New: any post type — pages, WooCommerce products, The Events Calendar events and other custom post types — with their taxonomies in filters.
@@ -307,6 +332,9 @@ A complete rebuild. Postify now has the same editor, options and front-end desig
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+New templates for products, events, team members, testimonials and jobs, and cards that adapt to each post type. Pages are hidden from the Post Type list by default. Saved layouts keep their settings and look.
 
 = 2.2.0 =
 Products, events and any post type; blog, archive and search pages shown with your layouts; related posts; author and sort filters; a cleaner filter bar; and previews before publishing. Saved layouts keep their settings and look.
